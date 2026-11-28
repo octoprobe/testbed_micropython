@@ -18,6 +18,13 @@ TENTACLES_INVENTORY = (
                 tentacle_specs.RPI_PICO2,
             ),
             (
+                "de6528b3cb57-8738",
+                HwVersion.V09,
+                "v1.0",
+                tentacle_specs.ALIF_ENSEMBLE_E7,
+                True,
+            ),
+            (
                 # PICO_INFRA broken. Replaced e46340474b4c-2731
                 # "e46340474b4b-5a31",
                 "de6528b3cb15-5334",

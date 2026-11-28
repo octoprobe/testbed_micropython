@@ -158,11 +158,11 @@ class Firmware:
 
 
 _FIRMWARE_FILENAMES = {
+    "alif": "firmware.zip",
     "esp32": "firmware.bin",
     "esp8266": "firmware.bin",
     "rp2": "firmware.uf2",
-    "samd": "firmware.bin",  # using programmer=samd_bossac
-    # "samd": "firmware.uf2", # using programmer=samd_mount_point
+    "samd": "firmware.bin",
     "stm32": "firmware.dfu",
     "unix": "micropython",
     "nrf": "firmware.bin",
@@ -235,6 +235,8 @@ class MpVersion:
         build_folder: pathlib.Path,
     ) -> MpVersion:
         filename_mpversion_h = build_folder / "genhdr" / "mpversion.h"
+        if board.name == "ALIF_ENSEMBLE":
+            filename_mpversion_h = build_folder / "M55_HP" / "genhdr" / "mpversion.h"
         try:
             file_mpversion_h = filename_mpversion_h.read_text()
         except FileNotFoundError as e:

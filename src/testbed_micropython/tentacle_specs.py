@@ -18,6 +18,7 @@ Assignments
 from __future__ import annotations
 
 from octoprobe import (
+    util_mcu_alif,
     util_mcu_esp,
     util_mcu_mimxrt,
     util_mcu_nrf,
@@ -83,6 +84,40 @@ See: https://micropython.org/download/ADAFRUIT_ITSYBITSY_M0_EXPRESS/
     mcu_config=McuConfig(
         micropython_perftest_args=["48", "20"],
     ),
+)
+
+
+ALIF_ENSEMBLE_E7 = TentacleSpecMicropython(
+    doc="""
+See: https://alifsemi.com/support/kits/ensemble-e7devkit/
+See: https://alifsemi.com/download/AUGD0010
+See: https://alifsemi.com/download/SCHEM0004
+See: https://github.com/micropython/alif-security-toolkit/
+
+* USB DUT is connected to 'PROG USB'
+
+* GND
+  * Board GND <=> Tentacle GND
+
+* Bootmode
+  * not required
+
+* FUT_EXTMOD_HARDWARE
+  * Board J11-7(P0_4) <=> Board J11-9(P0_5)
+  * Board J11-12(P1_0) <=> Board J11-3(P0_2)
+  * Board J11-14(P1_1) <=> Board J11-5(P0_3)
+""",
+    solder_version_latest="v1.0",
+    tentacle_type=EnumTentacleType.TENTACLE_MCU,
+    tentacle_tag="ALIF_ENSEMBLE_E7",
+    futs=[
+        EnumFut.FUT_MCU_ONLY,
+        EnumFut.FUT_EXTMOD_HARDWARE,
+    ],
+    mcu_usb_id=util_mcu_alif.ALIF_USB_ID,
+    tags="board=ALIF_ENSEMBLE,mcu=alif,programmer=alif-security-toolkit" + TAG_TIER2,
+    programmer_args=[""],
+    mcu_config=McuConfig(),
 )
 
 

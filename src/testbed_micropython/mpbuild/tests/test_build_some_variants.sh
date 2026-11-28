@@ -30,6 +30,8 @@ mpbuild build RPI_PICO2 RISCV
 # Standard case
 mpbuild build PYBV11
 mpbuild build ESP8266_GENERIC
+mpbuild build ESP32_P4_GENERIC
+mpbuild build ALIF_ENSEMBLE
 # mpbuild build ESP32_GENERIC_S3 # Build fails on 1.14.1
 
 # Special case: Variant
