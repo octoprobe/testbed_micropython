@@ -19,13 +19,13 @@ import dataclasses
 import logging
 import typing
 
-from markupsafe import Markup
+from dominate import tags
 from octoprobe import util_constants
 
 from . import util_xfail
 from .util_baseclasses import Outcome, ResultContext, ResultTestGroup, ResultTestOutcome
 from .util_constants import PREFIX_ANCHOR
-from .util_markdown2 import md_escape
+from .util_html import link
 
 logger = logging.getLogger(__name__)
 
@@ -55,22 +55,18 @@ class OutcomesForOneTest(list[TestOutcome]):
     Example: basics/0prelim.py
     """
 
-    def test_name_link_markup(
-        self,
-        result_context: ResultContext,
-    ) -> Markup:
-        test_filename_link = self.testgroup.test_filename_link(
+    def test_name_link(self, result_context: ResultContext) -> tags.a | str:
+        return self.testgroup.test_filename_link(
             result_context=result_context,
             python_test=self.test_name,
         )
-        return Markup(test_filename_link)
 
-    def outcome_link(
+    def outcome_cell(
         self,
         outcome_column: OutcomeColumn,
         fix_links: typing.Callable[[str], str],
         xfail_files: util_xfail.XFailFiles,
-    ) -> str:
+    ) -> tags.td:
         assert isinstance(outcome_column, OutcomeColumn)
         assert isinstance(xfail_files, util_xfail.XFailFiles)
 
@@ -79,12 +75,15 @@ class OutcomesForOneTest(list[TestOutcome]):
             for outcome in self
             if outcome.tentacle_role == outcome_column.tentacle_variant_role
         ]
+        cell = tags.td()
         if len(outcomes) == 0:
-            return ""
+            return cell
 
         outcomes.sort(key=lambda outcome: outcome.testgroup.testid)
 
-        def get_decoration(outcomes: list[TestOutcome]) -> tuple[str, str]:
+        def get_decoration(
+            outcomes: list[TestOutcome],
+        ) -> typing.Callable[[tags.a], tags.html_tag]:
             has_failed = False
             has_passed = False
             has_skipped = False
@@ -106,31 +105,38 @@ class OutcomesForOneTest(list[TestOutcome]):
                 # Exactly one is true:
                 if has_failed:
                     # all failed: bold
-                    return ("**", "**")
+                    return lambda a: tags.strong(a)
 
                 if has_passed:
                     # all passed: subscript italic
-                    return ("<sub>*", "*</sub>")
+                    return lambda a: tags.sub(tags.em(a))
 
             # Flaky: italic
-            return ("*", "*")
+            return lambda a: tags.em(a)
 
-        decoration_begin, decoration_end = get_decoration(outcomes)
+        decorate = get_decoration(outcomes)
 
-        def render_outcome(outcome: TestOutcome) -> str:
+        for i, outcome in enumerate(outcomes):
+            if i > 0:
+                cell.add(" ")
             outcome_short = Outcome(outcome.test_outcome.outcome).short
-            return f"{decoration_begin}[{md_escape(outcome_short)}]({md_escape(fix_links(outcome.testgroup.log_output))}){decoration_end}"
-
-        link = " ".join([render_outcome(outcome) for outcome in outcomes])
+            cell.add(
+                decorate(
+                    link(
+                        label=outcome_short,
+                        href=fix_links(outcome.testgroup.log_output),
+                    )
+                )
+            )
 
         for filename in xfail_files.get_filelist(
             testgroup=self.testgroup.testgroup,
             test_name=self.test_name,
             board_variant=outcome_column.board_variant,
         ):
-            link += f"<br/><sub>{md_escape(filename)}</sub>"
+            cell.add(tags.br(), tags.sub(filename))
 
-        return link
+        return cell
 
     @property
     def interesting(self) -> bool:
@@ -162,6 +168,20 @@ class OutcomeColumn:
 
     def __post_init__(self) -> None:
         pass
+
+    @property
+    def header_lines(self) -> list[str]:
+        """
+        The lines of the column header.
+        Example: ["rp2", "5334-", "RPI_PICO2-", "RISCV"]
+        """
+        delimiter = util_constants.DELIMITER_SERIAL_BOARD
+        parts = self.tentacle_variant_role.split(delimiter)
+        return [
+            self.mcu,
+            *[part + delimiter for part in parts[:-1]],
+            parts[-1],
+        ]
 
 
 @dataclasses.dataclass(slots=True)
@@ -236,36 +256,6 @@ class Group(list[OutcomesForOneTest]):
         This pico is used the test bluetooth against.
         """
         return self.testgroup.tentacle_reference
-
-    @property
-    def table_header_markup(self) -> Markup:
-        """
-        | Test | RPI_PICO_W | ESP32_DEVKIT |
-        | :- | - | - |
-        """
-
-        def format_tentacle_combination(testid_tentacles: OutcomeColumn) -> str:
-            tentacle = md_escape(testid_tentacles.tentacle_variant_role).replace(
-                util_constants.DELIMITER_SERIAL_BOARD,
-                util_constants.DELIMITER_SERIAL_BOARD + "<br/>",
-            )
-            mcu = md_escape(testid_tentacles.mcu)
-            return mcu + "<br/>" + tentacle
-
-        elems_header = [
-            format_tentacle_combination(testid_tentacles)
-            for testid_tentacles in self.outcome_columns_sorted
-        ]
-        return Markup(f"| Test | {' | '.join(elems_header)} |")
-
-    @property
-    def table_delimiter_markup(self) -> Markup:
-        """
-        | Test | RPI_PICO_W | ESP32_DEVKIT |
-        | :-: | - | - |
-        """
-        elems_header = [":-:" for x in self.outcome_columns_sorted]
-        return Markup(f"| :- | {' | '.join(elems_header)} |")
 
 
 class SummaryByTest(list[Group]):

@@ -109,6 +109,10 @@ module = "markdown2.*"
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
+module = "dominate.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
 module = "mpremote.*"
 ignore_missing_imports = true
 

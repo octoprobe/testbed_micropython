@@ -1,5 +1,7 @@
 import markdown2
 
+from .util_html import HTML_STYLE
+
 
 def md_escape(md: str) -> str:
     r"""
@@ -12,22 +14,6 @@ def md_escape(md: str) -> str:
     for c in "[]*_<>":
         md = md.replace(c, "\\" + c)
     return md
-
-
-def md_link(label: str, link: str | None, title: str | None = None) -> str:
-    """
-    Example: [OpenAI](https://openai.com "Visit the OpenAI website")
-    label     ^^^^^^
-    link              ^^^^^^^^^^^^^^^^^^
-    title                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    """
-    label_escaped = md_escape(label)
-    if link is None:
-        return label_escaped
-    link_escaped = md_escape(link)
-    if title:
-        link_escaped += f' "{md_escape(title)}"'
-    return f"[{label_escaped}]({link_escaped})"
 
 
 # See: https://github.com/trentm/python-markdown2/wiki/Extras
@@ -45,17 +31,7 @@ _HTML_BODY = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <title>[[TITLE]]</title>
-<style>
-body {
-    font-family: 'Arial', Verdana, sans-serif;
-    font-size: 14px;
-}
-table, th, td {
-  border: 1px solid black;
-  border-collapse: collapse;
-  padding: 4px;
-}
-</style>
+<style>[[STYLE]]</style>
 </head>
 <body>
 [[BODY]]
@@ -71,4 +47,8 @@ def markdown2html(markdown_content: str, title: str) -> str:
         "</code>", "</code></pre>"
     )
     # Return the HTML content
-    return _HTML_BODY.replace("[[TITLE]]", title).replace("[[BODY]]", html_content)
+    return (
+        _HTML_BODY.replace("[[STYLE]]", HTML_STYLE)
+        .replace("[[TITLE]]", title)
+        .replace("[[BODY]]", html_content)
+    )

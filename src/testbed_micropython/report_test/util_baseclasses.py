@@ -7,14 +7,15 @@ import pathlib
 import typing
 from datetime import datetime
 
-from git_cached_repo.git_cached_repo import GitMetadata, GitSpec
+from dominate import tags
+from git_cached_repo.git_cached_repo import GitMetadata, GitSpec, MetadataGitCommand
 from octoprobe.util_constants import DELIMITER_SERIAL_BOARD, DirectoryTag
 
 from ..pr_check import util_github
 from ..testcollection.constants import MICROPYTHON_DIRECTORY_TESTS
 from ..testcollection.testrun_specs import TestRunSpec
 from . import util_constants
-from .util_markdown2 import md_escape, md_link
+from .util_html import link
 
 
 class Outcome(enum.StrEnum):
@@ -41,23 +42,6 @@ class ResultTestOutcome:
     """
     outcome: str = ""
     text: str = ""
-
-    def name_markdown(self, tests: ResultContext) -> str:
-        """
-        Example return: [RUN-TESTS_EXTMOD_HARDWARE](https://github.com/micropython/micropython/tree/master/tests/extmod_hardware/machine_pwm.py	)
-        """
-        assert isinstance(tests, ResultContext)
-
-        python_test = MICROPYTHON_DIRECTORY_TESTS + "/" + self.name
-
-        # Find the git_ref for the micropython tests repository
-        ref_tests = tests.git_ref.get(DirectoryTag.T, None)
-        if ref_tests is None:
-            return self.name
-        ref = GitRef.factory(ref=ref_tests)
-
-        # Build the link
-        return md_link(label=self.name, link=ref.link(file=python_test))
 
 
 @dataclasses.dataclass
@@ -108,23 +92,10 @@ class GitRef:
         return self.git_spec.url_link
 
     @property
-    def markdown(self) -> str:
-        return md_link(label=self.ref, link=self.url_link)
+    def html(self) -> tags.a:
+        return link(label=self.ref, href=self.url_link)
 
-    # def markdown2(self, label: str, file: str) -> str:
-    #     """
-    #     Example url: https://github.com/micropython/micropython/
-    #     Example branch: master
-    #     Example label: RUN-TESTS_STANDARD
-    #     Example file: tests/run-tests.py
-    #     Return: [RUN-TESTS_STANDARD](https://github.com/micropython/micropython/tree/master/tests/run-tests.py)
-    #     """
-    #     if self.url is None:
-    #         return file
-    #     link = f"{self.url_link}/{file}".replace("//", "/")
-    #     return f"[{label} ({file})]({link})"
-
-    def link(self, file: str) -> str | None:
+    def link(self, file: str) -> str:
         """
         Example url: https://github.com/micropython/micropython/
         Example branch: master
@@ -195,7 +166,12 @@ class ResultContext:
         for key in ("ref_firmware_metadata", "ref_tests_metadata"):
             if json_dict[key] is None:
                 continue
-            json_dict[key] = GitMetadata(**json_dict[key])
+            metadata_dict = dict(json_dict[key])
+            for key_command in ("command_describe", "command_log"):
+                metadata_dict[key_command] = MetadataGitCommand(
+                    **metadata_dict[key_command]
+                )
+            json_dict[key] = GitMetadata(**metadata_dict)
 
         result_context = ResultContext(**json_dict)
         return result_context
@@ -207,17 +183,6 @@ class ResultContext:
         json_text = filename.read_text()
         json_dict = json.loads(json_text)
         return ResultContext.from_dict(json_dict=json_dict)
-
-    @property
-    def summary_report(self) -> str:
-        link = (
-            self.log_directory
-            + "/"
-            + util_constants.FILENAME_OCTOPROBE_SUMMARY_REPORT_STEM
-            + ".md"
-        )
-        link = link.replace("//", "/")
-        return link
 
     @property
     def pr_marker(self) -> str:
@@ -249,25 +214,6 @@ class ResultContext:
     @property
     def ref_tests2(self) -> GitRef:
         return GitRef.factory(self.ref_tests)
-
-    @property
-    def commandline_markdown(self) -> str:
-        markdown = "<br/>".join([f"```{arg}```" for arg in self.commandline.split(" ")])
-
-        # Avoid github to make a link out of
-        # https://github.com/micropython/micropython.git@master
-        # markdown = markdown.replace("https://", "https:// ")
-        # markdown = markdown.replace("@", " @ ")
-
-        # for ref in (self.ref_firmware, self.ref_tests):
-        #     ref_markdown = GitRef.factory(self.ref_firmware).markdown
-        #     markdown_try = markdown.replace(ref, ref_markdown)
-        #     if markdown_try.find("[[") == -1:
-        #         # Avoid double replacement which results in
-        #         # [[https://github.com/micropython/micropython.git@master](https://github.com/micropython/micropython/tree/master)](https://github.com/micropython/micropython/tree/master)
-        #         markdown = markdown_try
-
-        return markdown
 
     @property
     def time_start_datetime(self) -> datetime:
@@ -436,13 +382,13 @@ class ResultTestGroup:
 
         return get_testrun_spec(self.testgroup)
 
-    def testgroup_markdown(
+    def testgroup_html(
         self,
         result_context: ResultContext,
-    ) -> str:
+    ) -> tags.a | str:
         """
         Example return:
-          [run-tests.py --test-dirs=extmod_hardware](https://github.com/micropython/micropython/tree/master/tests/run-tests.py "RUN-TESTS_EXTMOD_HARDWARE")
+          <a href="https://github.com/micropython/micropython/tree/master/tests/run-tests.py" title="RUN-TESTS_EXTMOD_HARDWARE">run-tests.py --test-dirs=extmod_hardware</a>
         """
         assert isinstance(result_context, ResultContext)
 
@@ -460,12 +406,11 @@ class ResultTestGroup:
             return f"{label_intuitive} ({self.testgroup})"
         ref = GitRef.factory(ref=ref_tests)
 
-        md = md_link(
+        return link(
             label=label_intuitive,
-            link=ref.link(file=python_test),
+            href=ref.link(file=python_test),
             title=self.testgroup,
         )
-        return md
 
     @property
     def label_order(self) -> str:
@@ -482,20 +427,20 @@ class ResultTestGroup:
         self,
         result_context: ResultContext,
         python_test: str,
-    ) -> str:
+    ) -> tags.a | str:
         """
         Example return:
-          [basics/builtin_pow3_intbig.py](https://github.com/micropython/micropython/tree/master/tests/basics/builtin_pow3_intbig.py)
+          <a href="https://github.com/micropython/micropython/tree/master/tests/basics/builtin_pow3_intbig.py">basics/builtin_pow3_intbig.py</a>
         """
         assert isinstance(result_context, ResultContext)
 
         # Find the git_ref for the micropython tests repository
         ref_tests = result_context.git_ref.get(DirectoryTag.T, None)
         if ref_tests is None:
-            return md_escape(python_test)
+            return python_test
         ref = GitRef.factory(ref=ref_tests)
 
-        return md_link(
+        return link(
             label=python_test,
-            link=ref.link(file=f"/{MICROPYTHON_DIRECTORY_TESTS}/{python_test}"),
+            href=ref.link(file=f"/{MICROPYTHON_DIRECTORY_TESTS}/{python_test}"),
         )

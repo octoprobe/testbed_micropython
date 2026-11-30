@@ -2,18 +2,24 @@ from __future__ import annotations
 
 import logging
 import pathlib
-import textwrap
 
+import dominate
+from dominate import tags
+from dominate.util import text
+from git_cached_repo.git_cached_repo import GitMetadata
 from octoprobe.util_constants import DirectoryTag
-from octoprobe.util_jinja2 import JinjaEnv
 
 from testbed_micropython.report_test import util_constants
-from testbed_micropython.report_test.util_markdown2 import markdown2html, md_escape
+from testbed_micropython.report_test.util_baseclasses import GitRef, ResultTestGroup
+from testbed_micropython.report_test.util_html import HTML_STYLE, link
 from testbed_micropython.report_test.util_testreport import Data
+from testbed_micropython.report_test.util_testreport_summary import DataSummaryLine
 
 logger = logging.getLogger(__name__)
 
-DIRECTORY_OF_THIS_FILE = pathlib.Path(__file__).parent
+
+def _hidezero(i: int) -> str:
+    return "" if i == 0 else str(i)
 
 
 class ReportRenderer:
@@ -62,53 +68,208 @@ class ReportRenderer:
         r.write(filename=filename_xfail)
 
     def render(self, action_url: str | None = None) -> None:
-        for filename_stem, title in (
-            (
-                util_constants.FILENAME_OCTOPROBE_SUMMARY_REPORT_STEM,
-                "Octoprobe test report",
-            ),
-            # (
-            #     util_constants.FILENAME_OCTOPROBE_PR_REPORT_STEM,
-            #     "Octoprobe PR report",
-            # ),
-        ):
-            self.render_report(
-                filename_stem=filename_stem, title=title, action_url=action_url
-            )
-
-    def render_report(
-        self, filename_stem: str, title: str, action_url: str | None = None
-    ) -> None:
         assert isinstance(action_url, str | None)
-        filename_md = self.directory_results / f"{filename_stem}.md"
-        filename_template = DIRECTORY_OF_THIS_FILE / f"{filename_stem}.jinja"
-
-        template = filename_template.read_text()
-
-        jinja_env = JinjaEnv()
-        jinja_env.env.filters["hidezero"] = lambda i: "" if i == 0 else i
-        jinja_env.env.filters["hidezerobold"] = lambda i: "" if i == 0 else f"**{i}**"
-        jinja_env.env.filters["bold"] = lambda i: f"**{i}**"
-        jinja_env.env.filters["md_escape"] = md_escape
-        jinja_env.env.filters["indent2"] = lambda text: textwrap.indent(text, "  ")
-        jinja_env.env.filters["fix_links"] = self._fix_links
-
-        report_md = jinja_env.render_string(
-            micropython_code=template,
-            data=self.data,
+        filename_html = (
+            self.directory_results
+            / f"{util_constants.FILENAME_OCTOPROBE_SUMMARY_REPORT_STEM}.html"
+        )
+        doc = self._render_summary_report(
+            title="Octoprobe test report",
             action_url=action_url,
-            title=title,
-            fix_links=self._fix_links,
         )
-
-        filename_md.write_text(report_md, encoding="utf-8")
-
-        filename_html = filename_md.with_suffix(".html")
-        filename_html.write_text(
-            markdown2html(report_md, title=title), encoding="utf-8"
-        )
+        filename_html.write_text(doc.render(), encoding="utf-8")
 
     def _fix_links(self, report_text: str) -> str:
         for directory, expansion in self.list_directory_expansion:
             report_text = report_text.replace(directory, expansion)
         return report_text
+
+    def _link_fixed(self, href: str, label: str | None = None) -> tags.a:
+        href = self._fix_links(href)
+        return link(label=href if label is None else label, href=href)
+
+    def _render_summary_report(
+        self,
+        title: str,
+        action_url: str | None,
+    ) -> dominate.document:
+        doc = dominate.document(title=title)
+        doc["lang"] = "en"
+        with doc.head:
+            tags.meta(charset="utf-8")
+            tags.style(HTML_STYLE)
+
+        with doc:
+            tags.h1(title)
+            self._render_header(action_url=action_url)
+            self._render_summary()
+            self._render_failures()
+            self._render_testgroups(
+                title="Testsgroups errors - ignored and retried",
+                column_msg="Error",
+                testgroups=[
+                    (g, g.msg_error) for g in self.data.testgroups_error_ordered
+                ],
+            )
+            self._render_testgroups(
+                title="Testsgroups which where skipped",
+                column_msg="Skip Reason",
+                testgroups=[
+                    (g, g.msg_skipped) for g in self.data.testgroups_success_ordered
+                ],
+            )
+        return doc
+
+    def _render_header(self, action_url: str | None) -> None:
+        data = self.data
+        rc = data.result_context
+        with tags.ul():
+            if rc.error:
+                tags.li(tags.strong(f"Error: {rc.error}"))
+            with tags.li(f"Trigger: {rc.trigger}"):
+                if action_url:
+                    text(" ")
+                    link(label="Github Action", href=action_url)
+            tags.li(f"Testbed: {rc.testbed_instance} {rc.testbed_name}")
+            tags.li(f"Start - End: {rc.time_start} - {rc.time_end}")
+            tags.li(f"Duration: {rc.time_duration_text} {data.duration_per_test_text}")
+            if data.xfail_file:
+                tags.li(f"XFail: {data.xfail_file.filename.name}")
+            tags.li("Logdirectory: ", self._link_fixed(rc.log_directory))
+            tags.li("Logoutput: ", self._link_fixed(rc.log_output))
+            if rc.pr_link:
+                tags.li("PR: ", self._link_fixed(rc.pr_link))
+            self._render_repo(
+                label="Repo Firmware",
+                ref=rc.ref_firmware2,
+                metadata=rc.ref_firmware_metadata,
+            )
+            self._render_repo(
+                label="Repo Tests",
+                ref=rc.ref_tests2,
+                metadata=rc.ref_tests_metadata,
+            )
+
+    def _render_repo(
+        self,
+        label: str,
+        ref: GitRef,
+        metadata: GitMetadata | None,
+    ) -> None:
+        with tags.li(f"{label}: ", ref.html):
+            if metadata is None:
+                return
+            text(" ")
+            link(label=metadata.commit_comment, href=metadata.url_commit_hash)
+            with tags.details():
+                tags.summary("git log")
+                tags.pre(metadata.command_log.stdout)
+
+    def _render_summary(self) -> None:
+        rc = self.data.result_context
+
+        def label(line: DataSummaryLine) -> tags.a | str:
+            if line.testgroup is None:
+                return line.label
+            return line.testgroup.testgroup_html(result_context=rc)
+
+        def tests_failed(line: DataSummaryLine) -> tags.html_tag | str:
+            if line.tests_failed == 0:
+                return ""
+            if line.group_label:
+                href = "#" + util_constants.PREFIX_ANCHOR + line.group_label
+                return tags.strong(tags.a(line.tests_failed, href=href))
+            return tags.strong(line.tests_failed)
+
+        tags.h2("Summary")
+        with tags.table():
+            with tags.thead(), tags.tr():
+                tags.th("Test")
+                for line1, line2 in (
+                    ("Groups", "run"),
+                    ("Groups", "skipped"),
+                    ("Groups", "retried"),
+                    ("Tests", "passed"),
+                    ("Tests", "skipped"),
+                    ("Tests", "xfailed"),
+                    ("Tests", "failed"),
+                ):
+                    tags.th(line1, tags.br(), line2)
+            with tags.tbody():
+                for line in self.data.summary:
+                    with tags.tr():
+                        tags.td(label(line))
+                        for value in (
+                            line.group_run,
+                            line.group_skipped,
+                            line.group_error,
+                            line.tests_passed,
+                            line.tests_skipped,
+                            line.tests_xfailed,
+                        ):
+                            tags.td(_hidezero(value), align="center")
+                        tags.td(tests_failed(line), align="center")
+
+    def _render_failures(self) -> None:
+        data = self.data
+        rc = data.result_context
+
+        tags.h2("Failures")
+        for group in data.summary_by_test:
+            tags.h3(
+                "Group: ",
+                group.testgroup.testgroup_html(result_context=rc),
+                id=group.group_anchor,
+            )
+            if group.tentacle_reference:
+                tags.p(f"Reference: {group.tentacle_reference}")
+
+            with tags.table():
+                with tags.thead(), tags.tr():
+                    tags.th("Test")
+                    for outcome_column in group.outcome_columns_sorted:
+                        with tags.th():
+                            for i, header_line in enumerate(
+                                outcome_column.header_lines
+                            ):
+                                if i > 0:
+                                    tags.br()
+                                text(header_line)
+                with tags.tbody():
+                    for outcomes_for_one_test in group:
+                        with tags.tr():
+                            tags.td(outcomes_for_one_test.test_name_link(rc))
+                            for outcome_column in group.outcome_columns_sorted:
+                                cell = outcomes_for_one_test.outcome_cell(
+                                    outcome_column=outcome_column,
+                                    fix_links=self._fix_links,
+                                    xfail_files=data.xfail_files,
+                                )
+                                cell["align"] = "center"
+
+    def _render_testgroups(
+        self,
+        title: str,
+        column_msg: str,
+        testgroups: list[tuple[ResultTestGroup, str]],
+    ) -> None:
+        rc = self.data.result_context
+
+        tags.h2(title)
+        with tags.table():
+            with tags.thead(), tags.tr():
+                tags.th("Testgroup")
+                tags.th("Logfile")
+                tags.th(column_msg)
+            with tags.tbody():
+                for testgroup, msg in testgroups:
+                    if not msg:
+                        continue
+                    with tags.tr():
+                        tags.td(
+                            testgroup.testgroup_html(result_context=rc),
+                            tags.br(),
+                            testgroup.tentacle_variant,
+                        )
+                        tags.td(self._link_fixed(testgroup.log_output, label="logfile"))
+                        tags.td(tags.pre(self._fix_links(msg)))
