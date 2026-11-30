@@ -67,10 +67,10 @@ class ReportRenderer:
                 util_constants.FILENAME_OCTOPROBE_SUMMARY_REPORT_STEM,
                 "Octoprobe test report",
             ),
-            (
-                util_constants.FILENAME_OCTOPROBE_PR_REPORT_STEM,
-                "Octoprobe PR report",
-            ),
+            # (
+            #     util_constants.FILENAME_OCTOPROBE_PR_REPORT_STEM,
+            #     "Octoprobe PR report",
+            # ),
         ):
             self.render_report(
                 filename_stem=filename_stem, title=title, action_url=action_url
@@ -104,7 +104,9 @@ class ReportRenderer:
         filename_md.write_text(report_md, encoding="utf-8")
 
         filename_html = filename_md.with_suffix(".html")
-        filename_html.write_text(markdown2html(report_md, title=title), encoding="utf-8")
+        filename_html.write_text(
+            markdown2html(report_md, title=title), encoding="utf-8"
+        )
 
     def _fix_links(self, report_text: str) -> str:
         for directory, expansion in self.list_directory_expansion:
