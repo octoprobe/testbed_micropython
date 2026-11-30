@@ -5,7 +5,7 @@ import pathlib
 
 import dominate
 from dominate import tags
-from dominate.util import text
+from dominate.util import raw, text
 from git_cached_repo.git_cached_repo import GitMetadata
 from octoprobe.util_constants import DirectoryTag
 
@@ -20,6 +20,22 @@ logger = logging.getLogger(__name__)
 
 def _hidezero(i: int) -> str:
     return "" if i == 0 else str(i)
+
+
+_COLUMNS_GROUPS: list[tuple[str, str, str]] = [
+    ("Groups", "run", "group_run"),
+    ("Groups", "skipped", "group_skipped"),
+    ("Groups", "retried", "group_error"),
+]
+_COLUMNS_TESTS: list[tuple[str, str, str]] = [
+    ("Tests", "passed", "tests_passed"),
+    ("Tests", "skipped", "tests_skipped"),
+    ("Tests", "xfailed", "tests_xfailed"),
+]
+"""
+Summary table columns: (header line 1, header line 2, DataSummaryLine attribute)
+The column 'Tests failed' is always appended.
+"""
 
 
 def _li(*children: tags.html_tag | str) -> tags.li:
@@ -76,15 +92,21 @@ class ReportRenderer:
 
     def render(self, action_url: str | None = None) -> None:
         assert isinstance(action_url, str | None)
-        filename_html = (
-            self.directory_results
-            / f"{util_constants.FILENAME_OCTOPROBE_SUMMARY_REPORT_STEM}.html"
-        )
-        doc = self._render_summary_report(
-            title="Octoprobe test report",
-            action_url=action_url,
-        )
-        filename_html.write_text(doc.render(), encoding="utf-8")
+        for filename_stem, doc in (
+            (
+                util_constants.FILENAME_OCTOPROBE_SUMMARY_REPORT_STEM,
+                self._render_summary_report(
+                    title="Octoprobe test report",
+                    action_url=action_url,
+                ),
+            ),
+            (
+                util_constants.FILENAME_OCTOPROBE_PR_REPORT_STEM,
+                self._render_pr_report(title="Octoprobe PR report"),
+            ),
+        ):
+            filename_html = self.directory_results / f"{filename_stem}.html"
+            filename_html.write_text(doc.render(), encoding="utf-8")
 
     def _fix_links(self, report_text: str) -> str:
         for directory, expansion in self.list_directory_expansion:
@@ -95,21 +117,27 @@ class ReportRenderer:
         href = self._fix_links(href)
         return link(label=href if label is None else label, href=href)
 
-    def _render_summary_report(
-        self,
-        title: str,
-        action_url: str | None,
-    ) -> dominate.document:
+    @staticmethod
+    def _new_document(title: str) -> dominate.document:
         doc = dominate.document(title=title)
         doc["lang"] = "en"
         doc.head.children.insert(0, tags.meta(charset="utf-8"))
         with doc.head:
             tags.style(HTML_STYLE)
+        return doc
 
+    def _render_summary_report(
+        self,
+        title: str,
+        action_url: str | None,
+    ) -> dominate.document:
+        doc = self._new_document(title=title)
         with doc:
             tags.h1(title)
             self._render_header(action_url=action_url)
-            self._render_summary()
+            tags.h2("Summary")
+            self._render_summary(columns=_COLUMNS_GROUPS + _COLUMNS_TESTS)
+            tags.h2("Failures")
             self._render_failures()
             self._render_testgroups(
                 title="Testsgroups errors - ignored and retried",
@@ -125,6 +153,44 @@ class ReportRenderer:
                     (g, g.msg_skipped) for g in self.data.testgroups_success_ordered
                 ],
             )
+        return doc
+
+    def _render_pr_report(self, title: str) -> dominate.document:
+        """
+        A short report, compact enough to be posted as a comment on a PR.
+        """
+        data = self.data
+        rc = data.result_context
+        url_summary_report = (
+            rc.log_directory.rstrip("/")
+            + f"/{util_constants.FILENAME_OCTOPROBE_SUMMARY_REPORT_STEM}.html"
+        )
+
+        doc = self._new_document(title=title)
+        with doc:
+            tags.h3(title)
+            raw(rc.pr_marker)
+            with tags.ul():
+                tags.li(
+                    f"Duration: {rc.time_duration_text}, {data.tests_total} tests run, {data.duration_per_test_text}"
+                )
+                with tags.li("Tested ports:"):
+                    for port in data.ports:
+                        text(" ")
+                        tags.code(port)
+                with tags.li():
+                    self._link_fixed(
+                        url_summary_report,
+                        label=f"Summary Report {rc.worflow_job_number}".strip(),
+                    )
+                    text(", ")
+                    self._link_fixed(rc.log_directory, label="Logdirectory")
+                if rc.error:
+                    tags.li(tags.strong(f"Error: {rc.error}"))
+            self._render_summary(columns=_COLUMNS_TESTS)
+            with tags.details(open=True):
+                tags.summary("Failures")
+                self._render_failures()
         return doc
 
     def _render_header(self, action_url: str | None) -> None:
@@ -173,7 +239,7 @@ class ReportRenderer:
                 tags.summary("git log")
                 tags.pre(metadata.command_log.stdout)
 
-    def _render_summary(self) -> None:
+    def _render_summary(self, columns: list[tuple[str, str, str]]) -> None:
         rc = self.data.result_context
 
         def label(line: DataSummaryLine) -> tags.a | str:
@@ -189,40 +255,24 @@ class ReportRenderer:
                 return tags.strong(tags.a(line.tests_failed, href=href))
             return tags.strong(line.tests_failed)
 
-        tags.h2("Summary")
         with tags.table():
             with tags.thead(), tags.tr():
                 tags.th("Test")
-                for line1, line2 in (
-                    ("Groups", "run"),
-                    ("Groups", "skipped"),
-                    ("Groups", "retried"),
-                    ("Tests", "passed"),
-                    ("Tests", "skipped"),
-                    ("Tests", "xfailed"),
-                    ("Tests", "failed"),
-                ):
+                for line1, line2, _attribute in columns:
                     tags.th(line1, tags.br(), line2)
+                tags.th("Tests", tags.br(), "failed")
             with tags.tbody():
                 for line in self.data.summary:
                     with tags.tr():
                         tags.td(label(line))
-                        for value in (
-                            line.group_run,
-                            line.group_skipped,
-                            line.group_error,
-                            line.tests_passed,
-                            line.tests_skipped,
-                            line.tests_xfailed,
-                        ):
-                            tags.td(_hidezero(value))
+                        for _line1, _line2, attribute in columns:
+                            tags.td(_hidezero(getattr(line, attribute)))
                         tags.td(tests_failed(line))
 
     def _render_failures(self) -> None:
         data = self.data
         rc = data.result_context
 
-        tags.h2("Failures")
         for group in data.summary_by_test:
             tags.p(tags.a(name=group.group_anchor))
             tags.h3("Group: ", group.testgroup.testgroup_html(result_context=rc))

@@ -78,7 +78,7 @@ def _test_report_summary(directory_testcase: pathlib.Path) -> None:
 
     stems = (
         util_constants.FILENAME_OCTOPROBE_SUMMARY_REPORT_STEM,
-        # util_constants.FILENAME_OCTOPROBE_PR_REPORT_STEM,
+        util_constants.FILENAME_OCTOPROBE_PR_REPORT_STEM,
     )
     filenames = [directory_testcase / f"{stem}.html" for stem in stems]
     for filename in filenames:

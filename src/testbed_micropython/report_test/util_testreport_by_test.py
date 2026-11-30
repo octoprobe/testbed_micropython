@@ -43,7 +43,7 @@ class TestOutcome:
         pass
 
     @property
-    def logfile_markdown(self) -> str:
+    def logfile_text(self) -> str:
         return f"{self.test_outcome.outcome}({self.testgroup.log_output})"
 
 
@@ -334,7 +334,7 @@ class SummaryByTest(list[Group]):
                     if outcome is None:
                         print("-,", end="")
                     else:
-                        print(f"'{outcome.logfile_markdown}',", end="")
+                        print(f"'{outcome.logfile_text}',", end="")
                     # outcome_text = ",".join(
                     #     outcome.test_outcome.outcome
                     #     for outcome in outcomes_for_one_test
