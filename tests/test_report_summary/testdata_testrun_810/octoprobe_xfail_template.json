@@ -1,4 +1,9 @@
 {
+    "RUN-MULTITESTS_MULTINET": {
+        "multi_net/udp_data.py": [
+            "ESP32_C6_DEVKIT"
+        ]
+    },
     "RUN-TESTS_EXTMOD_HARDWARE": {
         "extmod_hardware/machine_i2c_target.py": [
             "RPI_PICO2",

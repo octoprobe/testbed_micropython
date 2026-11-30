@@ -36,6 +36,7 @@ dependencies = [
     "types-requests~=2.32",
     "markdown2~=2.5.5",
     "PyYAML~=6.0",
+    "dominate~=3.1.0",
 ]
 
 [project.urls]
@@ -62,6 +63,8 @@ dev = [
     "types-PyYAML",
     "debugpy",
     "bs4",
+    "httpx2", # Nice to have for agents
+    "playwright", # Nice to have for agents
 ]
 
 doc = []
@@ -105,6 +108,10 @@ ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
 module = "markdown2.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "dominate.*"
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]

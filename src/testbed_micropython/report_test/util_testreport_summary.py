@@ -2,13 +2,17 @@ from __future__ import annotations
 
 import dataclasses
 
-from . import util_constants
 from .util_baseclasses import Outcome, ResultContext, ResultTestGroup
+from .util_html import Icon
 
 
 @dataclasses.dataclass(slots=True)
 class DataSummaryLine:
     label: str
+    testgroup: ResultTestGroup | None = None
+    """
+    None for the 'Total' line.
+    """
     label_order: str = ""
     group_label: str = ""
     group_run: int = 0
@@ -20,12 +24,17 @@ class DataSummaryLine:
     tests_xfailed: int = 0
 
     @property
-    def tests_failed_link(self) -> str | int:
-        if self.tests_failed != 0:
-            if self.group_label:
-                href = util_constants.PREFIX_ANCHOR + self.group_label
-                return f'<a href="#{href}">{self.tests_failed}</a>'
-        return self.tests_failed
+    def icon(self) -> Icon:
+        """
+        Evaluate all test outcomes of this line.
+        RUN_ERROR: No group could be run, but at least one had an error.
+        """
+        if self.group_run == 0 and self.group_error > 0:
+            return Icon.RUN_ERROR
+        return Icon.factory_test_outcome(
+            passed=(self.tests_passed + self.tests_xfailed) > 0,
+            failed=self.tests_failed > 0,
+        )
 
     @staticmethod
     def factory_summary_lines(
@@ -36,10 +45,9 @@ class DataSummaryLine:
         for testgroup in testgroups:
             line = dict_summary.get(testgroup.testgroup, None)
             if line is None:
-                # Example label: [RUN-TESTS_EXTMOD_HARDWARE](https://github.com/micropython/micropython/tree/master/tests/run-tests.py)
-                label = testgroup.testgroup_markdown(result_context=result_context)
                 line = DataSummaryLine(
-                    label=label,
+                    label=testgroup.testgroup,
+                    testgroup=testgroup,
                     group_label=testgroup.testgroup,
                     label_order=testgroup.label_order,
                 )
@@ -67,7 +75,15 @@ class DataSummaryLine:
                 assert result.outcome == Outcome.PASSED
                 line.tests_passed += 1
 
-        lines = sorted(dict_summary.values(), key=lambda line: line.label_order)
+        # Sort by FUT, then by testrunspec
+        lines = sorted(
+            dict_summary.values(),
+            key=lambda line: (
+                (line.testgroup.required_fut_order, line.label_order)
+                if line.testgroup is not None
+                else (0, line.label_order)
+            ),
+        )
 
         total_line = DataSummaryLine(label="Total")
         for line in lines:

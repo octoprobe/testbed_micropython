@@ -32,6 +32,7 @@ from octoprobe.util_serialnumber import assert_serialdelimted_valid
 from octoprobe.util_subprocess import SubprocessExitCodeException
 from octoprobe.util_testbed_lock import TestbedLock
 
+from testbed_micropython.report_task import util_report_task_constants
 from testbed_micropython.report_test import util_constants
 
 from .. import constants, util_multiprocessing
@@ -45,7 +46,12 @@ from ..tentacle_spec import TentacleMicropython, TentacleSpecMicropython
 from ..tentacles_inventory import TENTACLES_INVENTORY
 from ..testcollection.baseclasses_run import TestRunSpecs
 from ..testcollection.baseclasses_spec import ConnectedTentacles
-from ..testcollection.testrun_specs import TestArgs, TestRun, TestRunSpec
+from ..testcollection.testrun_specs import (
+    DictTestRunSpecs,
+    TestArgs,
+    TestRun,
+    TestRunSpec,
+)
 from ..testrunspecs import (
     run_flash_format,
     run_mpremote_tests,
@@ -97,14 +103,7 @@ _TESTRUN_SPECS = [
     # 2026-04-29: Again, the filesystem of a rpi2 was corrupt.
     run_flash_format.TESTRUNSPEC_RUN_FLASH_FORMAT,
 ]
-DICT_TESTRUN_SPECS = {s.label: s for s in _TESTRUN_SPECS}
-
-
-def get_testrun_spec(label: str) -> TestRunSpec | None:
-    for spec in _TESTRUN_SPECS:
-        if spec.label == label:
-            return spec
-    return None
+DICT_TESTRUN_SPECS = DictTestRunSpecs.factory(testrun_specs=_TESTRUN_SPECS)
 
 
 def get_testrun_specs(query: ArgsQuery | None = None) -> TestRunSpecs:
@@ -126,10 +125,9 @@ def get_testrun_specs(query: ArgsQuery | None = None) -> TestRunSpecs:
 
         def assert_valid_tests(testargs: list[TestArg]) -> None:
             for testarg in testargs:
-                if testarg.testname not in DICT_TESTRUN_SPECS:
-                    raise ValueError(
-                        f"Test '{testarg.testname}' not found. Valid tests are {','.join(sorted(DICT_TESTRUN_SPECS.keys()))}"
-                    )
+                DICT_TESTRUN_SPECS.get_testrunspec(
+                    label=testarg.testname, mandatory=True
+                )
 
         assert_valid_tests(testargs=query_only_test)
 
@@ -156,7 +154,9 @@ def get_testrun_specs(query: ArgsQuery | None = None) -> TestRunSpecs:
 
                 def factory_inner(testspec: TestArg) -> TestRunSpec:
                     assert isinstance(testspec, TestArg)
-                    s = DICT_TESTRUN_SPECS[testspec.testname]
+                    s = DICT_TESTRUN_SPECS.get_testrunspec(
+                        label=testspec.testname, mandatory=True
+                    )
                     if testspec.has_args:
                         command = testspec.command.split(" ")
                         return dataclasses.replace(
@@ -501,9 +501,12 @@ class TestRunner:
         report_tasks = util_report_tasks.Tasks()
 
         def generate_task_report(align_time: bool = False) -> None:
-            filename_report_base = self.args.directory_results / "task_report"
+            filename_report_stem = (
+                self.args.directory_results
+                / util_report_task_constants.FILENAME_TASK_REPORT_STEM
+            )
             (
-                self.args.directory_results / (filename_report_base.name + "_repr.py")
+                self.args.directory_results / (filename_report_stem.name + "_repr.py")
             ).write_text(repr(report_tasks))
 
             report = util_report_tasks.TaskReport(tasks=report_tasks)
@@ -512,7 +515,7 @@ class TestRunner:
                 (".md", util_report_renderer.RendererMarkdown),
                 (".html", util_report_renderer.RendererHtml),
             ):
-                filename_report = filename_report_base.with_suffix(suffix)
+                filename_report = filename_report_stem.with_suffix(suffix)
                 with filename_report.open("w", encoding="ascii") as f:
                     report.report(renderer=cls_renderer(f))
 

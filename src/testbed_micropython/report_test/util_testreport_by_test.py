@@ -19,15 +19,33 @@ import dataclasses
 import logging
 import typing
 
-from markupsafe import Markup
+from dominate import tags
 from octoprobe import util_constants
 
 from . import util_xfail
 from .util_baseclasses import Outcome, ResultContext, ResultTestGroup, ResultTestOutcome
-from .util_constants import PREFIX_ANCHOR
-from .util_markdown2 import md_escape
+from .util_constants import anchor_testrunspec
+from .util_html import Icon, link
 
 logger = logging.getLogger(__name__)
+
+
+def count_failed(*, outcomes: typing.Iterable[TestOutcome]) -> int:
+    return sum(1 for o in outcomes if o.test_outcome.outcome == Outcome.FAILED)
+
+
+def icon_test_outcome(*, outcomes: typing.Iterable[TestOutcome]) -> Icon:
+    """
+    Evaluate all outcomes and return the icon.
+    """
+    passed = False
+    failed = False
+    for outcome in outcomes:
+        if outcome.test_outcome.outcome == Outcome.FAILED:
+            failed = True
+        elif outcome.test_outcome.outcome in (Outcome.PASSED, Outcome.XFAILED):
+            passed = True
+    return Icon.factory_test_outcome(passed=passed, failed=failed)
 
 
 @dataclasses.dataclass(repr=True, slots=True)
@@ -43,7 +61,7 @@ class TestOutcome:
         pass
 
     @property
-    def logfile_markdown(self) -> str:
+    def logfile_text(self) -> str:
         return f"{self.test_outcome.outcome}({self.testgroup.log_output})"
 
 
@@ -55,22 +73,18 @@ class OutcomesForOneTest(list[TestOutcome]):
     Example: basics/0prelim.py
     """
 
-    def test_name_link_markup(
-        self,
-        result_context: ResultContext,
-    ) -> Markup:
-        test_filename_link = self.testgroup.test_filename_link(
+    def test_name_link(self, result_context: ResultContext) -> tags.a | str:
+        return self.testgroup.test_filename_link(
             result_context=result_context,
             python_test=self.test_name,
         )
-        return Markup(test_filename_link)
 
-    def outcome_link(
+    def outcome_cell(
         self,
         outcome_column: OutcomeColumn,
         fix_links: typing.Callable[[str], str],
         xfail_files: util_xfail.XFailFiles,
-    ) -> str:
+    ) -> tags.td:
         assert isinstance(outcome_column, OutcomeColumn)
         assert isinstance(xfail_files, util_xfail.XFailFiles)
 
@@ -79,12 +93,15 @@ class OutcomesForOneTest(list[TestOutcome]):
             for outcome in self
             if outcome.tentacle_role == outcome_column.tentacle_variant_role
         ]
+        cell = tags.td()
         if len(outcomes) == 0:
-            return ""
+            return cell
 
         outcomes.sort(key=lambda outcome: outcome.testgroup.testid)
 
-        def get_decoration(outcomes: list[TestOutcome]) -> tuple[str, str]:
+        def get_decoration(
+            outcomes: list[TestOutcome],
+        ) -> typing.Callable[[tags.a], tags.html_tag]:
             has_failed = False
             has_passed = False
             has_skipped = False
@@ -106,41 +123,46 @@ class OutcomesForOneTest(list[TestOutcome]):
                 # Exactly one is true:
                 if has_failed:
                     # all failed: bold
-                    return ("**", "**")
+                    return lambda a: tags.strong(a)
 
                 if has_passed:
                     # all passed: subscript italic
-                    return ("<sub>*", "*</sub>")
+                    return lambda a: tags.sub(tags.em(a))
 
             # Flaky: italic
-            return ("*", "*")
+            return lambda a: tags.em(a)
 
-        decoration_begin, decoration_end = get_decoration(outcomes)
+        decorate = get_decoration(outcomes)
 
-        def render_outcome(outcome: TestOutcome) -> str:
+        for i, outcome in enumerate(outcomes):
+            if i > 0:
+                cell.add(" ")
             outcome_short = Outcome(outcome.test_outcome.outcome).short
-            return f"{decoration_begin}[{md_escape(outcome_short)}]({md_escape(fix_links(outcome.testgroup.log_output))}){decoration_end}"
-
-        link = " ".join([render_outcome(outcome) for outcome in outcomes])
+            cell.add(
+                decorate(
+                    link(
+                        label=outcome_short,
+                        href=fix_links(outcome.testgroup.log_output),
+                    )
+                )
+            )
 
         for filename in xfail_files.get_filelist(
             testgroup=self.testgroup.testgroup,
             test_name=self.test_name,
             board_variant=outcome_column.board_variant,
         ):
-            link += f"<br/><sub>{md_escape(filename)}</sub>"
+            cell.add(tags.br(), tags.sub(filename))
 
-        return link
+        return cell
 
     @property
-    def interesting(self) -> bool:
-        """
-        A boring tentacle_combination is, when there is at least on failed outcome.
-        """
-        for outcome in self:
-            if outcome.test_outcome.outcome == Outcome.FAILED:
-                return True
-        return False
+    def icon(self) -> Icon:
+        return icon_test_outcome(outcomes=self)
+
+    @property
+    def has_failed(self) -> bool:
+        return any(outcome.test_outcome.outcome == Outcome.FAILED for outcome in self)
 
 
 @dataclasses.dataclass(slots=True, frozen=True, order=True, unsafe_hash=True)
@@ -162,6 +184,19 @@ class OutcomeColumn:
 
     def __post_init__(self) -> None:
         pass
+
+    @property
+    def header_lines(self) -> list[str]:
+        """
+        The lines of the column header - without the mcu.
+        Example: ["5334-", "RPI_PICO2-", "RISCV"]
+        """
+        delimiter = util_constants.DELIMITER_SERIAL_BOARD
+        parts = self.tentacle_variant_role.split(delimiter)
+        return [
+            *[part + delimiter for part in parts[:-1]],
+            parts[-1],
+        ]
 
 
 @dataclasses.dataclass(slots=True)
@@ -188,10 +223,29 @@ class Group(list[OutcomesForOneTest]):
     """
     The columns headers of the table but sorted.
     """
+    _by_test_name: dict[str, OutcomesForOneTest] = dataclasses.field(
+        default_factory=dict
+    )
+    """
+    The index for 'find_or_new()': test_name -> the element of this list.
+    Only valid while the list is built by 'find_or_new()'.
+    """
 
     def __post_init__(self) -> None:
         assert isinstance(self.outcome_columns, set)
         assert isinstance(self._outcome_columns_sorted, list | None)
+
+    @property
+    def outcomes(self) -> typing.Iterator[TestOutcome]:
+        """
+        All outcomes of all tests in this group.
+        """
+        for outcomes_for_one_test in self:
+            yield from outcomes_for_one_test
+
+    @property
+    def icon(self) -> Icon:
+        return icon_test_outcome(outcomes=self.outcomes)
 
     @property
     def outcome_columns_sorted(self) -> list[OutcomeColumn]:
@@ -205,15 +259,16 @@ class Group(list[OutcomesForOneTest]):
         testgroup: ResultTestGroup,
         test_name: str,
     ) -> OutcomesForOneTest:
-        for outcomes_for_one_test in self:
-            if outcomes_for_one_test.test_name == test_name:
-                return outcomes_for_one_test
+        outcomes_for_one_test = self._by_test_name.get(test_name)
+        if outcomes_for_one_test is not None:
+            return outcomes_for_one_test
 
         outcomes_for_one_test = OutcomesForOneTest(
             testgroup=testgroup,
             test_name=test_name,
         )
         self.append(outcomes_for_one_test)
+        self._by_test_name[test_name] = outcomes_for_one_test
         return outcomes_for_one_test
 
     def __repr__(self) -> str:
@@ -225,7 +280,7 @@ class Group(list[OutcomesForOneTest]):
 
     @property
     def group_anchor(self) -> str:
-        return PREFIX_ANCHOR + self.group_name
+        return anchor_testrunspec(label=self.group_name)
 
     @property
     def tentacle_reference(self) -> str:
@@ -236,36 +291,6 @@ class Group(list[OutcomesForOneTest]):
         This pico is used the test bluetooth against.
         """
         return self.testgroup.tentacle_reference
-
-    @property
-    def table_header_markup(self) -> Markup:
-        """
-        | Test | RPI_PICO_W | ESP32_DEVKIT |
-        | :- | - | - |
-        """
-
-        def format_tentacle_combination(testid_tentacles: OutcomeColumn) -> str:
-            tentacle = md_escape(testid_tentacles.tentacle_variant_role).replace(
-                util_constants.DELIMITER_SERIAL_BOARD,
-                util_constants.DELIMITER_SERIAL_BOARD + "<br/>",
-            )
-            mcu = md_escape(testid_tentacles.mcu)
-            return mcu + "<br/>" + tentacle
-
-        elems_header = [
-            format_tentacle_combination(testid_tentacles)
-            for testid_tentacles in self.outcome_columns_sorted
-        ]
-        return Markup(f"| Test | {' | '.join(elems_header)} |")
-
-    @property
-    def table_delimiter_markup(self) -> Markup:
-        """
-        | Test | RPI_PICO_W | ESP32_DEVKIT |
-        | :-: | - | - |
-        """
-        elems_header = [":-:" for x in self.outcome_columns_sorted]
-        return Markup(f"| :- | {' | '.join(elems_header)} |")
 
 
 class SummaryByTest(list[Group]):
@@ -279,7 +304,14 @@ class SummaryByTest(list[Group]):
         return group
 
     @staticmethod
-    def factory(testgroups: list[ResultTestGroup]) -> SummaryByTest:
+    def factory(
+        testgroups: list[ResultTestGroup],
+        only_failures: bool,
+    ) -> SummaryByTest:
+        """
+        only_failures: Just keep tests with at least one failed outcome
+        and drop the groups which then become empty.
+        """
         groups = SummaryByTest()
         for testgroup in testgroups:
             group = groups.find_or_new(testgroup=testgroup)
@@ -303,22 +335,13 @@ class SummaryByTest(list[Group]):
                     )
                 )
 
-        # Just keep interesting tests. Purge tests with only pass/skip.
-        for group in groups:
-            assert isinstance(group, Group)
+        if only_failures:
+            for group in groups:
+                group[:] = [o for o in group if o.has_failed]
+            groups = SummaryByTest(g for g in groups if len(g) > 0)
 
-            tobe_removed: list[OutcomesForOneTest] = []
-            for outcomes_for_one_test in group:
-                if not outcomes_for_one_test.interesting:
-                    tobe_removed.append(outcomes_for_one_test)
-
-            for x in tobe_removed:
-                group.remove(x)
-
-        # Just keep the groups which have outcomes.
-        groups = SummaryByTest(g for g in groups if len(g) > 0)
-
-        groups.sort(key=lambda g: g.group_name)
+        # Group by FUT, then by testrunspec
+        groups.sort(key=lambda g: (g.testgroup.required_fut_order, g.group_name))
         groups.print()
         return groups
 
@@ -344,7 +367,7 @@ class SummaryByTest(list[Group]):
                     if outcome is None:
                         print("-,", end="")
                     else:
-                        print(f"'{outcome.logfile_markdown}',", end="")
+                        print(f"'{outcome.logfile_text}',", end="")
                     # outcome_text = ",".join(
                     #     outcome.test_outcome.outcome
                     #     for outcome in outcomes_for_one_test

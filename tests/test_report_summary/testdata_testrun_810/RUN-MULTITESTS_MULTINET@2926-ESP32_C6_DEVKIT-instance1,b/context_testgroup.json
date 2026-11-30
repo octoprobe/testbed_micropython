@@ -1,0 +1,222 @@
+{
+    "directory_relative": "RUN-MULTITESTS_MULTINET@2926-ESP32_C6_DEVKIT-instance1,b",
+    "testgroup": "RUN-MULTITESTS_MULTINET",
+    "testid": "RUN-MULTITESTS_MULTINET@2926-ESP32_C6_DEVKIT-instance1",
+    "tentacle_variant": "2926-ESP32_C6_DEVKIT",
+    "tentacle_variant_role": "2926-ESP32_C6_DEVKIT-instance1",
+    "commandline": "run-multitests.py multi_net/*.py",
+    "tentacle_mcu": "esp32",
+    "tentacle_reference": "5f2c-RPI_PICO_W",
+    "time_start": "2026-11-29_13-06-28+0100",
+    "time_end": "2026-11-29_13-07-41+0100",
+    "log_output": "/home/githubrunner/actions-runner/_work/testbed_micropython/testbed_micropython/testresults/RUN-MULTITESTS_MULTINET@2926-ESP32_C6_DEVKIT-instance1,b/logger_20_info.log",
+    "outcomes": [
+        {
+            "name": "multi_net/asyncio_tcp_client_rst.py",
+            "outcome": "skipped",
+            "text": ""
+        },
+        {
+            "name": "multi_net/asyncio_tcp_close_write.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/asyncio_tcp_readall.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/asyncio_tcp_readexactly.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/asyncio_tcp_readinto.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/asyncio_tcp_server_client.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/asyncio_tls_server_client.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/asyncio_tls_server_client_cert_required_error.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/asyncio_tls_server_client_readline.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/asyncio_tls_server_client_verify_error.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/ssl_cert_ec.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/ssl_cert_rsa.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/sslcontext_check_hostname_error.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/sslcontext_getpeercert.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/sslcontext_server_client.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/sslcontext_server_client_ciphers.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/sslcontext_server_client_files.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/sslcontext_server_client_psk.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/sslcontext_server_client_psk_bad_keys_error.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/sslcontext_server_client_psk_binary_identity.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/sslcontext_server_client_psk_client_only_error.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/sslcontext_server_client_psk_no_fallback_error.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/sslcontext_server_client_psk_object.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/sslcontext_server_client_psk_server_no_fallback_error.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/sslcontext_server_client_psk_server_only_error.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/sslcontext_server_client_psk_unknown_identity_error.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/sslcontext_server_client_psk_wrong_key_error.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/sslcontext_verify_callback.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/sslcontext_verify_error.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/sslcontext_verify_time_error.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/tcp_accept_recv.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/tcp_client_rst.py",
+            "outcome": "skipped",
+            "text": ""
+        },
+        {
+            "name": "multi_net/tcp_data.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/tcp_recv_peek.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/tcp_recv_unread_data.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/tcp_sendall.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/tls_dtls_server_client.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/udp_data.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/udp_data_multi.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/udp_recv_dontwait.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "multi_net/udp_recv_peek.py",
+            "outcome": "passed",
+            "text": ""
+        }
+    ],
+    "msg_error": "",
+    "msg_skipped": ""
+}

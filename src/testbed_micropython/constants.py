@@ -19,6 +19,11 @@ if typing.TYPE_CHECKING:
 
     from .tentacle_spec import TentacleMicropython
 
+REPORT_LABEL_USE_DIRECTORY_NAME = "-"
+"""
+The label of the report should be the directory name.
+"""
+
 TAG_BUILD_VARIANTS = "build_variants"
 TAG_BOARD = "board"
 
@@ -95,10 +100,12 @@ class EnumFut(enum.StrEnum):
     """
     Do not provide a empty list, use FUT_MCU_ONLY instead!
     """
+
     FUT_EXTMOD_HARDWARE = enum.auto()
     """
     rx-tx loopback connection
     """
+
     FUT_WLAN = enum.auto()
     FUT_BLE = enum.auto()
 
@@ -111,6 +118,32 @@ class EnumFut(enum.StrEnum):
             raise KeyError(
                 f"'{fut}' not found. Valid values are: {','.join(names)}"
             ) from e
+
+    @property
+    def text(self) -> str:
+        match self:
+            case EnumFut.FUT_MCU_ONLY:
+                return "mcu"
+            case EnumFut.FUT_EXTMOD_HARDWARE:
+                return "hardware"
+            case EnumFut.FUT_WLAN:
+                return "WLAN"
+            case EnumFut.FUT_BLE:
+                return "BLE"
+        typing.assert_never(self)
+
+    @property
+    def comment(self) -> str:
+        match self:
+            case EnumFut.FUT_MCU_ONLY:
+                return "Testing the mcu only"
+            case EnumFut.FUT_EXTMOD_HARDWARE:
+                return "Testing external hardware as timer, i2c, uart."
+            case EnumFut.FUT_WLAN:
+                return "Testing WLAN accesspoint and client"
+            case EnumFut.FUT_BLE:
+                return "Testing BLE"
+        typing.assert_never(self)
 
 
 def is_url(filename: str) -> bool:
