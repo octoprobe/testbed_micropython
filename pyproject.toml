@@ -61,6 +61,7 @@ dev = [
     # "-e .",
     "types-PyYAML",
     "debugpy",
+    "bs4",
 ]
 
 doc = []

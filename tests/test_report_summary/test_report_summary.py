@@ -19,6 +19,8 @@ import logging
 import pathlib
 
 import pytest
+from bs4 import BeautifulSoup
+from bs4.formatter import HTMLFormatter
 
 from testbed_micropython.report_test import util_constants
 from testbed_micropython.report_test.renderer import ReportRenderer
@@ -37,15 +39,50 @@ def init_logging() -> None:
     logging.basicConfig()
 
 
+def prettify(filename_html: pathlib.Path) -> None:
+    """
+    defined, stable formatting (one tag per line, indented)
+    """
+    assert isinstance(filename_html, pathlib.Path)
+    soup = BeautifulSoup(filename_html.read_text(), "html.parser")
+    for tag in soup.find_all("style"):
+        tag.decompose()
+    for tag in soup.find_all(style=True):
+        del tag["style"]
+    for link in soup.find_all("a"):
+        # target="_blank"
+        link.attrs.pop("target", None)
+        # rel="noopener"
+        link.attrs.pop("rel", None)
+    for tag in soup.find_all("strong"):
+        # <strong>
+        #   <a href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@1133-TEENSY40,c/logger_20_info.log">
+        #     FAIL
+        #   </a>
+        # </strong>
+        tag.unwrap()
+        pass
+    for tag in soup.find_all("em"):
+        # <em>
+        #   <a href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@3c2a-ARDUINO_NANO_33,a/logger_20_info.log">
+        #     skip
+        #   </a>
+        # </em>
+        tag.unwrap()
+    filename_html.write_text(soup.prettify(formatter=HTMLFormatter(indent=2)))
+
+
 def _test_report_summary(directory_testcase: pathlib.Path) -> None:
     assert isinstance(directory_testcase, pathlib.Path)
     init_logging()
 
-    filename_report = (
-        directory_testcase
-        / f"{util_constants.FILENAME_OCTOPROBE_SUMMARY_REPORT_STEM}.html"
+    stems = (
+        util_constants.FILENAME_OCTOPROBE_SUMMARY_REPORT_STEM,
+        util_constants.FILENAME_OCTOPROBE_PR_REPORT_STEM,
     )
-    filename_report.unlink(missing_ok=True)
+    filenames = [directory_testcase / f"{stem}.html" for stem in stems]
+    for filename in filenames:
+        filename.unlink(missing_ok=True)
 
     renderer = ReportRenderer(
         directory_results=directory_testcase,
@@ -56,7 +93,9 @@ def _test_report_summary(directory_testcase: pathlib.Path) -> None:
     renderer.write_xfail_template()
     renderer.render(action_url=None)
 
-    assert_git_unchanged(filename_report)
+    for filename in filenames:
+        prettify(filename_html=filename)
+        assert_git_unchanged(filename)
 
 
 @pytest.mark.parametrize(

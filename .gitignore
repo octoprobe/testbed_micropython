@@ -22,4 +22,3 @@ testresults*/**
 uv.lock
 mpmcp_log.txt
 tests/test_report_summary/testdata_*/*.md
-tests/test_report_summary/testdata_*/octoprobe_pr_report.html
