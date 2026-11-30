@@ -22,6 +22,13 @@ def _hidezero(i: int) -> str:
     return "" if i == 0 else str(i)
 
 
+def _li(*children: tags.html_tag | str) -> tags.li:
+    """
+    A list item with its content in a paragraph.
+    """
+    return tags.li(tags.p(*children))
+
+
 class ReportRenderer:
     def __init__(
         self,
@@ -95,8 +102,8 @@ class ReportRenderer:
     ) -> dominate.document:
         doc = dominate.document(title=title)
         doc["lang"] = "en"
+        doc.head.children.insert(0, tags.meta(charset="utf-8"))
         with doc.head:
-            tags.meta(charset="utf-8")
             tags.style(HTML_STYLE)
 
         with doc:
@@ -125,20 +132,20 @@ class ReportRenderer:
         rc = data.result_context
         with tags.ul():
             if rc.error:
-                tags.li(tags.strong(f"Error: {rc.error}"))
-            with tags.li(f"Trigger: {rc.trigger}"):
+                _li(tags.strong(f"Error: {rc.error}"))
+            with _li(f"Trigger: {rc.trigger}"):
                 if action_url:
                     text(" ")
                     link(label="Github Action", href=action_url)
-            tags.li(f"Testbed: {rc.testbed_instance} {rc.testbed_name}")
-            tags.li(f"Start - End: {rc.time_start} - {rc.time_end}")
-            tags.li(f"Duration: {rc.time_duration_text} {data.duration_per_test_text}")
+            _li(f"Testbed: {rc.testbed_instance} {rc.testbed_name}")
+            _li(f"Start - End: {rc.time_start} - {rc.time_end}")
+            _li(f"Duration: {rc.time_duration_text} {data.duration_per_test_text}")
             if data.xfail_file:
-                tags.li(f"XFail: {data.xfail_file.filename.name}")
-            tags.li("Logdirectory: ", self._link_fixed(rc.log_directory))
-            tags.li("Logoutput: ", self._link_fixed(rc.log_output))
+                _li(f"XFail: {data.xfail_file.filename.name}")
+            _li("Logdirectory: ", self._link_fixed(rc.log_directory))
+            _li("Logoutput: ", self._link_fixed(rc.log_output))
             if rc.pr_link:
-                tags.li("PR: ", self._link_fixed(rc.pr_link))
+                _li("PR: ", self._link_fixed(rc.pr_link))
             self._render_repo(
                 label="Repo Firmware",
                 ref=rc.ref_firmware2,
@@ -156,11 +163,12 @@ class ReportRenderer:
         ref: GitRef,
         metadata: GitMetadata | None,
     ) -> None:
-        with tags.li(f"{label}: ", ref.html):
-            if metadata is None:
-                return
-            text(" ")
-            link(label=metadata.commit_comment, href=metadata.url_commit_hash)
+        with tags.li():
+            with tags.p(f"{label}: ", ref.html):
+                if metadata is None:
+                    return
+                text(" ")
+                link(label=metadata.commit_comment, href=metadata.url_commit_hash)
             with tags.details():
                 tags.summary("git log")
                 tags.pre(metadata.command_log.stdout)
@@ -207,8 +215,8 @@ class ReportRenderer:
                             line.tests_skipped,
                             line.tests_xfailed,
                         ):
-                            tags.td(_hidezero(value), align="center")
-                        tags.td(tests_failed(line), align="center")
+                            tags.td(_hidezero(value))
+                        tags.td(tests_failed(line))
 
     def _render_failures(self) -> None:
         data = self.data
@@ -216,11 +224,8 @@ class ReportRenderer:
 
         tags.h2("Failures")
         for group in data.summary_by_test:
-            tags.h3(
-                "Group: ",
-                group.testgroup.testgroup_html(result_context=rc),
-                id=group.group_anchor,
-            )
+            tags.p(tags.a(name=group.group_anchor))
+            tags.h3("Group: ", group.testgroup.testgroup_html(result_context=rc))
             if group.tentacle_reference:
                 tags.p(f"Reference: {group.tentacle_reference}")
 
@@ -240,12 +245,11 @@ class ReportRenderer:
                         with tags.tr():
                             tags.td(outcomes_for_one_test.test_name_link(rc))
                             for outcome_column in group.outcome_columns_sorted:
-                                cell = outcomes_for_one_test.outcome_cell(
+                                outcomes_for_one_test.outcome_cell(
                                     outcome_column=outcome_column,
                                     fix_links=self._fix_links,
                                     xfail_files=data.xfail_files,
                                 )
-                                cell["align"] = "center"
 
     def _render_testgroups(
         self,
@@ -255,16 +259,18 @@ class ReportRenderer:
     ) -> None:
         rc = self.data.result_context
 
+        rows = [(testgroup, msg) for testgroup, msg in testgroups if msg]
+
         tags.h2(title)
         with tags.table():
             with tags.thead(), tags.tr():
                 tags.th("Testgroup")
                 tags.th("Logfile")
                 tags.th(column_msg)
+            if not rows:
+                return
             with tags.tbody():
-                for testgroup, msg in testgroups:
-                    if not msg:
-                        continue
+                for testgroup, msg in rows:
                     with tags.tr():
                         tags.td(
                             testgroup.testgroup_html(result_context=rc),
@@ -272,4 +278,4 @@ class ReportRenderer:
                             testgroup.tentacle_variant,
                         )
                         tags.td(self._link_fixed(testgroup.log_output, label="logfile"))
-                        tags.td(tags.pre(self._fix_links(msg)))
+                        tags.td(tags.pre(tags.code(self._fix_links(msg))))
