@@ -558,7 +558,7 @@ def report(
     help="Loop over a folder containing reports. Rebuild the report for every folder. "
 )
 def reports(
-    reports: TyperAnnotated[
+    dir_reports: TyperAnnotated[
         str,
         typer.Option(
             help="reports directory containing directories of results",
@@ -576,7 +576,7 @@ def reports(
     ] = 1,  # noqa: UP007
 ) -> None:
     init_logging()
-    directory_reports = pathlib.Path(reports).expanduser()
+    directory_reports = pathlib.Path(dir_reports).expanduser()
     assert directory_reports.is_dir()
 
     directories_reports = [d for d in directory_reports.iterdir() if d.is_dir()]
