@@ -1,0 +1,22 @@
+{
+    "directory_relative": "RUN-FLASH_FORMAT@3c2a-ARDUINO_NANO_33,a",
+    "testgroup": "RUN-FLASH_FORMAT",
+    "testid": "RUN-FLASH_FORMAT@3c2a-ARDUINO_NANO_33",
+    "tentacle_variant": "3c2a-ARDUINO_NANO_33",
+    "tentacle_variant_role": "3c2a-ARDUINO_NANO_33",
+    "commandline": "format_flash",
+    "tentacle_mcu": "nrf",
+    "tentacle_reference": "",
+    "time_start": "2026-11-04_04-57-48+0100",
+    "time_end": "2026-11-04_04-58-04+0100",
+    "log_output": "/home/githubrunner/actions-runner/_work/testbed_micropython/testbed_micropython/testresults/RUN-FLASH_FORMAT@3c2a-ARDUINO_NANO_33,a/logger_20_info.log",
+    "outcomes": [
+        {
+            "name": "format_flash",
+            "outcome": "skipped",
+            "text": ""
+        }
+    ],
+    "msg_error": "",
+    "msg_skipped": ""
+}

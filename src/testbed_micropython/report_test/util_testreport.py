@@ -151,8 +151,8 @@ class Data:
         data = collect_top()
 
         def collect() -> None:
-            for filename in directory_results.glob(
-                f"*/{FILENAME_CONTEXT_TESTGROUP_JSON}"
+            for filename in sorted(
+                directory_results.glob(f"*/{FILENAME_CONTEXT_TESTGROUP_JSON}")
             ):
                 json_text = filename.read_text()
                 json_dict = json.loads(json_text)

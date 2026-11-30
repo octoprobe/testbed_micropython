@@ -1,0 +1,52 @@
+{
+    "testbed_name": "testbed_micropython",
+    "testbed_instance": "ch_hans_1",
+    "time_start": "2026-11-04_04-52-40+0100",
+    "time_end": "2026-11-04_08-39-46+0100",
+    "ref_firmware": "https://github.com/micropython/micropython.git~19824",
+    "ref_firmware_metadata": {
+        "git_spec": "https://github.com/micropython/micropython.git~19824",
+        "url_link": "https://github.com/micropython/micropython/pull/19824",
+        "commit_hash": "df29703220d60ed0b51eec23cf6b40a9c7832d43",
+        "rebased": false,
+        "command_describe": {
+            "command": "git describe --all --long --dirty --always",
+            "stdout": "heads/pr-19824-0-gdf29703220"
+        },
+        "command_log": {
+            "command": "git log --oneline --decorate -n 20",
+            "stdout": "df29703220 (HEAD -> pr-19824) ci: Run lightweight CI workflows on ubuntu-slim runner.\ndf459ca217 ci: Update unix port MacOS CPython to 3.11.\n126cf90169 tests: Add .exp file for sys_settrace_features test.\ndec59fb176 ci: Remove Python 3.12 workaround for unix port.\n4989bf4b00 ci: Remove ubuntu 22.04 versions.\n0694636ede ci: Remove setup-python actions which don't have versions set.\nebb1f8e18c ci: Replace deprecated parameter in the free-disk-space action.\ncebd3fc04c ci: Use ccache-action v1.2.24.\ncbbdb63795 (master) tests/ports/unix: Add test for frozen func with positional-only params.\nd3a818eb1e tests: Add a set of tests for PEP570.\n6d200fb234 py: Implement PEP 570, positional-only parameters.\n2a7918a574 py: Change star to null for internal argument names.\n505711341a unix/coverage: Add test for gc_realloc growing into the last block.\n7a7fac7386 py/gc: Fix gc_last_used_block off-by-one in gc_realloc.\nfd5f815dca py/objstr: Return 0 from count of empty string when end precedes start.\nddcd22a15c py/objexcept: Don't write to a str argument that may be in ROM.\n72854bad78 tools/ci.sh: Fix \"format\" typo in code size build.\n1be2a4c5ef tests/run-tests: Fix REPL/PTY test flakiness under QEMU.\ne48f50b56f tests: Migrate coverage skip logic to new \"requires:\" syntax.\ned25ebe170 tests: Migrate complex skip logic to new \"requires:\" syntax."
+        }
+    },
+    "ref_tests": "https://github.com/micropython/micropython.git~19824",
+    "ref_tests_metadata": {
+        "git_spec": "https://github.com/micropython/micropython.git~19824",
+        "url_link": "https://github.com/micropython/micropython/pull/19824",
+        "commit_hash": "df29703220d60ed0b51eec23cf6b40a9c7832d43",
+        "rebased": false,
+        "command_describe": {
+            "command": "git describe --all --long --dirty --always",
+            "stdout": "heads/pr-19824-0-gdf29703220"
+        },
+        "command_log": {
+            "command": "git log --oneline --decorate -n 20",
+            "stdout": "df29703220 (HEAD -> pr-19824) ci: Run lightweight CI workflows on ubuntu-slim runner.\ndf459ca217 ci: Update unix port MacOS CPython to 3.11.\n126cf90169 tests: Add .exp file for sys_settrace_features test.\ndec59fb176 ci: Remove Python 3.12 workaround for unix port.\n4989bf4b00 ci: Remove ubuntu 22.04 versions.\n0694636ede ci: Remove setup-python actions which don't have versions set.\nebb1f8e18c ci: Replace deprecated parameter in the free-disk-space action.\ncebd3fc04c ci: Use ccache-action v1.2.24.\ncbbdb63795 (master) tests/ports/unix: Add test for frozen func with positional-only params.\nd3a818eb1e tests: Add a set of tests for PEP570.\n6d200fb234 py: Implement PEP 570, positional-only parameters.\n2a7918a574 py: Change star to null for internal argument names.\n505711341a unix/coverage: Add test for gc_realloc growing into the last block.\n7a7fac7386 py/gc: Fix gc_last_used_block off-by-one in gc_realloc.\nfd5f815dca py/objstr: Return 0 from count of empty string when end precedes start.\nddcd22a15c py/objexcept: Don't write to a str argument that may be in ROM.\n72854bad78 tools/ci.sh: Fix \"format\" typo in code size build.\n1be2a4c5ef tests/run-tests: Fix REPL/PTY test flakiness under QEMU.\ne48f50b56f tests: Migrate coverage skip logic to new \"requires:\" syntax.\ned25ebe170 tests: Migrate complex skip logic to new \"requires:\" syntax."
+        }
+    },
+    "trigger": "github ci pipeline",
+    "commandline": "/home/githubrunner/testbed_micropython/.venv/bin/mptest test --testresults=./testresults --micropython-tests=https://github.com/micropython/micropython.git~19824 --firmware-build=https://github.com/micropython/micropython.git~19824 --count=3 --skip-fut=FUT_WLAN --skip-fut=FUT_BLE --only-tag=mcu=alif,cc3200,esp32,esp8266,mimxrt,nrf,psoc-edge,qemu,renesas-ra,rp2,samd,stm32,unix,webassembly,windows,zephyr",
+    "log_output": "/home/githubrunner/actions-runner/_work/testbed_micropython/testbed_micropython/testresults/logger_20_info.log",
+    "log_directory": "/home/githubrunner/actions-runner/_work/testbed_micropython/testbed_micropython/testresults/",
+    "error": "",
+    "directories": {
+        "R": "/home/githubrunner/actions-runner/_work/testbed_micropython/testbed_micropython/testresults",
+        "P": "/home/githubrunner/testbed_micropython/.venv/bin",
+        "W": "/home/githubrunner/actions-runner/_work/testbed_micropython/testbed_micropython",
+        "F": "/home/githubrunner/octoprobe_downloads/git-cache/work/firmware_github-com-micropython-micropython",
+        "T": "/home/githubrunner/octoprobe_downloads/git-cache/work/tests_github-com-micropython-micropython"
+    },
+    "git_ref": {
+        "T": "https://github.com/micropython/micropython.git~19824",
+        "F": "https://github.com/micropython/micropython.git~19824"
+    }
+}

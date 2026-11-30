@@ -1,0 +1,34 @@
+{
+    "RUN-TESTS_EXTMOD_HARDWARE": {
+        "extmod_hardware/machine_i2c_target.py": [
+            "RPI_PICO2",
+            "RPI_PICO2-RISCV",
+            "TEENSY40"
+        ],
+        "extmod_hardware/machine_pwm.py": [
+            "ESP32_C3_DEVKIT",
+            "RPI_PICO2",
+            "RPI_PICO2-RISCV"
+        ],
+        "extmod_hardware/machine_uart_irq_break.py": [
+            "RPI_PICO2",
+            "RPI_PICO2-RISCV",
+            "TEENSY40"
+        ],
+        "extmod_hardware/machine_uart_irq_rx.py": [
+            "ARDUINO_NANO_33"
+        ],
+        "extmod_hardware/machine_uart_irq_rxidle.py": [
+            "RPI_PICO2",
+            "RPI_PICO2-RISCV"
+        ]
+    },
+    "RUN-TESTS_STANDARD": {
+        "extmod/machine_mem_backup_slice.py": [
+            "ARDUINO_NANO_33"
+        ],
+        "extmod/machine_uart_irq_txidle.py": [
+            "ARDUINO_NANO_33"
+        ]
+    }
+}

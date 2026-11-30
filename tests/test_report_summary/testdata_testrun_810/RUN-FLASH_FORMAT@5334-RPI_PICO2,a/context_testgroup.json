@@ -1,0 +1,22 @@
+{
+    "directory_relative": "RUN-FLASH_FORMAT@5334-RPI_PICO2,a",
+    "testgroup": "RUN-FLASH_FORMAT",
+    "testid": "RUN-FLASH_FORMAT@5334-RPI_PICO2",
+    "tentacle_variant": "5334-RPI_PICO2",
+    "tentacle_variant_role": "5334-RPI_PICO2",
+    "commandline": "format_flash",
+    "tentacle_mcu": "rp2",
+    "tentacle_reference": "",
+    "time_start": "2026-11-04_04-56-45+0100",
+    "time_end": "2026-11-04_04-56-52+0100",
+    "log_output": "/home/githubrunner/actions-runner/_work/testbed_micropython/testbed_micropython/testresults/RUN-FLASH_FORMAT@5334-RPI_PICO2,a/logger_20_info.log",
+    "outcomes": [
+        {
+            "name": "format_flash",
+            "outcome": "passed",
+            "text": ""
+        }
+    ],
+    "msg_error": "",
+    "msg_skipped": ""
+}

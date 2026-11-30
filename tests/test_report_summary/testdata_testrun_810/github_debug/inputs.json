@@ -1,0 +1,11 @@
+{
+  "job_title": "PR19824 projectgus - ci: Update deprecated actions/environments, clean up workarounds.",
+  "micropython_ports": "alif,cc3200,esp32,esp8266,mimxrt,nrf,psoc-edge,qemu,renesas-ra,rp2,samd,stm32,unix,webassembly,windows,zephyr",
+  "email_testreport": "buhtig.hans.maerki@ergoinfo.ch",
+  "repo_tests": "https://github.com/micropython/micropython.git~19824",
+  "repo_firmware": "https://github.com/micropython/micropython.git~19824",
+  "arguments": "--count=3 --skip-fut=FUT_WLAN --skip-fut=FUT_BLE --only-tag=mcu=alif,cc3200,esp32,esp8266,mimxrt,nrf,psoc-edge,qemu,renesas-ra,rp2,samd,stm32,unix,webassembly,windows,zephyr",
+  "arguments_report": "--xfail=xfail_master_478.json",
+  "pr_number": "19824",
+  "pr_repo": "micropython/micropython"
+}

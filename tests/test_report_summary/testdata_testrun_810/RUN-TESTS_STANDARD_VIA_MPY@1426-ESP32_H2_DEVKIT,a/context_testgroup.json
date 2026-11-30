@@ -1,0 +1,16 @@
+{
+    "directory_relative": "RUN-TESTS_STANDARD_VIA_MPY@1426-ESP32_H2_DEVKIT,a",
+    "testgroup": "RUN-TESTS_STANDARD_VIA_MPY",
+    "testid": "RUN-TESTS_STANDARD_VIA_MPY@1426-ESP32_H2_DEVKIT",
+    "tentacle_variant": "1426-ESP32_H2_DEVKIT",
+    "tentacle_variant_role": "1426-ESP32_H2_DEVKIT",
+    "commandline": "run-tests.py --via-mpy",
+    "tentacle_mcu": "esp32",
+    "tentacle_reference": "",
+    "time_start": "2026-11-04_06-20-09+0100",
+    "time_end": "2026-11-04_06-20-15+0100",
+    "log_output": "/home/githubrunner/actions-runner/_work/testbed_micropython/testbed_micropython/testresults/RUN-TESTS_STANDARD_VIA_MPY@1426-ESP32_H2_DEVKIT,a/logger_20_info.log",
+    "outcomes": [],
+    "msg_error": "RUN-TESTS_STANDARD_VIA_MPY@1426-ESP32_H2_DEVKIT,a: Terminating test due to: TransportError('failed to access /dev/ttyACM7')",
+    "msg_skipped": ""
+}

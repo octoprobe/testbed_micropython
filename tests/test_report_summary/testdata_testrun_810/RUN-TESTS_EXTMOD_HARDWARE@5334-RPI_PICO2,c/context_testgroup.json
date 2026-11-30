@@ -1,0 +1,82 @@
+{
+    "directory_relative": "RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,c",
+    "testgroup": "RUN-TESTS_EXTMOD_HARDWARE",
+    "testid": "RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2",
+    "tentacle_variant": "5334-RPI_PICO2",
+    "tentacle_variant_role": "5334-RPI_PICO2",
+    "commandline": "run-tests.py --test-dirs=extmod_hardware",
+    "tentacle_mcu": "rp2",
+    "tentacle_reference": "",
+    "time_start": "2026-11-04_04-59-13+0100",
+    "time_end": "2026-11-04_04-59-26+0100",
+    "log_output": "/home/githubrunner/actions-runner/_work/testbed_micropython/testbed_micropython/testresults/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,c/logger_20_info.log",
+    "outcomes": [
+        {
+            "name": "extmod_hardware/machine_can_instances.py",
+            "outcome": "skipped",
+            "text": ""
+        },
+        {
+            "name": "extmod_hardware/machine_can_timings.py",
+            "outcome": "skipped",
+            "text": ""
+        },
+        {
+            "name": "extmod_hardware/machine_counter.py",
+            "outcome": "skipped",
+            "text": ""
+        },
+        {
+            "name": "extmod_hardware/machine_encoder.py",
+            "outcome": "skipped",
+            "text": ""
+        },
+        {
+            "name": "extmod_hardware/machine_i2c_target.py",
+            "outcome": "failed",
+            "text": ""
+        },
+        {
+            "name": "extmod_hardware/machine_pwm.py",
+            "outcome": "failed",
+            "text": ""
+        },
+        {
+            "name": "extmod_hardware/machine_rtc_sleep.py",
+            "outcome": "passed",
+            "text": ""
+        },
+        {
+            "name": "extmod_hardware/machine_sdcard_dma_align.py",
+            "outcome": "skipped",
+            "text": ""
+        },
+        {
+            "name": "extmod_hardware/machine_uart_irq_break.py",
+            "outcome": "failed",
+            "text": ""
+        },
+        {
+            "name": "extmod_hardware/machine_uart_irq_rx.py",
+            "outcome": "skipped",
+            "text": ""
+        },
+        {
+            "name": "extmod_hardware/machine_uart_irq_rxidle.py",
+            "outcome": "failed",
+            "text": ""
+        },
+        {
+            "name": "extmod_hardware/network_halow.py",
+            "outcome": "skipped",
+            "text": ""
+        },
+        {
+            "name": "extmod_hardware/network_halow_sta.py",
+            "outcome": "skipped",
+            "text": ""
+        }
+    ],
+    "msg_error": "",
+    "msg_skipped": ""
+}

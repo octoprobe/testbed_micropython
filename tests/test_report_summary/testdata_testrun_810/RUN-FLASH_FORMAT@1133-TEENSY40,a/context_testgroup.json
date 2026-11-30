@@ -1,0 +1,22 @@
+{
+    "directory_relative": "RUN-FLASH_FORMAT@1133-TEENSY40,a",
+    "testgroup": "RUN-FLASH_FORMAT",
+    "testid": "RUN-FLASH_FORMAT@1133-TEENSY40",
+    "tentacle_variant": "1133-TEENSY40",
+    "tentacle_variant_role": "1133-TEENSY40",
+    "commandline": "format_flash",
+    "tentacle_mcu": "mimxrt",
+    "tentacle_reference": "",
+    "time_start": "2026-11-04_05-06-59+0100",
+    "time_end": "2026-11-04_05-07-07+0100",
+    "log_output": "/home/githubrunner/actions-runner/_work/testbed_micropython/testbed_micropython/testresults/RUN-FLASH_FORMAT@1133-TEENSY40,a/logger_20_info.log",
+    "outcomes": [
+        {
+            "name": "format_flash",
+            "outcome": "skipped",
+            "text": ""
+        }
+    ],
+    "msg_error": "",
+    "msg_skipped": ""
+}

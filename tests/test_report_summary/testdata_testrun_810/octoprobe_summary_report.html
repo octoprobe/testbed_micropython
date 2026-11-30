@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Octoprobe test report</title>
+<style>
+body {
+    font-family: 'Arial', Verdana, sans-serif;
+    font-size: 14px;
+}
+table, th, td {
+  border: 1px solid black;
+  border-collapse: collapse;
+  padding: 4px;
+}
+</style>
+</head>
+<body>
+<h1>Octoprobe test report</h1>
+
+<ul>
+<li><p>Trigger: github ci pipeline </p></li>
+<li><p>Testbed: ch_hans_1 testbed_micropython</p></li>
+<li><p>Start - End: 2026-11-04_04-52-40+0100 - 2026-11-04_08-39-46+0100</p></li>
+<li><p>Duration: 3h 47min 1522ms/test</p></li>
+
+<li><p>Logdirectory: <a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/">http://localhost:8000/Label testdata_testrun_810/</a></p></li>
+<li><p>Logoutput: <a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/logger_20_info.log">http://localhost:8000/Label testdata_testrun_810/logger_20_info.log</a></p></li>
+<li><p>PR:  <a rel="noopener" target="_blank" href="https://github.com/micropython/micropython/pull/19824">https://github.com/micropython/micropython/pull/19824</a></p></li>
+<li><p>Repo Firmware: <a rel="noopener" target="_blank" href="https://github.com/micropython/micropython/pull/19824">https://github.com/micropython/micropython.git~19824</a>  <a rel="noopener" target="_blank" href="https://github.com/micropython/micropython/commit/df29703220d60ed0b51eec23cf6b40a9c7832d43">df29703</a> </p>
+
+<p><details><summary>git log</summary></p>
+
+<p><pre><code>
+df29703220 (HEAD -\&gt; pr-19824) ci: Run lightweight CI workflows on ubuntu-slim runner.
+df459ca217 ci: Update unix port MacOS CPython to 3.11.
+126cf90169 tests: Add .exp file for sys\_settrace\_features test.
+dec59fb176 ci: Remove Python 3.12 workaround for unix port.
+4989bf4b00 ci: Remove ubuntu 22.04 versions.
+0694636ede ci: Remove setup-python actions which don't have versions set.
+ebb1f8e18c ci: Replace deprecated parameter in the free-disk-space action.
+cebd3fc04c ci: Use ccache-action v1.2.24.
+cbbdb63795 (master) tests/ports/unix: Add test for frozen func with positional-only params.
+d3a818eb1e tests: Add a set of tests for PEP570.
+6d200fb234 py: Implement PEP 570, positional-only parameters.
+2a7918a574 py: Change star to null for internal argument names.
+505711341a unix/coverage: Add test for gc\_realloc growing into the last block.
+7a7fac7386 py/gc: Fix gc\_last\_used\_block off-by-one in gc\_realloc.
+fd5f815dca py/objstr: Return 0 from count of empty string when end precedes start.
+ddcd22a15c py/objexcept: Don't write to a str argument that may be in ROM.
+72854bad78 tools/ci.sh: Fix "format" typo in code size build.
+1be2a4c5ef tests/run-tests: Fix REPL/PTY test flakiness under QEMU.
+e48f50b56f tests: Migrate coverage skip logic to new "requires:" syntax.
+ed25ebe170 tests: Migrate complex skip logic to new "requires:" syntax.
+</code></pre></p>
+
+<p></details></p></li>
+<li><p>Repo Tests: <a rel="noopener" target="_blank" href="https://github.com/micropython/micropython/pull/19824">https://github.com/micropython/micropython.git~19824</a>  <a rel="noopener" target="_blank" href="https://github.com/micropython/micropython/commit/df29703220d60ed0b51eec23cf6b40a9c7832d43">df29703</a> </p>
+
+<p><details><summary>git log</summary></p>
+
+<p><pre><code>
+df29703220 (HEAD -\&gt; pr-19824) ci: Run lightweight CI workflows on ubuntu-slim runner.
+df459ca217 ci: Update unix port MacOS CPython to 3.11.
+126cf90169 tests: Add .exp file for sys\_settrace\_features test.
+dec59fb176 ci: Remove Python 3.12 workaround for unix port.
+4989bf4b00 ci: Remove ubuntu 22.04 versions.
+0694636ede ci: Remove setup-python actions which don't have versions set.
+ebb1f8e18c ci: Replace deprecated parameter in the free-disk-space action.
+cebd3fc04c ci: Use ccache-action v1.2.24.
+cbbdb63795 (master) tests/ports/unix: Add test for frozen func with positional-only params.
+d3a818eb1e tests: Add a set of tests for PEP570.
+6d200fb234 py: Implement PEP 570, positional-only parameters.
+2a7918a574 py: Change star to null for internal argument names.
+505711341a unix/coverage: Add test for gc\_realloc growing into the last block.
+7a7fac7386 py/gc: Fix gc\_last\_used\_block off-by-one in gc\_realloc.
+fd5f815dca py/objstr: Return 0 from count of empty string when end precedes start.
+ddcd22a15c py/objexcept: Don't write to a str argument that may be in ROM.
+72854bad78 tools/ci.sh: Fix "format" typo in code size build.
+1be2a4c5ef tests/run-tests: Fix REPL/PTY test flakiness under QEMU.
+e48f50b56f tests: Migrate coverage skip logic to new "requires:" syntax.
+ed25ebe170 tests: Migrate complex skip logic to new "requires:" syntax.
+</code></pre></p>
+
+<p></details></p></li>
+</ul>
+
+<h2>Summary</h2>
+
+<table>
+<thead>
+<tr>
+  <th>Test</th>
+  <th style="text-align:center;">Groups<br>run</th>
+  <th style="text-align:center;">Groups<br>skipped</th>
+  <th style="text-align:center;">Groups<br>retried</th>
+  <th style="text-align:center;">Tests<br>passed</th>
+  <th style="text-align:center;">Tests<br>skipped</th>
+  <th style="text-align:center;">Tests<br>xfailed</th>
+  <th style="text-align:center;">Tests<br>failed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a rel="noopener" target="_blank" href="https://github.com/micropython/micropython/pull/19824/tests/format_flash" title="RUN-FLASH_FORMAT">format flash</a></td>
+  <td style="text-align:center;">5</td>
+  <td style="text-align:center;"></td>
+  <td style="text-align:center;"></td>
+  <td style="text-align:center;">3</td>
+  <td style="text-align:center;">2</td>
+  <td style="text-align:center;"></td>
+  <td style="text-align:center;"></td>
+</tr>
+<tr>
+  <td><a rel="noopener" target="_blank" href="https://github.com/micropython/micropython/pull/19824/tests/run-tests.py" title="RUN-TESTS_STANDARD">run-tests.py</a></td>
+  <td style="text-align:center;">8</td>
+  <td style="text-align:center;"></td>
+  <td style="text-align:center;"></td>
+  <td style="text-align:center;">7463</td>
+  <td style="text-align:center;">1000</td>
+  <td style="text-align:center;"></td>
+  <td style="text-align:center;"><strong><a href="#anchor_RUN-TESTS_STANDARD">6</a></strong></td>
+</tr>
+<tr>
+  <td><a rel="noopener" target="_blank" href="https://github.com/micropython/micropython/pull/19824/tests/run-tests.py" title="RUN-TESTS_STANDARD_VIA_MPY">run-tests.py --via-mpy</a></td>
+  <td style="text-align:center;"></td>
+  <td style="text-align:center;"></td>
+  <td style="text-align:center;">1</td>
+  <td style="text-align:center;"></td>
+  <td style="text-align:center;"></td>
+  <td style="text-align:center;"></td>
+  <td style="text-align:center;"></td>
+</tr>
+<tr>
+  <td><a rel="noopener" target="_blank" href="https://github.com/micropython/micropython/pull/19824/tests/run-perfbench.py" title="RUN-PERFBENCH">run-perfbench.py</a></td>
+  <td style="text-align:center;">5</td>
+  <td style="text-align:center;"></td>
+  <td style="text-align:center;"></td>
+  <td style="text-align:center;">120</td>
+  <td style="text-align:center;"></td>
+  <td style="text-align:center;"></td>
+  <td style="text-align:center;"></td>
+</tr>
+<tr>
+  <td><a rel="noopener" target="_blank" href="https://github.com/micropython/micropython/pull/19824/tests/run-natmodtests.py" title="RUN-NATMODTESTS">run-natmodtests.py</a></td>
+  <td style="text-align:center;">5</td>
+  <td style="text-align:center;"></td>
+  <td style="text-align:center;"></td>
+  <td style="text-align:center;">182</td>
+  <td style="text-align:center;">23</td>
+  <td style="text-align:center;"></td>
+  <td style="text-align:center;"></td>
+</tr>
+<tr>
+  <td><a rel="noopener" target="_blank" href="https://github.com/micropython/micropython/pull/19824/tests/run-tests.py" title="RUN-TESTS_EXTMOD_HARDWARE">run-tests.py --test-dirs=extmod_hardware</a></td>
+  <td style="text-align:center;">15</td>
+  <td style="text-align:center;"></td>
+  <td style="text-align:center;"></td>
+  <td style="text-align:center;">36</td>
+  <td style="text-align:center;">125</td>
+  <td style="text-align:center;"></td>
+  <td style="text-align:center;"><strong><a href="#anchor_RUN-TESTS_EXTMOD_HARDWARE">34</a></strong></td>
+</tr>
+<tr>
+  <td>Total</td>
+  <td style="text-align:center;">38</td>
+  <td style="text-align:center;"></td>
+  <td style="text-align:center;">1</td>
+  <td style="text-align:center;">7804</td>
+  <td style="text-align:center;">1150</td>
+  <td style="text-align:center;"></td>
+  <td style="text-align:center;"><strong>40</strong></td>
+</tr>
+</tbody>
+</table>
+
+<h2>Failures</h2>
+
+<p><a name="anchor_RUN-TESTS_EXTMOD_HARDWARE"></a></p>
+
+<h3>Group: <a rel="noopener" target="_blank" href="https://github.com/micropython/micropython/pull/19824/tests/run-tests.py" title="RUN-TESTS_EXTMOD_HARDWARE">run-tests.py --test-dirs=extmod_hardware</a></h3>
+
+<table>
+<thead>
+<tr>
+  <th style="text-align:left;">Test</th>
+  <th style="text-align:center;">esp32<br/>0c30-<br/>ESP32_C3_DEVKIT</th>
+  <th style="text-align:center;">mimxrt<br/>1133-<br/>TEENSY40</th>
+  <th style="text-align:center;">nrf<br/>3c2a-<br/>ARDUINO_NANO_33</th>
+  <th style="text-align:center;">rp2<br/>5334-<br/>RPI_PICO2</th>
+  <th style="text-align:center;">rp2<br/>5334-<br/>RPI_PICO2-<br/>RISCV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left;"><a rel="noopener" target="_blank" href="https://github.com/micropython/micropython/pull/19824//tests/extmod_hardware/machine_i2c_target.py">extmod_hardware/machine_i2c_target.py</a></td>
+  <td style="text-align:center;"><sub><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@0c30-ESP32_C3_DEVKIT,a/logger_20_info.log">pass</a></em></sub> <sub><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@0c30-ESP32_C3_DEVKIT,b/logger_20_info.log">pass</a></em></sub> <sub><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@0c30-ESP32_C3_DEVKIT,c/logger_20_info.log">pass</a></em></sub><br/><sub>xfail_master_478.json</sub></td>
+  <td style="text-align:center;"><strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@1133-TEENSY40,a/logger_20_info.log">FAIL</a></strong> <strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@1133-TEENSY40,b/logger_20_info.log">FAIL</a></strong> <strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@1133-TEENSY40,c/logger_20_info.log">FAIL</a></strong><br/><sub>xfail_master_478.json</sub></td>
+  <td style="text-align:center;"><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@3c2a-ARDUINO_NANO_33,a/logger_20_info.log">skip</a></em> <em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@3c2a-ARDUINO_NANO_33,b/logger_20_info.log">skip</a></em> <em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@3c2a-ARDUINO_NANO_33,c/logger_20_info.log">skip</a></em></td>
+  <td style="text-align:center;"><strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,a/logger_20_info.log">FAIL</a></strong> <strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,b/logger_20_info.log">FAIL</a></strong> <strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,c/logger_20_info.log">FAIL</a></strong><br/><sub>xfail_master_478.json</sub></td>
+  <td style="text-align:center;"><strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,a/logger_20_info.log">FAIL</a></strong> <strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,b/logger_20_info.log">FAIL</a></strong> <strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,c/logger_20_info.log">FAIL</a></strong><br/><sub>xfail_master_478.json</sub></td>
+</tr>
+<tr>
+  <td style="text-align:left;"><a rel="noopener" target="_blank" href="https://github.com/micropython/micropython/pull/19824//tests/extmod_hardware/machine_pwm.py">extmod_hardware/machine_pwm.py</a></td>
+  <td style="text-align:center;"><strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@0c30-ESP32_C3_DEVKIT,a/logger_20_info.log">FAIL</a></strong> <strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@0c30-ESP32_C3_DEVKIT,b/logger_20_info.log">FAIL</a></strong> <strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@0c30-ESP32_C3_DEVKIT,c/logger_20_info.log">FAIL</a></strong></td>
+  <td style="text-align:center;"><sub><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@1133-TEENSY40,a/logger_20_info.log">pass</a></em></sub> <sub><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@1133-TEENSY40,b/logger_20_info.log">pass</a></em></sub> <sub><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@1133-TEENSY40,c/logger_20_info.log">pass</a></em></sub></td>
+  <td style="text-align:center;"><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@3c2a-ARDUINO_NANO_33,a/logger_20_info.log">skip</a></em> <em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@3c2a-ARDUINO_NANO_33,b/logger_20_info.log">skip</a></em> <em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@3c2a-ARDUINO_NANO_33,c/logger_20_info.log">skip</a></em></td>
+  <td style="text-align:center;"><strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,a/logger_20_info.log">FAIL</a></strong> <strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,b/logger_20_info.log">FAIL</a></strong> <strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,c/logger_20_info.log">FAIL</a></strong><br/><sub>xfail_master_478.json</sub></td>
+  <td style="text-align:center;"><strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,a/logger_20_info.log">FAIL</a></strong> <strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,b/logger_20_info.log">FAIL</a></strong> <strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,c/logger_20_info.log">FAIL</a></strong><br/><sub>xfail_master_478.json</sub></td>
+</tr>
+<tr>
+  <td style="text-align:left;"><a rel="noopener" target="_blank" href="https://github.com/micropython/micropython/pull/19824//tests/extmod_hardware/machine_uart_irq_break.py">extmod_hardware/machine_uart_irq_break.py</a></td>
+  <td style="text-align:center;"><sub><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@0c30-ESP32_C3_DEVKIT,a/logger_20_info.log">pass</a></em></sub> <sub><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@0c30-ESP32_C3_DEVKIT,b/logger_20_info.log">pass</a></em></sub> <sub><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@0c30-ESP32_C3_DEVKIT,c/logger_20_info.log">pass</a></em></sub></td>
+  <td style="text-align:center;"><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@1133-TEENSY40,a/logger_20_info.log">skip</a></em> <em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@1133-TEENSY40,b/logger_20_info.log">FAIL</a></em> <em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@1133-TEENSY40,c/logger_20_info.log">skip</a></em></td>
+  <td style="text-align:center;"><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@3c2a-ARDUINO_NANO_33,a/logger_20_info.log">skip</a></em> <em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@3c2a-ARDUINO_NANO_33,b/logger_20_info.log">skip</a></em> <em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@3c2a-ARDUINO_NANO_33,c/logger_20_info.log">skip</a></em></td>
+  <td style="text-align:center;"><strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,a/logger_20_info.log">FAIL</a></strong> <strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,b/logger_20_info.log">FAIL</a></strong> <strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,c/logger_20_info.log">FAIL</a></strong><br/><sub>xfail_master_478.json</sub></td>
+  <td style="text-align:center;"><strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,a/logger_20_info.log">FAIL</a></strong> <strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,b/logger_20_info.log">FAIL</a></strong> <strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,c/logger_20_info.log">FAIL</a></strong><br/><sub>xfail_master_478.json</sub></td>
+</tr>
+<tr>
+  <td style="text-align:left;"><a rel="noopener" target="_blank" href="https://github.com/micropython/micropython/pull/19824//tests/extmod_hardware/machine_uart_irq_rx.py">extmod_hardware/machine_uart_irq_rx.py</a></td>
+  <td style="text-align:center;"><sub><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@0c30-ESP32_C3_DEVKIT,a/logger_20_info.log">pass</a></em></sub> <sub><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@0c30-ESP32_C3_DEVKIT,b/logger_20_info.log">pass</a></em></sub> <sub><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@0c30-ESP32_C3_DEVKIT,c/logger_20_info.log">pass</a></em></sub></td>
+  <td style="text-align:center;"><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@1133-TEENSY40,a/logger_20_info.log">skip</a></em> <em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@1133-TEENSY40,b/logger_20_info.log">skip</a></em> <em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@1133-TEENSY40,c/logger_20_info.log">skip</a></em></td>
+  <td style="text-align:center;"><strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@3c2a-ARDUINO_NANO_33,a/logger_20_info.log">FAIL</a></strong> <strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@3c2a-ARDUINO_NANO_33,b/logger_20_info.log">FAIL</a></strong> <strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@3c2a-ARDUINO_NANO_33,c/logger_20_info.log">FAIL</a></strong><br/><sub>xfail_master_478.json</sub></td>
+  <td style="text-align:center;"><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,a/logger_20_info.log">skip</a></em> <em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,b/logger_20_info.log">skip</a></em> <em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,c/logger_20_info.log">skip</a></em></td>
+  <td style="text-align:center;"><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,a/logger_20_info.log">skip</a></em> <em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,b/logger_20_info.log">skip</a></em> <em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,c/logger_20_info.log">skip</a></em></td>
+</tr>
+<tr>
+  <td style="text-align:left;"><a rel="noopener" target="_blank" href="https://github.com/micropython/micropython/pull/19824//tests/extmod_hardware/machine_uart_irq_rxidle.py">extmod_hardware/machine_uart_irq_rxidle.py</a></td>
+  <td style="text-align:center;"><sub><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@0c30-ESP32_C3_DEVKIT,a/logger_20_info.log">pass</a></em></sub> <sub><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@0c30-ESP32_C3_DEVKIT,b/logger_20_info.log">pass</a></em></sub> <sub><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@0c30-ESP32_C3_DEVKIT,c/logger_20_info.log">pass</a></em></sub></td>
+  <td style="text-align:center;"><sub><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@1133-TEENSY40,a/logger_20_info.log">pass</a></em></sub> <sub><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@1133-TEENSY40,b/logger_20_info.log">pass</a></em></sub> <sub><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@1133-TEENSY40,c/logger_20_info.log">pass</a></em></sub></td>
+  <td style="text-align:center;"><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@3c2a-ARDUINO_NANO_33,a/logger_20_info.log">skip</a></em> <em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@3c2a-ARDUINO_NANO_33,b/logger_20_info.log">skip</a></em> <em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@3c2a-ARDUINO_NANO_33,c/logger_20_info.log">skip</a></em></td>
+  <td style="text-align:center;"><strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,a/logger_20_info.log">FAIL</a></strong> <strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,b/logger_20_info.log">FAIL</a></strong> <strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,c/logger_20_info.log">FAIL</a></strong><br/><sub>xfail_master_478.json</sub></td>
+  <td style="text-align:center;"><strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,a/logger_20_info.log">FAIL</a></strong> <strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,b/logger_20_info.log">FAIL</a></strong> <strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,c/logger_20_info.log">FAIL</a></strong><br/><sub>xfail_master_478.json</sub></td>
+</tr>
+</tbody>
+</table>
+
+<p><a name="anchor_RUN-TESTS_STANDARD"></a></p>
+
+<h3>Group: <a rel="noopener" target="_blank" href="https://github.com/micropython/micropython/pull/19824/tests/run-tests.py" title="RUN-TESTS_STANDARD">run-tests.py</a></h3>
+
+<table>
+<thead>
+<tr>
+  <th style="text-align:left;">Test</th>
+  <th style="text-align:center;">esp32<br/>1426-<br/>ESP32_H2_DEVKIT</th>
+  <th style="text-align:center;">mimxrt<br/>1133-<br/>TEENSY40</th>
+  <th style="text-align:center;">nrf<br/>3c2a-<br/>ARDUINO_NANO_33</th>
+  <th style="text-align:center;">rp2<br/>5334-<br/>RPI_PICO2</th>
+  <th style="text-align:center;">rp2<br/>5334-<br/>RPI_PICO2-<br/>RISCV</th>
+  <th style="text-align:center;">rp2<br/>5f2c-<br/>RPI_PICO_W</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left;"><a rel="noopener" target="_blank" href="https://github.com/micropython/micropython/pull/19824//tests/extmod/machine_mem_backup_slice.py">extmod/machine_mem_backup_slice.py</a></td>
+  <td style="text-align:center;"><sub><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD@1426-ESP32_H2_DEVKIT,a/logger_20_info.log">pass</a></em></sub></td>
+  <td style="text-align:center;"><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD@1133-TEENSY40,a/logger_20_info.log">skip</a></em></td>
+  <td style="text-align:center;"><strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD@3c2a-ARDUINO_NANO_33,a/logger_20_info.log">FAIL</a></strong> <strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD@3c2a-ARDUINO_NANO_33,b/logger_20_info.log">FAIL</a></strong> <strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD@3c2a-ARDUINO_NANO_33,c/logger_20_info.log">FAIL</a></strong></td>
+  <td style="text-align:center;"><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD@5334-RPI_PICO2,a/logger_20_info.log">skip</a></em></td>
+  <td style="text-align:center;"><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD@5334-RPI_PICO2-RISCV,a/logger_20_info.log">skip</a></em></td>
+  <td style="text-align:center;"><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD@5f2c-RPI_PICO_W,a/logger_20_info.log">skip</a></em></td>
+</tr>
+<tr>
+  <td style="text-align:left;"><a rel="noopener" target="_blank" href="https://github.com/micropython/micropython/pull/19824//tests/extmod/machine_uart_irq_txidle.py">extmod/machine_uart_irq_txidle.py</a></td>
+  <td style="text-align:center;"><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD@1426-ESP32_H2_DEVKIT,a/logger_20_info.log">skip</a></em></td>
+  <td style="text-align:center;"><sub><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD@1133-TEENSY40,a/logger_20_info.log">pass</a></em></sub></td>
+  <td style="text-align:center;"><strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD@3c2a-ARDUINO_NANO_33,a/logger_20_info.log">FAIL</a></strong> <strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD@3c2a-ARDUINO_NANO_33,b/logger_20_info.log">FAIL</a></strong> <strong><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD@3c2a-ARDUINO_NANO_33,c/logger_20_info.log">FAIL</a></strong><br/><sub>xfail_master_478.json</sub></td>
+  <td style="text-align:center;"><sub><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD@5334-RPI_PICO2,a/logger_20_info.log">pass</a></em></sub></td>
+  <td style="text-align:center;"><sub><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD@5334-RPI_PICO2-RISCV,a/logger_20_info.log">pass</a></em></sub></td>
+  <td style="text-align:center;"><sub><em><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD@5f2c-RPI_PICO_W,a/logger_20_info.log">pass</a></em></sub></td>
+</tr>
+</tbody>
+</table>
+
+<h2>Testsgroups errors - ignored and retried</h2>
+
+<table>
+<thead>
+<tr>
+  <th>Testgroup</th>
+  <th>Logfile</th>
+  <th>Error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a rel="noopener" target="_blank" href="https://github.com/micropython/micropython/pull/19824/tests/run-tests.py" title="RUN-TESTS_STANDARD_VIA_MPY">run-tests.py --via-mpy</a> <br> 1426-ESP32<em>H2</em>DEVKIT</td>
+  <td><a rel="noopener" target="_blank" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD_VIA_MPY@1426-ESP32_H2_DEVKIT,a/logger_20_info.log">logfile</a></td>
+  <td><pre><code>RUN-TESTS_STANDARD_VIA_MPY@1426-ESP32_H2_DEVKIT,a: Terminating test due to: TransportError('failed to access /dev/ttyACM7')</code></pre></td>
+</tr>
+</tbody>
+</table>
+
+<h2>Testsgroups which where skipped</h2>
+
+<table>
+<thead>
+<tr>
+  <th>Testgroup</th>
+  <th>Logfile</th>
+  <th>Skip Reason</th>
+</tr>
+</thead>
+</table>
+
+</body>
+</html>
