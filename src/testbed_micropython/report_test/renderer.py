@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import itertools
 import logging
 import pathlib
 
@@ -11,8 +12,12 @@ from octoprobe.util_constants import DirectoryTag
 
 from testbed_micropython.report_test import util_constants
 from testbed_micropython.report_test.util_baseclasses import GitRef, ResultTestGroup
-from testbed_micropython.report_test.util_html import HTML_STYLE, link
+from testbed_micropython.report_test.util_html import HTML_STYLE, Icon, link
 from testbed_micropython.report_test.util_testreport import Data
+from testbed_micropython.report_test.util_testreport_by_test import (
+    Group,
+    icon_test_outcome,
+)
 from testbed_micropython.report_test.util_testreport_summary import DataSummaryLine
 
 logger = logging.getLogger(__name__)
@@ -142,6 +147,7 @@ class ReportRenderer:
             self._render_testgroups(
                 title="Testsgroups errors - ignored and retried",
                 column_msg="Error",
+                icon=Icon.RUN_ERROR,
                 testgroups=[
                     (g, g.msg_error) for g in self.data.testgroups_error_ordered
                 ],
@@ -149,6 +155,7 @@ class ReportRenderer:
             self._render_testgroups(
                 title="Testsgroups which where skipped",
                 column_msg="Skip Reason",
+                icon=None,
                 testgroups=[
                     (g, g.msg_skipped) for g in self.data.testgroups_success_ordered
                 ],
@@ -271,48 +278,70 @@ class ReportRenderer:
 
     def _render_failures(self, only_failures: bool) -> None:
         data = self.data
+
+        groups = data.summary_by_test(only_failures=only_failures)
+        # 'groups' is sorted by FUT
+        groups_by_fut = itertools.groupby(
+            groups, key=lambda group: group.testgroup.required_fut
+        )
+        for fut, groups_fut_iter in groups_by_fut:
+            groups_fut = list(groups_fut_iter)
+            icon_fut = icon_test_outcome(
+                outcomes=(o for group in groups_fut for o in group.outcomes)
+            )
+            tags.p(tags.a(name=util_constants.anchor_fut(fut=fut)))
+            tags.h3(icon_fut.html(), f" FUT: {fut or 'unknown'}")
+            for group in groups_fut:
+                self._render_failures_group(group=group)
+
+    def _render_failures_group(self, *, group: Group) -> None:
+        data = self.data
         rc = data.result_context
 
-        last_fut: str | None = None
-        for group in data.summary_by_test(only_failures=only_failures):
-            fut = group.testgroup.required_fut
-            if fut != last_fut:
-                tags.p(tags.a(name=util_constants.anchor_fut(fut=fut)))
-                tags.h3(f"FUT: {fut or 'unknown'}")
-                last_fut = fut
-            tags.p(tags.a(name=group.group_anchor))
-            tags.h4("Testrunspec: ", group.testgroup.testgroup_html(result_context=rc))
-            if group.tentacle_reference:
-                tags.p(f"Reference: {group.tentacle_reference}")
+        tags.p(tags.a(name=group.group_anchor))
+        tags.h4(
+            group.icon.html(),
+            " Testrunspec: ",
+            group.testgroup.testgroup_html(result_context=rc),
+        )
+        if group.tentacle_reference:
+            tags.p(f"Reference: {group.tentacle_reference}")
 
-            with tags.table():
-                with tags.thead(), tags.tr():
-                    tags.th("Test")
-                    for outcome_column in group.outcome_columns_sorted:
-                        with tags.th():
-                            for i, header_line in enumerate(
-                                outcome_column.header_lines
-                            ):
-                                if i > 0:
-                                    tags.br()
-                                text(header_line)
-                with tags.tbody():
-                    for outcomes_for_one_test in group:
-                        with tags.tr():
-                            tags.td(outcomes_for_one_test.test_name_link(rc))
-                            for outcome_column in group.outcome_columns_sorted:
-                                outcomes_for_one_test.outcome_cell(
-                                    outcome_column=outcome_column,
-                                    fix_links=self._fix_links,
-                                    xfail_files=data.xfail_files,
-                                )
+        with tags.table():
+            with tags.thead(), tags.tr():
+                tags.th("Test")
+                for outcome_column in group.outcome_columns_sorted:
+                    with tags.th():
+                        for i, header_line in enumerate(outcome_column.header_lines):
+                            if i > 0:
+                                tags.br()
+                            text(header_line)
+            with tags.tbody():
+                for outcomes_for_one_test in group:
+                    with tags.tr():
+                        tags.td(
+                            outcomes_for_one_test.icon.html(),
+                            " ",
+                            outcomes_for_one_test.test_name_link(rc),
+                        )
+                        for outcome_column in group.outcome_columns_sorted:
+                            outcomes_for_one_test.outcome_cell(
+                                outcome_column=outcome_column,
+                                fix_links=self._fix_links,
+                                xfail_files=data.xfail_files,
+                            )
 
     def _render_testgroups(
         self,
+        *,
         title: str,
         column_msg: str,
+        icon: Icon | None,
         testgroups: list[tuple[ResultTestGroup, str]],
     ) -> None:
+        """
+        icon: If not None, every line starts with this icon.
+        """
         rc = self.data.result_context
 
         rows = [(testgroup, msg) for testgroup, msg in testgroups if msg]
@@ -329,6 +358,7 @@ class ReportRenderer:
                 for testgroup, msg in rows:
                     with tags.tr():
                         tags.td(
+                            *([icon.html(), " "] if icon is not None else []),
                             testgroup.testgroup_html(result_context=rc),
                             tags.br(),
                             testgroup.tentacle_variant,

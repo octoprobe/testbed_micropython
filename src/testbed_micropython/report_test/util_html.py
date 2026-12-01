@@ -78,6 +78,24 @@ class Icon(enum.Enum):
     def icon(self) -> str:
         return self.value.icon
 
+    def html(self) -> tags.span:
+        """
+        The icon with a title (tooltip).
+        """
+        return tags.span(self.icon(), title=f"{self.term()}: {self.comment()}")
+
+    @staticmethod
+    def factory_test_outcome(*, passed: bool, failed: bool) -> Icon:
+        """
+        passed: At least one test passed (or xfailed).
+        failed: At least one test failed.
+        """
+        if failed:
+            return Icon.FLAKY if passed else Icon.FAILED
+        if passed:
+            return Icon.PASSED
+        return Icon.SKIPPED
+
 
 HTML_STYLE = """
 body {

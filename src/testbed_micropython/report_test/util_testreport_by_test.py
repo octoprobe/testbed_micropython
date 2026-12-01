@@ -25,9 +25,23 @@ from octoprobe import util_constants
 from . import util_xfail
 from .util_baseclasses import Outcome, ResultContext, ResultTestGroup, ResultTestOutcome
 from .util_constants import anchor_testrunspec
-from .util_html import link
+from .util_html import Icon, link
 
 logger = logging.getLogger(__name__)
+
+
+def icon_test_outcome(*, outcomes: typing.Iterable[TestOutcome]) -> Icon:
+    """
+    Evaluate all outcomes and return the icon.
+    """
+    passed = False
+    failed = False
+    for outcome in outcomes:
+        if outcome.test_outcome.outcome == Outcome.FAILED:
+            failed = True
+        elif outcome.test_outcome.outcome in (Outcome.PASSED, Outcome.XFAILED):
+            passed = True
+    return Icon.factory_test_outcome(passed=passed, failed=failed)
 
 
 @dataclasses.dataclass(repr=True, slots=True)
@@ -139,6 +153,10 @@ class OutcomesForOneTest(list[TestOutcome]):
         return cell
 
     @property
+    def icon(self) -> Icon:
+        return icon_test_outcome(outcomes=self)
+
+    @property
     def has_failed(self) -> bool:
         return any(outcome.test_outcome.outcome == Outcome.FAILED for outcome in self)
 
@@ -206,6 +224,18 @@ class Group(list[OutcomesForOneTest]):
     def __post_init__(self) -> None:
         assert isinstance(self.outcome_columns, set)
         assert isinstance(self._outcome_columns_sorted, list | None)
+
+    @property
+    def outcomes(self) -> typing.Iterator[TestOutcome]:
+        """
+        All outcomes of all tests in this group.
+        """
+        for outcomes_for_one_test in self:
+            yield from outcomes_for_one_test
+
+    @property
+    def icon(self) -> Icon:
+        return icon_test_outcome(outcomes=self.outcomes)
 
     @property
     def outcome_columns_sorted(self) -> list[OutcomeColumn]:
