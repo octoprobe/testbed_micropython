@@ -11,7 +11,7 @@ from dominate.util import raw, text
 from git_cached_repo.git_cached_repo import GitMetadata
 from octoprobe.util_constants import DirectoryTag
 
-from testbed_micropython.report_test import util_constants
+from testbed_micropython.report_test import util_constants, util_dominate_table
 from testbed_micropython.report_test.util_baseclasses import GitRef, ResultTestGroup
 from testbed_micropython.report_test.util_html import (
     HTML_SCRIPT_OPEN_DETAILS,
@@ -309,18 +309,26 @@ class ReportRenderer:
                     tags.th("FUT", rowspan=2)
                     tags.th("Test", rowspan=2)
                     tags.th("Icon", rowspan=2)
-                    for line1, group_iter in itertools.groupby(
-                        header_columns, key=lambda c: c.line1
-                    ):
-                        tags.th(line1, colspan=len(list(group_iter)))
+                    header_spans = util_dominate_table.spans(
+                        items=header_columns, key=lambda c: c.line1
+                    )
+                    for column, span in zip(header_columns, header_spans, strict=True):
+                        if span > 0:
+                            tags.th(column.line1, **util_dominate_table.colspan(span))
                 # Header row 2: the columns
                 with tags.tr():
                     for column in header_columns:
                         tags.th(column.line2)
+            lines = self.data.summary
+            # Merge equal FUTs. The 'Total' line (FUT None) is never merged.
+            fut_spans = util_dominate_table.spans(
+                items=lines, key=lambda line: fut(line) or None
+            )
             with tags.tbody():
-                for line in self.data.summary:
+                for line, fut_span in zip(lines, fut_spans, strict=True):
                     with tags.tr():
-                        tags.td(fut(line))
+                        if fut_span > 0:
+                            tags.td(fut(line), **util_dominate_table.rowspan(fut_span))
                         tags.td(label(line))
                         tags.td(line.icon.html())
                         for column in columns:
@@ -376,8 +384,16 @@ class ReportRenderer:
                 # Header row 1: mcu
                 with tags.tr():
                     tags.th("Test", rowspan=2)
-                    for outcome_column in group.outcome_columns_sorted:
-                        tags.th(outcome_column.mcu)
+                    columns = group.outcome_columns_sorted
+                    mcu_spans = util_dominate_table.spans(
+                        items=columns, key=lambda c: c.mcu
+                    )
+                    for outcome_column, span in zip(columns, mcu_spans, strict=True):
+                        if span > 0:
+                            tags.th(
+                                outcome_column.mcu,
+                                **util_dominate_table.colspan(span),
+                            )
                 # Header row 2: tentacle
                 with tags.tr():
                     for outcome_column in group.outcome_columns_sorted:
