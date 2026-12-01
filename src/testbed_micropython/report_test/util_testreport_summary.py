@@ -61,7 +61,15 @@ class DataSummaryLine:
                 assert result.outcome == Outcome.PASSED
                 line.tests_passed += 1
 
-        lines = sorted(dict_summary.values(), key=lambda line: line.label_order)
+        # Sort by FUT, then by testrunspec
+        lines = sorted(
+            dict_summary.values(),
+            key=lambda line: (
+                (line.testgroup.required_fut_order, line.label_order)
+                if line.testgroup is not None
+                else (0, line.label_order)
+            ),
+        )
 
         total_line = DataSummaryLine(label="Total")
         for line in lines:

@@ -135,6 +135,9 @@ ed25ebe170 tests: Migrate complex skip logic to new "requires:" syntax.</pre>
       <thead>
         <tr>
           <th>
+            FUT
+          </th>
+          <th>
             Test
           </th>
           <th>
@@ -177,6 +180,9 @@ ed25ebe170 tests: Migrate complex skip logic to new "requires:" syntax.</pre>
       <tbody>
         <tr>
           <td>
+            FUT_MCU_ONLY
+          </td>
+          <td>
             <a href="https://github.com/micropython/micropython/pull/19824/tests/format_flash" title="RUN-FLASH_FORMAT">
               format flash
             </a>
@@ -200,6 +206,9 @@ ed25ebe170 tests: Migrate complex skip logic to new "requires:" syntax.</pre>
           </td>
         </tr>
         <tr>
+          <td>
+            FUT_MCU_ONLY
+          </td>
           <td>
             <a href="https://github.com/micropython/micropython/pull/19824/tests/run-tests.py" title="RUN-TESTS_STANDARD">
               run-tests.py
@@ -228,6 +237,9 @@ ed25ebe170 tests: Migrate complex skip logic to new "requires:" syntax.</pre>
         </tr>
         <tr>
           <td>
+            FUT_MCU_ONLY
+          </td>
+          <td>
             <a href="https://github.com/micropython/micropython/pull/19824/tests/run-tests.py" title="RUN-TESTS_STANDARD_VIA_MPY">
               run-tests.py --via-mpy
             </a>
@@ -250,28 +262,8 @@ ed25ebe170 tests: Migrate complex skip logic to new "requires:" syntax.</pre>
         </tr>
         <tr>
           <td>
-            <a href="https://github.com/micropython/micropython/pull/19824/tests/run-perfbench.py" title="RUN-PERFBENCH">
-              run-perfbench.py
-            </a>
+            FUT_MCU_ONLY
           </td>
-          <td>
-            5
-          </td>
-          <td>
-          </td>
-          <td>
-          </td>
-          <td>
-            120
-          </td>
-          <td>
-          </td>
-          <td>
-          </td>
-          <td>
-          </td>
-        </tr>
-        <tr>
           <td>
             <a href="https://github.com/micropython/micropython/pull/19824/tests/run-natmodtests.py" title="RUN-NATMODTESTS">
               run-natmodtests.py
@@ -296,6 +288,35 @@ ed25ebe170 tests: Migrate complex skip logic to new "requires:" syntax.</pre>
           </td>
         </tr>
         <tr>
+          <td>
+            FUT_EXTMOD_HARDWARE
+          </td>
+          <td>
+            <a href="https://github.com/micropython/micropython/pull/19824/tests/run-perfbench.py" title="RUN-PERFBENCH">
+              run-perfbench.py
+            </a>
+          </td>
+          <td>
+            5
+          </td>
+          <td>
+          </td>
+          <td>
+          </td>
+          <td>
+            120
+          </td>
+          <td>
+          </td>
+          <td>
+          </td>
+          <td>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            FUT_EXTMOD_HARDWARE
+          </td>
           <td>
             <a href="https://github.com/micropython/micropython/pull/19824/tests/run-tests.py" title="RUN-TESTS_EXTMOD_HARDWARE">
               run-tests.py --test-dirs=extmod_hardware
@@ -323,6 +344,8 @@ ed25ebe170 tests: Migrate complex skip logic to new "requires:" syntax.</pre>
           </td>
         </tr>
         <tr>
+          <td>
+          </td>
           <td>
             Total
           </td>

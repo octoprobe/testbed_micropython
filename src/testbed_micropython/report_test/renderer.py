@@ -254,6 +254,11 @@ class ReportRenderer:
                 return line.label
             return line.testgroup.testgroup_html(result_context=rc)
 
+        def fut(line: DataSummaryLine) -> str:
+            if line.testgroup is None:
+                return ""
+            return line.testgroup.required_fut
+
         def tests_failed(line: DataSummaryLine) -> tags.html_tag | str:
             if line.tests_failed == 0:
                 return ""
@@ -264,6 +269,7 @@ class ReportRenderer:
 
         with tags.table():
             with tags.thead(), tags.tr():
+                tags.th("FUT")
                 tags.th("Test")
                 for line1, line2, _attribute in columns:
                     tags.th(line1, tags.br(), line2)
@@ -271,6 +277,7 @@ class ReportRenderer:
             with tags.tbody():
                 for line in self.data.summary:
                     with tags.tr():
+                        tags.td(fut(line))
                         tags.td(label(line))
                         for _line1, _line2, attribute in columns:
                             tags.td(_hidezero(getattr(line, attribute)))
