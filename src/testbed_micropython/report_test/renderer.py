@@ -137,8 +137,8 @@ class ReportRenderer:
             self._render_header(action_url=action_url)
             tags.h2("Summary")
             self._render_summary(columns=_COLUMNS_GROUPS + _COLUMNS_TESTS)
-            tags.h2("Failures")
-            self._render_failures()
+            tags.h2("Group by FUT (Feature under Test)")
+            self._render_failures(only_failures=False)
             self._render_testgroups(
                 title="Testsgroups errors - ignored and retried",
                 column_msg="Error",
@@ -190,7 +190,7 @@ class ReportRenderer:
             self._render_summary(columns=_COLUMNS_TESTS)
             with tags.details(open=True):
                 tags.summary("Failures")
-                self._render_failures()
+                self._render_failures(only_failures=True)
         return doc
 
     def _render_header(self, action_url: str | None) -> None:
@@ -269,11 +269,11 @@ class ReportRenderer:
                             tags.td(_hidezero(getattr(line, attribute)))
                         tags.td(tests_failed(line))
 
-    def _render_failures(self) -> None:
+    def _render_failures(self, only_failures: bool) -> None:
         data = self.data
         rc = data.result_context
 
-        for group in data.summary_by_test:
+        for group in data.summary_by_test(only_failures=only_failures):
             tags.p(tags.a(name=group.group_anchor))
             tags.h3("Group: ", group.testgroup.testgroup_html(result_context=rc))
             if group.tentacle_reference:

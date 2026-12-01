@@ -105,11 +105,13 @@ class Data:
             self.testgroups,
         )
 
-    @property
-    def summary_by_test(self) -> SummaryByTest:
+    def summary_by_test(self, only_failures: bool) -> SummaryByTest:
         from .util_testreport_by_test import SummaryByTest
 
-        return SummaryByTest.factory(self.testgroups_success)
+        return SummaryByTest.factory(
+            self.testgroups_success,
+            only_failures=only_failures,
+        )
 
     @property
     def tests_total(self) -> int:

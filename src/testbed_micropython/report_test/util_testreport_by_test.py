@@ -139,14 +139,10 @@ class OutcomesForOneTest(list[TestOutcome]):
         return cell
 
     @property
-    def interesting(self) -> bool:
-        """
-        A boring tentacle_combination is, when there is at least on failed outcome.
-        """
-        for outcome in self:
-            if outcome.test_outcome.outcome == Outcome.FAILED:
-                return True
-        return False
+    def has_failed(self) -> bool:
+        return any(
+            outcome.test_outcome.outcome == Outcome.FAILED for outcome in self
+        )
 
 
 @dataclasses.dataclass(slots=True, frozen=True, order=True, unsafe_hash=True)
@@ -269,7 +265,14 @@ class SummaryByTest(list[Group]):
         return group
 
     @staticmethod
-    def factory(testgroups: list[ResultTestGroup]) -> SummaryByTest:
+    def factory(
+        testgroups: list[ResultTestGroup],
+        only_failures: bool,
+    ) -> SummaryByTest:
+        """
+        only_failures: Just keep tests with at least one failed outcome
+        and drop the groups which then become empty.
+        """
         groups = SummaryByTest()
         for testgroup in testgroups:
             group = groups.find_or_new(testgroup=testgroup)
@@ -293,20 +296,10 @@ class SummaryByTest(list[Group]):
                     )
                 )
 
-        # Just keep interesting tests. Purge tests with only pass/skip.
-        for group in groups:
-            assert isinstance(group, Group)
-
-            tobe_removed: list[OutcomesForOneTest] = []
-            for outcomes_for_one_test in group:
-                if not outcomes_for_one_test.interesting:
-                    tobe_removed.append(outcomes_for_one_test)
-
-            for x in tobe_removed:
-                group.remove(x)
-
-        # Just keep the groups which have outcomes.
-        groups = SummaryByTest(g for g in groups if len(g) > 0)
+        if only_failures:
+            for group in groups:
+                group[:] = [o for o in group if o.has_failed]
+            groups = SummaryByTest(g for g in groups if len(g) > 0)
 
         groups.sort(key=lambda g: g.group_name)
         groups.print()

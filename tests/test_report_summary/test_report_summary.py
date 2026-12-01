@@ -95,6 +95,7 @@ def _test_report_summary(directory_testcase: pathlib.Path) -> None:
 
     for filename in filenames:
         prettify(filename_html=filename)
+    for filename in filenames:
         assert_git_unchanged(filename)
 
 
