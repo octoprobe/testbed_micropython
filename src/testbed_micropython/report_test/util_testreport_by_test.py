@@ -30,6 +30,10 @@ from .util_html import Icon, link
 logger = logging.getLogger(__name__)
 
 
+def count_failed(*, outcomes: typing.Iterable[TestOutcome]) -> int:
+    return sum(1 for o in outcomes if o.test_outcome.outcome == Outcome.FAILED)
+
+
 def icon_test_outcome(*, outcomes: typing.Iterable[TestOutcome]) -> Icon:
     """
     Evaluate all outcomes and return the icon.

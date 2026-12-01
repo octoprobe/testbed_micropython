@@ -12,10 +12,16 @@ from octoprobe.util_constants import DirectoryTag
 
 from testbed_micropython.report_test import util_constants
 from testbed_micropython.report_test.util_baseclasses import GitRef, ResultTestGroup
-from testbed_micropython.report_test.util_html import HTML_STYLE, Icon, link
+from testbed_micropython.report_test.util_html import (
+    HTML_SCRIPT_OPEN_DETAILS,
+    HTML_STYLE,
+    Icon,
+    link,
+)
 from testbed_micropython.report_test.util_testreport import Data
 from testbed_micropython.report_test.util_testreport_by_test import (
     Group,
+    count_failed,
     icon_test_outcome,
 )
 from testbed_micropython.report_test.util_testreport_summary import DataSummaryLine
@@ -137,6 +143,9 @@ class ReportRenderer:
         action_url: str | None,
     ) -> dominate.document:
         doc = self._new_document(title=title)
+        with doc.head:
+            # Not in the PR report: Github strips <script>.
+            tags.script(raw(HTML_SCRIPT_OPEN_DETAILS))
         with doc:
             tags.h1(title)
             self._render_header(action_url=action_url)
@@ -295,24 +304,37 @@ class ReportRenderer:
         )
         for fut, groups_fut_iter in groups_by_fut:
             groups_fut = list(groups_fut_iter)
-            icon_fut = icon_test_outcome(
-                outcomes=(o for group in groups_fut for o in group.outcomes)
-            )
-            tags.p(tags.a(name=util_constants.anchor_fut(fut=fut)))
-            tags.h3(icon_fut.html(), f" FUT: {fut or 'unknown'}")
-            for group in groups_fut:
-                self._render_failures_group(group=group)
+            outcomes_fut = [o for group in groups_fut for o in group.outcomes]
+            with tags.details(id=util_constants.anchor_fut(fut=fut)):
+                with tags.summary(cls="fut"):
+                    tags.strong(
+                        icon_test_outcome(outcomes=outcomes_fut).html(),
+                        f" FUT: {fut or 'unknown'}",
+                        _text_failed(count=count_failed(outcomes=outcomes_fut)),
+                    )
+                # <dd> is indented by default: No CSS required (Github strips CSS).
+                with tags.dl(), tags.dd():
+                    for group in groups_fut:
+                        self._render_failures_group(group=group)
 
     def _render_failures_group(self, *, group: Group) -> None:
         data = self.data
         rc = data.result_context
 
-        tags.p(tags.a(name=group.group_anchor))
-        tags.h4(
-            group.icon.html(),
-            " Testrunspec: ",
-            group.testgroup.testgroup_html(result_context=rc),
-        )
+        with tags.details(id=group.group_anchor):
+            with tags.summary(cls="testrunspec"):
+                tags.strong(
+                    group.icon.html(),
+                    " Testrunspec: ",
+                    group.testgroup.testgroup_html(result_context=rc),
+                    _text_failed(count=count_failed(outcomes=group.outcomes)),
+                )
+            self._render_failures_group_table(group=group)
+
+    def _render_failures_group_table(self, *, group: Group) -> None:
+        data = self.data
+        rc = data.result_context
+
         if group.tentacle_reference:
             tags.p(f"Reference: {group.tentacle_reference}")
 
@@ -374,3 +396,12 @@ class ReportRenderer:
                         )
                         tags.td(self._link_fixed(testgroup.log_output, label="logfile"))
                         tags.td(tags.pre(tags.code(self._fix_links(msg))))
+
+
+def _text_failed(*, count: int) -> str:
+    """
+    Example: ' - 6 failed'
+    """
+    if count == 0:
+        return ""
+    return f" - {count} failed"

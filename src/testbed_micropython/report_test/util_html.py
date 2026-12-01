@@ -107,6 +107,37 @@ table, th, td {
   border-collapse: collapse;
   padding: 4px;
 }
+summary {
+  cursor: pointer;
+}
+summary.fut {
+  font-size: 1.17em;
+  margin: 1em 0;
+}
+summary.testrunspec {
+  margin: 0.5em 0;
+}
+"""
+
+HTML_SCRIPT_OPEN_DETAILS = """
+// Open all <details> containing the anchor - the anchor would not be visible otherwise.
+function openDetailsForHash() {
+    if (!location.hash) {
+        return;
+    }
+    const target = document.getElementById(decodeURIComponent(location.hash.substring(1)));
+    if (target === null) {
+        return;
+    }
+    for (let e = target; e !== null; e = e.parentElement) {
+        if (e.tagName === "DETAILS") {
+            e.open = true;
+        }
+    }
+    target.scrollIntoView();
+}
+window.addEventListener("hashchange", openDetailsForHash);
+window.addEventListener("DOMContentLoaded", openDetailsForHash);
 """
 
 
