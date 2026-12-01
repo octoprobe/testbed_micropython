@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import dataclasses
 import itertools
 import logging
 import pathlib
@@ -33,19 +34,42 @@ def _hidezero(i: int) -> str:
     return "" if i == 0 else str(i)
 
 
-_COLUMNS_GROUPS: list[tuple[str, str, str]] = [
-    ("Groups", "run", "group_run"),
-    ("Groups", "skipped", "group_skipped"),
-    ("Groups", "retried", "group_error"),
+@dataclasses.dataclass(frozen=True, slots=True)
+class SummaryColumn:
+    """
+    A column in the table 'Summary'.
+    """
+
+    line1: str
+    """
+    Header row 1. Example: 'Groups'
+    Neighbouring columns with the same 'line1' are merged (colspan).
+    """
+    line2: str
+    """
+    Header row 2. Example: 'run'
+    """
+    member_name: str
+    """
+    The attribute of 'DataSummaryLine'. Example: 'group_run'
+    """
+
+
+_COLUMNS_GROUPS: list[SummaryColumn] = [
+    SummaryColumn(line1="Groups", line2="run", member_name="group_run"),
+    SummaryColumn(line1="Groups", line2="skipped", member_name="group_skipped"),
+    SummaryColumn(line1="Groups", line2="retried", member_name="group_error"),
 ]
-_COLUMNS_TESTS: list[tuple[str, str, str]] = [
-    ("Tests", "passed", "tests_passed"),
-    ("Tests", "skipped", "tests_skipped"),
-    ("Tests", "xfailed", "tests_xfailed"),
+_COLUMNS_TESTS: list[SummaryColumn] = [
+    SummaryColumn(line1="Tests", line2="passed", member_name="tests_passed"),
+    SummaryColumn(line1="Tests", line2="skipped", member_name="tests_skipped"),
+    SummaryColumn(line1="Tests", line2="xfailed", member_name="tests_xfailed"),
 ]
+_COLUMN_TESTS_FAILED = SummaryColumn(
+    line1="Tests", line2="failed", member_name="tests_failed"
+)
 """
-Summary table columns: (header line 1, header line 2, DataSummaryLine attribute)
-The column 'Tests failed' is always appended.
+Always appended as last column. Rendered as a link to the failures.
 """
 
 
@@ -255,7 +279,7 @@ class ReportRenderer:
                 tags.summary("git log")
                 tags.pre(metadata.command_log.stdout)
 
-    def _render_summary(self, columns: list[tuple[str, str, str]]) -> None:
+    def _render_summary(self, columns: list[SummaryColumn]) -> None:
         rc = self.data.result_context
 
         def label(line: DataSummaryLine) -> tags.a | str:
@@ -278,8 +302,7 @@ class ReportRenderer:
 
         with tags.table():
             # 'Tests failed' is always the last column.
-            header_lines = [(line1, line2) for line1, line2, _ in columns]
-            header_lines.append(("Tests", "failed"))
+            header_columns = [*columns, _COLUMN_TESTS_FAILED]
             with tags.thead():
                 # Header row 1: 'FUT', 'Test', 'Icon' and the column groups
                 with tags.tr():
@@ -287,21 +310,21 @@ class ReportRenderer:
                     tags.th("Test", rowspan=2)
                     tags.th("Icon", rowspan=2)
                     for line1, group_iter in itertools.groupby(
-                        header_lines, key=lambda h: h[0]
+                        header_columns, key=lambda c: c.line1
                     ):
                         tags.th(line1, colspan=len(list(group_iter)))
                 # Header row 2: the columns
                 with tags.tr():
-                    for _line1, line2 in header_lines:
-                        tags.th(line2)
+                    for column in header_columns:
+                        tags.th(column.line2)
             with tags.tbody():
                 for line in self.data.summary:
                     with tags.tr():
                         tags.td(fut(line))
                         tags.td(label(line))
                         tags.td(line.icon.html())
-                        for _line1, _line2, attribute in columns:
-                            tags.td(_hidezero(getattr(line, attribute)))
+                        for column in columns:
+                            tags.td(_hidezero(getattr(line, column.member_name)))
                         tags.td(tests_failed(line))
 
     def _render_failures(self, only_failures: bool) -> None:
