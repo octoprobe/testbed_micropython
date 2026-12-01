@@ -271,6 +271,7 @@ class ReportRenderer:
             with tags.thead(), tags.tr():
                 tags.th("FUT")
                 tags.th("Test")
+                tags.th("Icon")
                 for line1, line2, _attribute in columns:
                     tags.th(line1, tags.br(), line2)
                 tags.th("Tests", tags.br(), "failed")
@@ -279,6 +280,7 @@ class ReportRenderer:
                     with tags.tr():
                         tags.td(fut(line))
                         tags.td(label(line))
+                        tags.td(line.icon.html())
                         for _line1, _line2, attribute in columns:
                             tags.td(_hidezero(getattr(line, attribute)))
                         tags.td(tests_failed(line))

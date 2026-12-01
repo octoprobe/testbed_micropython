@@ -3,6 +3,7 @@ from __future__ import annotations
 import dataclasses
 
 from .util_baseclasses import Outcome, ResultContext, ResultTestGroup
+from .util_html import Icon
 
 
 @dataclasses.dataclass(slots=True)
@@ -21,6 +22,19 @@ class DataSummaryLine:
     tests_passed: int = 0
     tests_failed: int = 0
     tests_xfailed: int = 0
+
+    @property
+    def icon(self) -> Icon:
+        """
+        Evaluate all test outcomes of this line.
+        RUN_ERROR: No group could be run, but at least one had an error.
+        """
+        if self.group_run == 0 and self.group_error > 0:
+            return Icon.RUN_ERROR
+        return Icon.factory_test_outcome(
+            passed=(self.tests_passed + self.tests_xfailed) > 0,
+            failed=self.tests_failed > 0,
+        )
 
     @staticmethod
     def factory_summary_lines(
