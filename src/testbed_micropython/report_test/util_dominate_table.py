@@ -54,7 +54,6 @@ def iter_colums[T](
     """
     column_spans = spans(items=columns, key=key)
     for column, span in zip(columns, column_spans, strict=True):
-        assert span > 1
         if span > 0:
             yield column, span
 

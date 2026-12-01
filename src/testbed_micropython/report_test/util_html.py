@@ -107,6 +107,13 @@ table, th, td {
   border-collapse: collapse;
   padding: 4px;
 }
+th, td {
+  text-align: center;
+}
+td.left {
+  /* The leftmost non-dynamic columns, for example the test name */
+  text-align: left;
+}
 summary {
   cursor: pointer;
 }

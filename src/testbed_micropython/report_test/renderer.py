@@ -307,7 +307,7 @@ class ReportRenderer:
                 # Header row 1: 'FUT', 'Test', 'Icon' and the column groups
                 with tags.tr():
                     tags.th("FUT", rowspan=2)
-                    tags.th("Test", rowspan=2)
+                    tags.th("Testrunspec", rowspan=2)
                     tags.th("Icon", rowspan=2)
                     for column, colspan in util_dominate_table.iter_colums(
                         columns=header_columns, key=lambda c: c.line1
@@ -326,8 +326,12 @@ class ReportRenderer:
                 for line, fut_span in zip(lines, fut_spans, strict=True):
                     with tags.tr():
                         if fut_span > 0:
-                            tags.td(fut(line), **util_dominate_table.rowspan(fut_span))
-                        tags.td(label(line))
+                            tags.td(
+                                fut(line),
+                                cls="left",
+                                **util_dominate_table.rowspan(fut_span),
+                            )
+                        tags.td(label(line), cls="left")
                         tags.td(line.icon.html())
                         for column in columns:
                             tags.td(_hidezero(getattr(line, column.member_name)))
@@ -404,6 +408,7 @@ class ReportRenderer:
                             outcomes_for_one_test.icon.html(),
                             " ",
                             outcomes_for_one_test.test_name_link(rc),
+                            cls="left",
                         )
                         for outcome_column in group.outcome_columns_sorted:
                             outcomes_for_one_test.outcome_cell(
@@ -443,6 +448,7 @@ class ReportRenderer:
                             testgroup.testgroup_html(result_context=rc),
                             tags.br(),
                             testgroup.tentacle_variant,
+                            cls="left",
                         )
                         tags.td(self._link_fixed(testgroup.log_output, label="logfile"))
                         tags.td(tags.pre(tags.code(self._fix_links(msg))))
