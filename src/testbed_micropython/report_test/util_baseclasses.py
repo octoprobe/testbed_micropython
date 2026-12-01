@@ -378,9 +378,20 @@ class ResultTestGroup:
         """
         Find the testgroup 'RUN-TESTS_EXTMOD_HARDWARE'
         """
-        from ..mptest.util_testrunner import get_testrun_spec
+        from ..mptest.util_testrunner import DICT_TESTRUN_SPECS
 
-        return get_testrun_spec(self.testgroup)
+        return DICT_TESTRUN_SPECS.get_testrunspec(label=self.testgroup, mandatory=False)
+
+    @property
+    def required_fut(self) -> str:
+        """
+        Example: FUT_MCU_ONLY
+        Empty if the testgroup is unknown.
+        """
+        testrun_spec = self.testrun_spec
+        if testrun_spec is None:
+            return ""
+        return testrun_spec.required_fut.name
 
     def testgroup_html(
         self,

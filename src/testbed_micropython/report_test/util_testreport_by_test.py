@@ -140,9 +140,7 @@ class OutcomesForOneTest(list[TestOutcome]):
 
     @property
     def has_failed(self) -> bool:
-        return any(
-            outcome.test_outcome.outcome == Outcome.FAILED for outcome in self
-        )
+        return any(outcome.test_outcome.outcome == Outcome.FAILED for outcome in self)
 
 
 @dataclasses.dataclass(slots=True, frozen=True, order=True, unsafe_hash=True)

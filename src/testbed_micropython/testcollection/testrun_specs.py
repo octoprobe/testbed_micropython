@@ -464,3 +464,46 @@ class TestRunSpec:
     def pytest_print(self, indent: int, file: typing.TextIO) -> None:
         for tsv in self.tsvs_todo:
             print(indent * "  " + repr(tsv), file=file)
+
+
+class DictTestRunSpecs(dict[str, TestRunSpec]):
+    """
+    All TestRunSpecs, indexed by their label.
+    Example key: RUN-TESTS_EXTMOD_HARDWARE
+    """
+
+    @staticmethod
+    def factory(*, testrun_specs: list[TestRunSpec]) -> DictTestRunSpecs:
+        d = DictTestRunSpecs({s.label: s for s in testrun_specs})
+        assert len(d) == len(testrun_specs), "Duplicate TestRunSpec labels!"
+        return d
+
+    @property
+    def labels_text(self) -> str:
+        """
+        Example: RUN-FLASH_FORMAT,RUN-NATMODTESTS,...
+        """
+        return ",".join(sorted(self.keys()))
+
+    @typing.overload
+    def get_testrunspec(
+        self, *, label: str, mandatory: typing.Literal[True]
+    ) -> TestRunSpec: ...
+
+    @typing.overload
+    def get_testrunspec(
+        self, *, label: str, mandatory: typing.Literal[False]
+    ) -> TestRunSpec | None: ...
+
+    def get_testrunspec(self, *, label: str, mandatory: bool) -> TestRunSpec | None:
+        """
+        mandatory=True: Raise ValueError if 'label' is unknown.
+        mandatory=False: Return None if 'label' is unknown.
+          This may happen for reports written by older versions.
+        """
+        testrun_spec = self.get(label, None)
+        if testrun_spec is None and mandatory:
+            raise ValueError(
+                f"Test '{label}' not found. Valid tests are {self.labels_text}"
+            )
+        return testrun_spec

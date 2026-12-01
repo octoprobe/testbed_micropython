@@ -275,7 +275,9 @@ class ReportRenderer:
 
         for group in data.summary_by_test(only_failures=only_failures):
             tags.p(tags.a(name=group.group_anchor))
-            tags.h3("Group: ", group.testgroup.testgroup_html(result_context=rc))
+            with tags.h3("Group: ", group.testgroup.testgroup_html(result_context=rc)):
+                if group.testgroup.required_fut:
+                    text(f" ({group.testgroup.required_fut})")
             if group.tentacle_reference:
                 tags.p(f"Reference: {group.tentacle_reference}")
 
