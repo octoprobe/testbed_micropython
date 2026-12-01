@@ -277,13 +277,23 @@ class ReportRenderer:
             return tags.strong(line.tests_failed)
 
         with tags.table():
-            with tags.thead(), tags.tr():
-                tags.th("FUT")
-                tags.th("Test")
-                tags.th("Icon")
-                for line1, line2, _attribute in columns:
-                    tags.th(line1, tags.br(), line2)
-                tags.th("Tests", tags.br(), "failed")
+            # 'Tests failed' is always the last column.
+            header_lines = [(line1, line2) for line1, line2, _ in columns]
+            header_lines.append(("Tests", "failed"))
+            with tags.thead():
+                # Header row 1: 'FUT', 'Test', 'Icon' and the column groups
+                with tags.tr():
+                    tags.th("FUT", rowspan=2)
+                    tags.th("Test", rowspan=2)
+                    tags.th("Icon", rowspan=2)
+                    for line1, group_iter in itertools.groupby(
+                        header_lines, key=lambda h: h[0]
+                    ):
+                        tags.th(line1, colspan=len(list(group_iter)))
+                # Header row 2: the columns
+                with tags.tr():
+                    for _line1, line2 in header_lines:
+                        tags.th(line2)
             with tags.tbody():
                 for line in self.data.summary:
                     with tags.tr():
