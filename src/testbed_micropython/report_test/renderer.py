@@ -25,6 +25,7 @@ from testbed_micropython.report_test.util_testreport_by_test import (
     count_failed,
     icon_test_outcome,
 )
+from testbed_micropython.report_test.util_testreport_pr import PrTable
 from testbed_micropython.report_test.util_testreport_summary import DataSummaryLine
 
 logger = logging.getLogger(__name__)
@@ -206,18 +207,22 @@ class ReportRenderer:
             + f"/{util_constants.FILENAME_OCTOPROBE_SUMMARY_REPORT_STEM}.html"
         )
 
+        pr_table = PrTable.factory(testgroups=data.testgroups)
+        icon = pr_table.icon
+
         doc = self._new_document(title=title)
         with doc:
-            tags.h3(title)
             raw(rc.pr_marker)
+            tags.h1(
+                tags.span(icon.icon(), cls="icon-big", title=icon.term()),
+                f" {title}",
+            )
             with tags.ul():
                 tags.li(
                     f"Duration: {rc.time_duration_text}, {data.tests_total} tests run, {data.duration_per_test_text}"
                 )
-                with tags.li("Tested ports:"):
-                    for port in data.ports:
-                        text(" ")
-                        tags.code(port)
+                ports = ", ".join(data.ports)
+                tags.li(f"Tested ports: {ports}")
                 with tags.li():
                     self._link_fixed(
                         url_summary_report,
@@ -227,11 +232,78 @@ class ReportRenderer:
                     self._link_fixed(rc.log_directory, label="Logdirectory")
                 if rc.error:
                     tags.li(tags.strong(f"Error: {rc.error}"))
-            self._render_summary(columns=_COLUMNS_TESTS)
-            with tags.details(open=True):
-                tags.summary("Failures")
-                self._render_failures(only_failures=True)
+            self._render_pr_table(pr_table=pr_table)
         return doc
+
+    def _render_pr_table(self, *, pr_table: PrTable) -> None:
+        """
+        Rows: FUT and testrunspec
+        Columns: mcu and tentacle
+        Cell: The icon over all runs, linked to the logfile.
+        """
+        rc = self.data.result_context
+        columns = pr_table.columns
+        rows = pr_table.rows
+
+        with tags.table():
+            with tags.thead():
+                # Header row 1: mcu
+                with tags.tr():
+                    tags.th("FUT", rowspan=2)
+                    tags.th("Test", rowspan=2)
+                    for column, colspan in util_dominate_table.iter_colums(
+                        columns=columns, key=lambda c: c.mcu
+                    ):
+                        tags.th(column.mcu, colspan=colspan)
+                # Header row 2: tentacle
+                with tags.tr():
+                    for column in columns:
+                        label = column.board_variant
+                        if len(label) > 5:
+                            # Long board name: rotate to keep the column narrow
+                            tags.th(
+                                tags.span(label, cls="rot90"),
+                                cls="rot90-cell",
+                                title=column.tentacle_variant,
+                            )
+                        else:
+                            tags.th(label, title=column.tentacle_variant)
+
+            fut_spans = util_dominate_table.spans(
+                items=rows, key=lambda row: row.testgroup.required_fut or None
+            )
+            with tags.tbody():
+                for row, fut_span in zip(rows, fut_spans, strict=True):
+                    with tags.tr():
+                        if fut_span > 0:
+                            tags.td(
+                                row.testgroup.required_fut,
+                                cls="left",
+                                **util_dominate_table.rowspan(fut_span),
+                            )
+                        tags.td(
+                            row.testgroup.testgroup_html(result_context=rc),
+                            cls="left",
+                        )
+                        for column in columns:
+                            cell = row.cells.get(column)
+                            if cell is None:
+                                # This testgroup did not run on this tentacle
+                                tags.td()
+                                continue
+                            icon = cell.icon
+                            log_output = cell.log_output
+                            if log_output is None:
+                                tags.td(tags.span(icon.icon(), title=cell.text))
+                                continue
+                            tags.td(
+                                tags.a(
+                                    icon.icon(),
+                                    cls="icon-link",
+                                    href=self._fix_links(log_output),
+                                    title=cell.text,
+                                )
+                            )
 
     def _render_header(self, action_url: str | None) -> None:
         data = self.data
