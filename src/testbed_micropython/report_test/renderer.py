@@ -309,12 +309,10 @@ class ReportRenderer:
                     tags.th("FUT", rowspan=2)
                     tags.th("Test", rowspan=2)
                     tags.th("Icon", rowspan=2)
-                    header_spans = util_dominate_table.spans(
-                        items=header_columns, key=lambda c: c.line1
-                    )
-                    for column, span in zip(header_columns, header_spans, strict=True):
-                        if span > 0:
-                            tags.th(column.line1, **util_dominate_table.colspan(span))
+                    for column, colspan in util_dominate_table.iter_colums(
+                        columns=header_columns, key=lambda c: c.line1
+                    ):
+                        tags.th(column.line1, colspan=colspan)
                 # Header row 2: the columns
                 with tags.tr():
                     for column in header_columns:
@@ -385,15 +383,10 @@ class ReportRenderer:
                 with tags.tr():
                     tags.th("Test", rowspan=2)
                     columns = group.outcome_columns_sorted
-                    mcu_spans = util_dominate_table.spans(
-                        items=columns, key=lambda c: c.mcu
-                    )
-                    for outcome_column, span in zip(columns, mcu_spans, strict=True):
-                        if span > 0:
-                            tags.th(
-                                outcome_column.mcu,
-                                **util_dominate_table.colspan(span),
-                            )
+                    for outcome_column, colspan in util_dominate_table.iter_colums(
+                        columns=columns, key=lambda c: c.mcu
+                    ):
+                        tags.th(outcome_column.mcu, colspan=colspan)
                 # Header row 2: tentacle
                 with tags.tr():
                     for outcome_column in group.outcome_columns_sorted:

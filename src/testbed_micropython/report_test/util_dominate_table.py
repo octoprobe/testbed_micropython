@@ -44,13 +44,19 @@ def spans[T](
     return result
 
 
-def colspan(span: int) -> dict[str, str]:
+def iter_colums[T](
+    *,
+    columns: collections.abc.Sequence[T],
+    key: collections.abc.Callable[[T], collections.abc.Hashable | None],
+) -> collections.abc.Iterator[tuple[T, int]]:
     """
-    The attributes for a cell spanning 'span' columns.
-    Usage: tags.th(text, **colspan(span))
+    Yield the first column of each group and its colspan attribute.
     """
-    assert span >= 1
-    return {"colspan": str(span)} if span > 1 else {}
+    column_spans = spans(items=columns, key=key)
+    for column, span in zip(columns, column_spans, strict=True):
+        assert span > 1
+        if span > 0:
+            yield column, span
 
 
 def rowspan(span: int) -> dict[str, str]:
