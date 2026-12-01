@@ -188,13 +188,12 @@ class OutcomeColumn:
     @property
     def header_lines(self) -> list[str]:
         """
-        The lines of the column header.
-        Example: ["rp2", "5334-", "RPI_PICO2-", "RISCV"]
+        The lines of the column header - without the mcu.
+        Example: ["5334-", "RPI_PICO2-", "RISCV"]
         """
         delimiter = util_constants.DELIMITER_SERIAL_BOARD
         parts = self.tentacle_variant_role.split(delimiter)
         return [
-            self.mcu,
             *[part + delimiter for part in parts[:-1]],
             parts[-1],
         ]

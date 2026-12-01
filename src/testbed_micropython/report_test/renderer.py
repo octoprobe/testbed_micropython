@@ -339,14 +339,22 @@ class ReportRenderer:
             tags.p(f"Reference: {group.tentacle_reference}")
 
         with tags.table():
-            with tags.thead(), tags.tr():
-                tags.th("Test")
-                for outcome_column in group.outcome_columns_sorted:
-                    with tags.th():
-                        for i, header_line in enumerate(outcome_column.header_lines):
-                            if i > 0:
-                                tags.br()
-                            text(header_line)
+            with tags.thead():
+                # Header row 1: mcu
+                with tags.tr():
+                    tags.th("Test", rowspan=2)
+                    for outcome_column in group.outcome_columns_sorted:
+                        tags.th(outcome_column.mcu)
+                # Header row 2: tentacle
+                with tags.tr():
+                    for outcome_column in group.outcome_columns_sorted:
+                        with tags.th():
+                            for i, header_line in enumerate(
+                                outcome_column.header_lines
+                            ):
+                                if i > 0:
+                                    tags.br()
+                                text(header_line)
             with tags.tbody():
                 for outcomes_for_one_test in group:
                     with tags.tr():
