@@ -24,7 +24,7 @@ from octoprobe import util_constants
 
 from . import util_xfail
 from .util_baseclasses import Outcome, ResultContext, ResultTestGroup, ResultTestOutcome
-from .util_constants import PREFIX_ANCHOR
+from .util_constants import anchor_testrunspec
 from .util_html import link
 
 logger = logging.getLogger(__name__)
@@ -239,7 +239,7 @@ class Group(list[OutcomesForOneTest]):
 
     @property
     def group_anchor(self) -> str:
-        return PREFIX_ANCHOR + self.group_name
+        return anchor_testrunspec(label=self.group_name)
 
     @property
     def tentacle_reference(self) -> str:
@@ -299,7 +299,8 @@ class SummaryByTest(list[Group]):
                 group[:] = [o for o in group if o.has_failed]
             groups = SummaryByTest(g for g in groups if len(g) > 0)
 
-        groups.sort(key=lambda g: g.group_name)
+        # Group by FUT, then by testrunspec
+        groups.sort(key=lambda g: (g.testgroup.required_fut_order, g.group_name))
         groups.print()
         return groups
 

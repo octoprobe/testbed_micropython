@@ -22,6 +22,21 @@ FILENAME_OCTOPROBE_PR_REPORT_STEM = "octoprobe_pr_report"
 
 PREFIX_ANCHOR = "anchor_"
 
+
+def anchor_fut(*, fut: str) -> str:
+    """
+    Example: anchor_fut_FUT_MCU_ONLY
+    """
+    return f"{PREFIX_ANCHOR}fut_{fut}"
+
+
+def anchor_testrunspec(*, label: str) -> str:
+    """
+    Example: anchor_testrunspec_RUN-NATMODTESTS
+    """
+    return f"{PREFIX_ANCHOR}testrunspec_{label}"
+
+
 GITHUB_EVENT = "workflow_dispatch"
 GITHUB_PREFIX = "github_"
 """

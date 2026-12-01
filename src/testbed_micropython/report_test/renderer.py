@@ -137,7 +137,7 @@ class ReportRenderer:
             self._render_header(action_url=action_url)
             tags.h2("Summary")
             self._render_summary(columns=_COLUMNS_GROUPS + _COLUMNS_TESTS)
-            tags.h2("Group by FUT (Feature under Test)")
+            tags.h2("All test results")
             self._render_failures(only_failures=False)
             self._render_testgroups(
                 title="Testsgroups errors - ignored and retried",
@@ -251,7 +251,7 @@ class ReportRenderer:
             if line.tests_failed == 0:
                 return ""
             if line.group_label:
-                href = "#" + util_constants.PREFIX_ANCHOR + line.group_label
+                href = "#" + util_constants.anchor_testrunspec(label=line.group_label)
                 return tags.strong(tags.a(line.tests_failed, href=href))
             return tags.strong(line.tests_failed)
 
@@ -273,11 +273,15 @@ class ReportRenderer:
         data = self.data
         rc = data.result_context
 
+        last_fut: str | None = None
         for group in data.summary_by_test(only_failures=only_failures):
+            fut = group.testgroup.required_fut
+            if fut != last_fut:
+                tags.p(tags.a(name=util_constants.anchor_fut(fut=fut)))
+                tags.h3(f"FUT: {fut or 'unknown'}")
+                last_fut = fut
             tags.p(tags.a(name=group.group_anchor))
-            with tags.h3("Group: ", group.testgroup.testgroup_html(result_context=rc)):
-                if group.testgroup.required_fut:
-                    text(f" ({group.testgroup.required_fut})")
+            tags.h4("Testrunspec: ", group.testgroup.testgroup_html(result_context=rc))
             if group.tentacle_reference:
                 tags.p(f"Reference: {group.tentacle_reference}")
 

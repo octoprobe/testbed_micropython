@@ -393,6 +393,20 @@ class ResultTestGroup:
             return ""
         return testrun_spec.required_fut.name
 
+    @property
+    def required_fut_order(self) -> int:
+        """
+        The order of the FUT as defined in EnumFut.
+        Unknown FUTs are sorted last.
+        """
+        from ..constants import EnumFut
+
+        names = [fut.name for fut in EnumFut]
+        try:
+            return names.index(self.required_fut)
+        except ValueError:
+            return len(names)
+
     def testgroup_html(
         self,
         result_context: ResultContext,
