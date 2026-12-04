@@ -69,7 +69,7 @@ summary.testrunspec {
     </h1>
     <ul>
       <li>
-        Duration: 3h 47min, 8955 tests run, 1522ms/test
+        Duration: 3h 47min, 9195 tests run, 1482ms/test
       </li>
       <li>
         Tested ports: esp32, mimxrt, nrf, rp2
@@ -93,7 +93,7 @@ summary.testrunspec {
           <th rowspan="2">
             Board
           </th>
-          <th colspan="2" title="Feature Under Test">
+          <th colspan="3" title="Feature Under Test">
             FUT
           </th>
         </tr>
@@ -104,11 +104,14 @@ summary.testrunspec {
           <th title="FUT_EXTMOD_HARDWARE">
             hardware
           </th>
+          <th title="FUT_WLAN">
+            WLAN
+          </th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td class="left" rowspan="2">
+          <td class="left" rowspan="3">
             esp32
           </td>
           <td class="left" title="0c30-ESP32_C3_DEVKIT">
@@ -119,6 +122,11 @@ summary.testrunspec {
           <td>
             <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@0c30-ESP32_C3_DEVKIT,a/logger_20_info.log" title="RUN-TESTS_EXTMOD_HARDWARE: failed">
               ❌
+            </a>
+          </td>
+          <td>
+            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-MULTITESTS_MULTINET@0c30-ESP32_C3_DEVKIT-instance1,a/logger_20_info.log" title="RUN-MULTITESTS_MULTINET: passed">
+              ✅
             </a>
           </td>
         </tr>
@@ -133,6 +141,22 @@ RUN-TESTS_STANDARD_VIA_MPY: error">
             </a>
           </td>
           <td>
+          </td>
+          <td>
+          </td>
+        </tr>
+        <tr>
+          <td class="left" title="2926-ESP32_C6_DEVKIT">
+            ESP32_C6_DEVKIT
+          </td>
+          <td>
+          </td>
+          <td>
+          </td>
+          <td>
+            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-MULTITESTS_MULTINET@2926-ESP32_C6_DEVKIT-instance1,a/logger_20_info.log" title="RUN-MULTITESTS_MULTINET: flaky: 1 of 4 runs failed">
+              〜
+            </a>
           </td>
         </tr>
         <tr>
@@ -155,6 +179,8 @@ RUN-TESTS_EXTMOD_HARDWARE: failed">
               〜
             </a>
           </td>
+          <td>
+          </td>
         </tr>
         <tr>
           <td class="left">
@@ -176,9 +202,11 @@ RUN-TESTS_EXTMOD_HARDWARE: failed">
               〜
             </a>
           </td>
+          <td>
+          </td>
         </tr>
         <tr>
-          <td class="left" rowspan="3">
+          <td class="left" rowspan="4">
             rp2
           </td>
           <td class="left" title="5334-RPI_PICO2">
@@ -196,6 +224,8 @@ RUN-NATMODTESTS: passed">
 RUN-TESTS_EXTMOD_HARDWARE: failed">
               〜
             </a>
+          </td>
+          <td>
           </td>
         </tr>
         <tr>
@@ -215,6 +245,22 @@ RUN-TESTS_EXTMOD_HARDWARE: failed">
               〜
             </a>
           </td>
+          <td>
+          </td>
+        </tr>
+        <tr>
+          <td class="left" title="552b-RPI_PICO2_W">
+            RPI_PICO2_W
+          </td>
+          <td>
+          </td>
+          <td>
+          </td>
+          <td>
+            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-MULTITESTS_MULTINET@552b-RPI_PICO2_W-instance0,a/logger_20_info.log" title="RUN-MULTITESTS_MULTINET: passed">
+              ✅
+            </a>
+          </td>
         </tr>
         <tr>
           <td class="left" title="5f2c-RPI_PICO_W">
@@ -231,6 +277,8 @@ RUN-NATMODTESTS: passed">
             <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-PERFBENCH@5f2c-RPI_PICO_W,a/logger_20_info.log" title="RUN-PERFBENCH: passed">
               ✅
             </a>
+          </td>
+          <td>
           </td>
         </tr>
       </tbody>
