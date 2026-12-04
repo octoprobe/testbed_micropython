@@ -145,19 +145,20 @@ class ReportRenderer:
             filename_html.write_text(doc.render(), encoding="utf-8")
 
         filename_header = (
-            self.directory_results / util_constants.FILENAME_OCTOPROBE_DETAIL_HEADER
+            self.directory_results
+            / util_constants.FILENAME_OCTOPROBE_DETAIL_REPORT_INCLUDE
         )
         filename_header.write_text(
-            self._render_detail_header(action_url=action_url).render(),
+            self._render_detail_report_include(action_url=action_url).render(),
             encoding="utf-8",
         )
 
-    def _render_detail_header(self, action_url: str | None) -> tags.div:
+    def _render_detail_report_include(self, action_url: str | None) -> tags.div:
         """
         A html fragment: The header of the summary report.
-        See: util_constants.FILENAME_OCTOPROBE_DETAIL_HEADER
+        See: util_constants.FILENAME_OCTOPROBE_DETAIL_REPORT_INCLUDE
         """
-        fragment = tags.div(cls="octoprobe-detail-header")
+        fragment = tags.div(cls="octoprobe-detail-report-include")
         with fragment:
             self._render_header(action_url=action_url)
             # The tentacles used as a reference, for example in multitests.
