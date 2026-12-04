@@ -17,7 +17,6 @@ Example DetailTestgroup:
     "required_fut": "FUT_MCU_ONLY",
     "testgroup": "RUN-TESTS_STANDARD",
     "tentacle_mcu": "rp2",
-    "tentacle_variant": "5334-RPI_PICO2-RISCV",
     "tentacle_serial": "5334",
     "tentacle_tag_variant": "RPI_PICO2-RISCV",
     "tentacle_variant_role": "5334-RPI_PICO2-RISCV"
@@ -60,13 +59,10 @@ class DetailTestgroup:
     required_fut: str
     testgroup: str
     tentacle_mcu: str
-    tentacle_variant: str
-    """
-    Example: 5334-RPI_PICO2-RISCV
-    """
     tentacle_serial: str
     """
     Example: 5334
+    The tentacle_variant is '{tentacle_serial}-{tentacle_tag_variant}': 5334-RPI_PICO2-RISCV
     """
     tentacle_tag_variant: str
     """
@@ -92,12 +88,12 @@ class DetailTestgroup:
         testgroups: All testruns of the same testgroup on the same tentacle (same 'testid').
         """
         testgroup = testgroups[0]
-        serial, _, tag_variant = testgroup.tentacle_variant.partition("-")
+        serial, sep, tag_variant = testgroup.tentacle_variant.partition("-")
+        assert sep == "-", testgroup.tentacle_variant
         return DetailTestgroup(
             required_fut=testgroup.required_fut,
             testgroup=testgroup.testgroup,
             tentacle_mcu=testgroup.tentacle_mcu,
-            tentacle_variant=testgroup.tentacle_variant,
             tentacle_serial=serial,
             tentacle_tag_variant=tag_variant,
             tentacle_variant_role=testgroup.tentacle_variant_role,

@@ -12,7 +12,6 @@
    "required_fut": "FUT_MCU_ONLY",
    "testgroup": "RUN-FLASH_FORMAT",
    "tentacle_mcu": "mimxrt",
-   "tentacle_variant": "1133-TEENSY40",
    "tentacle_serial": "1133",
    "tentacle_tag_variant": "TEENSY40",
    "tentacle_variant_role": "1133-TEENSY40"
@@ -21,7 +20,6 @@
    "required_fut": "FUT_MCU_ONLY",
    "testgroup": "RUN-FLASH_FORMAT",
    "tentacle_mcu": "nrf",
-   "tentacle_variant": "3c2a-ARDUINO_NANO_33",
    "tentacle_serial": "3c2a",
    "tentacle_tag_variant": "ARDUINO_NANO_33",
    "tentacle_variant_role": "3c2a-ARDUINO_NANO_33"
@@ -30,7 +28,6 @@
    "required_fut": "FUT_MCU_ONLY",
    "testgroup": "RUN-FLASH_FORMAT",
    "tentacle_mcu": "rp2",
-   "tentacle_variant": "5334-RPI_PICO2",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2",
    "tentacle_variant_role": "5334-RPI_PICO2"
@@ -39,7 +36,6 @@
    "required_fut": "FUT_MCU_ONLY",
    "testgroup": "RUN-FLASH_FORMAT",
    "tentacle_mcu": "rp2",
-   "tentacle_variant": "5334-RPI_PICO2-RISCV",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2-RISCV",
    "tentacle_variant_role": "5334-RPI_PICO2-RISCV"
@@ -48,7 +44,6 @@
    "required_fut": "FUT_MCU_ONLY",
    "testgroup": "RUN-FLASH_FORMAT",
    "tentacle_mcu": "rp2",
-   "tentacle_variant": "5f2c-RPI_PICO_W",
    "tentacle_serial": "5f2c",
    "tentacle_tag_variant": "RPI_PICO_W",
    "tentacle_variant_role": "5f2c-RPI_PICO_W"
@@ -57,7 +52,6 @@
    "required_fut": "FUT_MCU_ONLY",
    "testgroup": "RUN-NATMODTESTS",
    "tentacle_mcu": "mimxrt",
-   "tentacle_variant": "1133-TEENSY40",
    "tentacle_serial": "1133",
    "tentacle_tag_variant": "TEENSY40",
    "tentacle_variant_role": "1133-TEENSY40"
@@ -66,7 +60,6 @@
    "required_fut": "FUT_MCU_ONLY",
    "testgroup": "RUN-NATMODTESTS",
    "tentacle_mcu": "nrf",
-   "tentacle_variant": "3c2a-ARDUINO_NANO_33",
    "tentacle_serial": "3c2a",
    "tentacle_tag_variant": "ARDUINO_NANO_33",
    "tentacle_variant_role": "3c2a-ARDUINO_NANO_33"
@@ -75,7 +68,6 @@
    "required_fut": "FUT_MCU_ONLY",
    "testgroup": "RUN-NATMODTESTS",
    "tentacle_mcu": "rp2",
-   "tentacle_variant": "5334-RPI_PICO2",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2",
    "tentacle_variant_role": "5334-RPI_PICO2"
@@ -84,7 +76,6 @@
    "required_fut": "FUT_MCU_ONLY",
    "testgroup": "RUN-NATMODTESTS",
    "tentacle_mcu": "rp2",
-   "tentacle_variant": "5334-RPI_PICO2-RISCV",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2-RISCV",
    "tentacle_variant_role": "5334-RPI_PICO2-RISCV"
@@ -93,7 +84,6 @@
    "required_fut": "FUT_MCU_ONLY",
    "testgroup": "RUN-NATMODTESTS",
    "tentacle_mcu": "rp2",
-   "tentacle_variant": "5f2c-RPI_PICO_W",
    "tentacle_serial": "5f2c",
    "tentacle_tag_variant": "RPI_PICO_W",
    "tentacle_variant_role": "5f2c-RPI_PICO_W"
@@ -102,7 +92,6 @@
    "required_fut": "FUT_EXTMOD_HARDWARE",
    "testgroup": "RUN-PERFBENCH",
    "tentacle_mcu": "mimxrt",
-   "tentacle_variant": "1133-TEENSY40",
    "tentacle_serial": "1133",
    "tentacle_tag_variant": "TEENSY40",
    "tentacle_variant_role": "1133-TEENSY40"
@@ -111,7 +100,6 @@
    "required_fut": "FUT_EXTMOD_HARDWARE",
    "testgroup": "RUN-PERFBENCH",
    "tentacle_mcu": "nrf",
-   "tentacle_variant": "3c2a-ARDUINO_NANO_33",
    "tentacle_serial": "3c2a",
    "tentacle_tag_variant": "ARDUINO_NANO_33",
    "tentacle_variant_role": "3c2a-ARDUINO_NANO_33"
@@ -120,7 +108,6 @@
    "required_fut": "FUT_EXTMOD_HARDWARE",
    "testgroup": "RUN-PERFBENCH",
    "tentacle_mcu": "rp2",
-   "tentacle_variant": "5334-RPI_PICO2",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2",
    "tentacle_variant_role": "5334-RPI_PICO2"
@@ -129,7 +116,6 @@
    "required_fut": "FUT_EXTMOD_HARDWARE",
    "testgroup": "RUN-PERFBENCH",
    "tentacle_mcu": "rp2",
-   "tentacle_variant": "5334-RPI_PICO2-RISCV",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2-RISCV",
    "tentacle_variant_role": "5334-RPI_PICO2-RISCV"
@@ -138,7 +124,6 @@
    "required_fut": "FUT_EXTMOD_HARDWARE",
    "testgroup": "RUN-PERFBENCH",
    "tentacle_mcu": "rp2",
-   "tentacle_variant": "5f2c-RPI_PICO_W",
    "tentacle_serial": "5f2c",
    "tentacle_tag_variant": "RPI_PICO_W",
    "tentacle_variant_role": "5f2c-RPI_PICO_W"
@@ -147,7 +132,6 @@
    "required_fut": "FUT_EXTMOD_HARDWARE",
    "testgroup": "RUN-TESTS_EXTMOD_HARDWARE",
    "tentacle_mcu": "esp32",
-   "tentacle_variant": "0c30-ESP32_C3_DEVKIT",
    "tentacle_serial": "0c30",
    "tentacle_tag_variant": "ESP32_C3_DEVKIT",
    "tentacle_variant_role": "0c30-ESP32_C3_DEVKIT"
@@ -156,7 +140,6 @@
    "required_fut": "FUT_EXTMOD_HARDWARE",
    "testgroup": "RUN-TESTS_EXTMOD_HARDWARE",
    "tentacle_mcu": "mimxrt",
-   "tentacle_variant": "1133-TEENSY40",
    "tentacle_serial": "1133",
    "tentacle_tag_variant": "TEENSY40",
    "tentacle_variant_role": "1133-TEENSY40"
@@ -165,7 +148,6 @@
    "required_fut": "FUT_EXTMOD_HARDWARE",
    "testgroup": "RUN-TESTS_EXTMOD_HARDWARE",
    "tentacle_mcu": "nrf",
-   "tentacle_variant": "3c2a-ARDUINO_NANO_33",
    "tentacle_serial": "3c2a",
    "tentacle_tag_variant": "ARDUINO_NANO_33",
    "tentacle_variant_role": "3c2a-ARDUINO_NANO_33"
@@ -174,7 +156,6 @@
    "required_fut": "FUT_EXTMOD_HARDWARE",
    "testgroup": "RUN-TESTS_EXTMOD_HARDWARE",
    "tentacle_mcu": "rp2",
-   "tentacle_variant": "5334-RPI_PICO2",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2",
    "tentacle_variant_role": "5334-RPI_PICO2"
@@ -183,7 +164,6 @@
    "required_fut": "FUT_EXTMOD_HARDWARE",
    "testgroup": "RUN-TESTS_EXTMOD_HARDWARE",
    "tentacle_mcu": "rp2",
-   "tentacle_variant": "5334-RPI_PICO2-RISCV",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2-RISCV",
    "tentacle_variant_role": "5334-RPI_PICO2-RISCV"
@@ -192,7 +172,6 @@
    "required_fut": "FUT_MCU_ONLY",
    "testgroup": "RUN-TESTS_STANDARD",
    "tentacle_mcu": "mimxrt",
-   "tentacle_variant": "1133-TEENSY40",
    "tentacle_serial": "1133",
    "tentacle_tag_variant": "TEENSY40",
    "tentacle_variant_role": "1133-TEENSY40"
@@ -201,7 +180,6 @@
    "required_fut": "FUT_MCU_ONLY",
    "testgroup": "RUN-TESTS_STANDARD",
    "tentacle_mcu": "esp32",
-   "tentacle_variant": "1426-ESP32_H2_DEVKIT",
    "tentacle_serial": "1426",
    "tentacle_tag_variant": "ESP32_H2_DEVKIT",
    "tentacle_variant_role": "1426-ESP32_H2_DEVKIT"
@@ -210,7 +188,6 @@
    "required_fut": "FUT_MCU_ONLY",
    "testgroup": "RUN-TESTS_STANDARD",
    "tentacle_mcu": "nrf",
-   "tentacle_variant": "3c2a-ARDUINO_NANO_33",
    "tentacle_serial": "3c2a",
    "tentacle_tag_variant": "ARDUINO_NANO_33",
    "tentacle_variant_role": "3c2a-ARDUINO_NANO_33"
@@ -219,7 +196,6 @@
    "required_fut": "FUT_MCU_ONLY",
    "testgroup": "RUN-TESTS_STANDARD",
    "tentacle_mcu": "rp2",
-   "tentacle_variant": "5334-RPI_PICO2",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2",
    "tentacle_variant_role": "5334-RPI_PICO2"
@@ -228,7 +204,6 @@
    "required_fut": "FUT_MCU_ONLY",
    "testgroup": "RUN-TESTS_STANDARD",
    "tentacle_mcu": "rp2",
-   "tentacle_variant": "5334-RPI_PICO2-RISCV",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2-RISCV",
    "tentacle_variant_role": "5334-RPI_PICO2-RISCV"
@@ -237,7 +212,6 @@
    "required_fut": "FUT_MCU_ONLY",
    "testgroup": "RUN-TESTS_STANDARD",
    "tentacle_mcu": "rp2",
-   "tentacle_variant": "5f2c-RPI_PICO_W",
    "tentacle_serial": "5f2c",
    "tentacle_tag_variant": "RPI_PICO_W",
    "tentacle_variant_role": "5f2c-RPI_PICO_W"
@@ -246,7 +220,6 @@
    "required_fut": "FUT_MCU_ONLY",
    "testgroup": "RUN-TESTS_STANDARD_VIA_MPY",
    "tentacle_mcu": "esp32",
-   "tentacle_variant": "1426-ESP32_H2_DEVKIT",
    "tentacle_serial": "1426",
    "tentacle_tag_variant": "ESP32_H2_DEVKIT",
    "tentacle_variant_role": "1426-ESP32_H2_DEVKIT"
