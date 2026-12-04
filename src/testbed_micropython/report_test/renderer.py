@@ -160,6 +160,13 @@ class ReportRenderer:
         fragment = tags.div(cls="octoprobe-detail-header")
         with fragment:
             self._render_header(action_url=action_url)
+            # The tentacles used as a reference, for example in multitests.
+            # Example: ['5f2c-RPI_PICO_W']
+            references = sorted(
+                {g.tentacle_reference for g in self.data.testgroups} - {""}
+            )
+            if len(references) > 0:
+                tags.p(f"Reference: {', '.join(references)}")
         return fragment
 
     def _fix_links(self, report_text: str) -> str:
