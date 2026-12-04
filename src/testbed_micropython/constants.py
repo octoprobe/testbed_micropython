@@ -112,6 +112,16 @@ class EnumFut(enum.StrEnum):
                 f"'{fut}' not found. Valid values are: {','.join(names)}"
             ) from e
 
+    @property
+    def text(self) -> str:
+        texts: dict[EnumFut, str] = {
+            EnumFut.FUT_MCU_ONLY: "mcu",
+            EnumFut.FUT_EXTMOD_HARDWARE: "hardware",
+            EnumFut.FUT_BLE: "BLE",
+            EnumFut.FUT_WLAN: "WLAN",
+        }
+        return texts[self]
+
 
 def is_url(filename: str) -> bool:
     assert isinstance(filename, str)

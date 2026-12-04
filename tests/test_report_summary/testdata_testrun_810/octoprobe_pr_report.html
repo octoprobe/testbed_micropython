@@ -88,274 +88,149 @@ summary.testrunspec {
       <thead>
         <tr>
           <th rowspan="2">
-            FUT
+            MCU
           </th>
           <th rowspan="2">
-            Test
+            Board
           </th>
-          <th colspan="2">
-            esp32
-          </th>
-          <th colspan="1">
-            mimxrt
-          </th>
-          <th colspan="1">
-            nrf
-          </th>
-          <th colspan="3">
-            rp2
+          <th colspan="2" title="Feature Under Test">
+            FUT
           </th>
         </tr>
         <tr>
-          <th class="rot90-cell" title="0c30-ESP32_C3_DEVKIT">
-            <span class="rot90">
-              ESP32_C3_DEVKIT
-            </span>
+          <th title="FUT_MCU_ONLY">
+            mcu
           </th>
-          <th class="rot90-cell" title="1426-ESP32_H2_DEVKIT">
-            <span class="rot90">
-              ESP32_H2_DEVKIT
-            </span>
-          </th>
-          <th class="rot90-cell" title="1133-TEENSY40">
-            <span class="rot90">
-              TEENSY40
-            </span>
-          </th>
-          <th class="rot90-cell" title="3c2a-ARDUINO_NANO_33">
-            <span class="rot90">
-              ARDUINO_NANO_33
-            </span>
-          </th>
-          <th class="rot90-cell" title="5334-RPI_PICO2">
-            <span class="rot90">
-              RPI_PICO2
-            </span>
-          </th>
-          <th class="rot90-cell" title="5334-RPI_PICO2-RISCV">
-            <span class="rot90">
-              RPI_PICO2-RISCV
-            </span>
-          </th>
-          <th class="rot90-cell" title="5f2c-RPI_PICO_W">
-            <span class="rot90">
-              RPI_PICO_W
-            </span>
+          <th title="FUT_EXTMOD_HARDWARE">
+            hardware
           </th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td class="left" rowspan="4">
-            FUT_MCU_ONLY
-          </td>
-          <td class="left">
-            <a href="https://github.com/micropython/micropython/pull/19824/tests/format_flash" rel="noopener" target="_blank" title="RUN-FLASH_FORMAT">
-              format flash
-            </a>
-          </td>
-          <td>
-          </td>
-          <td>
-          </td>
-          <td>
-            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-FLASH_FORMAT@1133-TEENSY40,a/logger_20_info.log" title="passed">
-              ✅
-            </a>
-          </td>
-          <td>
-            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-FLASH_FORMAT@3c2a-ARDUINO_NANO_33,a/logger_20_info.log" title="passed">
-              ✅
-            </a>
-          </td>
-          <td>
-            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-FLASH_FORMAT@5334-RPI_PICO2,a/logger_20_info.log" title="passed">
-              ✅
-            </a>
-          </td>
-          <td>
-            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-FLASH_FORMAT@5334-RPI_PICO2-RISCV,a/logger_20_info.log" title="passed">
-              ✅
-            </a>
-          </td>
-          <td>
-            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-FLASH_FORMAT@5f2c-RPI_PICO_W,a/logger_20_info.log" title="passed">
-              ✅
-            </a>
-          </td>
-        </tr>
-        <tr>
-          <td class="left">
-            <a href="https://github.com/micropython/micropython/pull/19824/tests/run-tests.py" rel="noopener" target="_blank" title="RUN-TESTS_STANDARD">
-              run-tests.py
-            </a>
-          </td>
-          <td>
-          </td>
-          <td>
-            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD@1426-ESP32_H2_DEVKIT,a/logger_20_info.log" title="passed">
-              ✅
-            </a>
-          </td>
-          <td>
-            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD@1133-TEENSY40,a/logger_20_info.log" title="passed">
-              ✅
-            </a>
-          </td>
-          <td>
-            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD@3c2a-ARDUINO_NANO_33,a/logger_20_info.log" title="failed">
-              ❌
-            </a>
-          </td>
-          <td>
-            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD@5334-RPI_PICO2,a/logger_20_info.log" title="passed">
-              ✅
-            </a>
-          </td>
-          <td>
-            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD@5334-RPI_PICO2-RISCV,a/logger_20_info.log" title="passed">
-              ✅
-            </a>
-          </td>
-          <td>
-            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD@5f2c-RPI_PICO_W,a/logger_20_info.log" title="passed">
-              ✅
-            </a>
-          </td>
-        </tr>
-        <tr>
-          <td class="left">
-            <a href="https://github.com/micropython/micropython/pull/19824/tests/run-tests.py" rel="noopener" target="_blank" title="RUN-TESTS_STANDARD_VIA_MPY">
-              run-tests.py --via-mpy
-            </a>
-          </td>
-          <td>
-          </td>
-          <td>
-            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD_VIA_MPY@1426-ESP32_H2_DEVKIT,a/logger_20_info.log" title="error">
-              🔴
-            </a>
-          </td>
-          <td>
-          </td>
-          <td>
-          </td>
-          <td>
-          </td>
-          <td>
-          </td>
-          <td>
-          </td>
-        </tr>
-        <tr>
-          <td class="left">
-            <a href="https://github.com/micropython/micropython/pull/19824/tests/run-natmodtests.py" rel="noopener" target="_blank" title="RUN-NATMODTESTS">
-              run-natmodtests.py
-            </a>
-          </td>
-          <td>
-          </td>
-          <td>
-          </td>
-          <td>
-            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-NATMODTESTS@1133-TEENSY40,a/logger_20_info.log" title="passed">
-              ✅
-            </a>
-          </td>
-          <td>
-            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-NATMODTESTS@3c2a-ARDUINO_NANO_33,a/logger_20_info.log" title="passed">
-              ✅
-            </a>
-          </td>
-          <td>
-            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-NATMODTESTS@5334-RPI_PICO2,a/logger_20_info.log" title="passed">
-              ✅
-            </a>
-          </td>
-          <td>
-            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-NATMODTESTS@5334-RPI_PICO2-RISCV,a/logger_20_info.log" title="passed">
-              ✅
-            </a>
-          </td>
-          <td>
-            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-NATMODTESTS@5f2c-RPI_PICO_W,a/logger_20_info.log" title="passed">
-              ✅
-            </a>
-          </td>
-        </tr>
-        <tr>
           <td class="left" rowspan="2">
-            FUT_EXTMOD_HARDWARE
+            esp32
           </td>
+          <td class="left" title="0c30-ESP32_C3_DEVKIT">
+            ESP32_C3_DEVKIT
+          </td>
+          <td>
+          </td>
+          <td>
+            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@0c30-ESP32_C3_DEVKIT,a/logger_20_info.log" title="RUN-TESTS_EXTMOD_HARDWARE: failed">
+              ❌
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td class="left" title="1426-ESP32_H2_DEVKIT">
+            ESP32_H2_DEVKIT
+          </td>
+          <td>
+            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD@1426-ESP32_H2_DEVKIT,a/logger_20_info.log" title="RUN-TESTS_STANDARD: passed
+RUN-TESTS_STANDARD_VIA_MPY: error">
+              〜
+            </a>
+          </td>
+          <td>
+          </td>
+        </tr>
+        <tr>
           <td class="left">
-            <a href="https://github.com/micropython/micropython/pull/19824/tests/run-perfbench.py" rel="noopener" target="_blank" title="RUN-PERFBENCH">
-              run-perfbench.py
-            </a>
+            mimxrt
+          </td>
+          <td class="left" title="1133-TEENSY40">
+            TEENSY40
           </td>
           <td>
-          </td>
-          <td>
-          </td>
-          <td>
-            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-PERFBENCH@1133-TEENSY40,a/logger_20_info.log" title="passed">
+            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-FLASH_FORMAT@1133-TEENSY40,a/logger_20_info.log" title="RUN-FLASH_FORMAT: passed
+RUN-TESTS_STANDARD: passed
+RUN-NATMODTESTS: passed">
               ✅
             </a>
           </td>
           <td>
-            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-PERFBENCH@3c2a-ARDUINO_NANO_33,a/logger_20_info.log" title="passed">
-              ✅
-            </a>
-          </td>
-          <td>
-            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-PERFBENCH@5334-RPI_PICO2,a/logger_20_info.log" title="passed">
-              ✅
-            </a>
-          </td>
-          <td>
-            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-PERFBENCH@5334-RPI_PICO2-RISCV,a/logger_20_info.log" title="passed">
-              ✅
-            </a>
-          </td>
-          <td>
-            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-PERFBENCH@5f2c-RPI_PICO_W,a/logger_20_info.log" title="passed">
-              ✅
+            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@1133-TEENSY40,a/logger_20_info.log" title="RUN-PERFBENCH: passed
+RUN-TESTS_EXTMOD_HARDWARE: failed">
+              〜
             </a>
           </td>
         </tr>
         <tr>
           <td class="left">
-            <a href="https://github.com/micropython/micropython/pull/19824/tests/run-tests.py" rel="noopener" target="_blank" title="RUN-TESTS_EXTMOD_HARDWARE">
-              run-tests.py --test-dirs=extmod_hardware
+            nrf
+          </td>
+          <td class="left" title="3c2a-ARDUINO_NANO_33">
+            ARDUINO_NANO_33
+          </td>
+          <td>
+            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD@3c2a-ARDUINO_NANO_33,a/logger_20_info.log" title="RUN-FLASH_FORMAT: passed
+RUN-TESTS_STANDARD: failed
+RUN-NATMODTESTS: passed">
+              〜
             </a>
           </td>
           <td>
-            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@0c30-ESP32_C3_DEVKIT,a/logger_20_info.log" title="failed">
-              ❌
+            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@3c2a-ARDUINO_NANO_33,a/logger_20_info.log" title="RUN-PERFBENCH: passed
+RUN-TESTS_EXTMOD_HARDWARE: failed">
+              〜
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td class="left" rowspan="3">
+            rp2
+          </td>
+          <td class="left" title="5334-RPI_PICO2">
+            RPI_PICO2
+          </td>
+          <td>
+            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-FLASH_FORMAT@5334-RPI_PICO2,a/logger_20_info.log" title="RUN-FLASH_FORMAT: passed
+RUN-TESTS_STANDARD: passed
+RUN-NATMODTESTS: passed">
+              ✅
             </a>
           </td>
           <td>
+            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,a/logger_20_info.log" title="RUN-PERFBENCH: passed
+RUN-TESTS_EXTMOD_HARDWARE: failed">
+              〜
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td class="left" title="5334-RPI_PICO2-RISCV">
+            RPI_PICO2-RISCV
           </td>
           <td>
-            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@1133-TEENSY40,a/logger_20_info.log" title="failed">
-              ❌
+            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-FLASH_FORMAT@5334-RPI_PICO2-RISCV,a/logger_20_info.log" title="RUN-FLASH_FORMAT: passed
+RUN-TESTS_STANDARD: passed
+RUN-NATMODTESTS: passed">
+              ✅
             </a>
           </td>
           <td>
-            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@3c2a-ARDUINO_NANO_33,a/logger_20_info.log" title="failed">
-              ❌
+            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,a/logger_20_info.log" title="RUN-PERFBENCH: passed
+RUN-TESTS_EXTMOD_HARDWARE: failed">
+              〜
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td class="left" title="5f2c-RPI_PICO_W">
+            RPI_PICO_W
+          </td>
+          <td>
+            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-FLASH_FORMAT@5f2c-RPI_PICO_W,a/logger_20_info.log" title="RUN-FLASH_FORMAT: passed
+RUN-TESTS_STANDARD: passed
+RUN-NATMODTESTS: passed">
+              ✅
             </a>
           </td>
           <td>
-            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,a/logger_20_info.log" title="failed">
-              ❌
+            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-PERFBENCH@5f2c-RPI_PICO_W,a/logger_20_info.log" title="RUN-PERFBENCH: passed">
+              ✅
             </a>
-          </td>
-          <td>
-            <a class="icon-link" href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,a/logger_20_info.log" title="failed">
-              ❌
-            </a>
-          </td>
-          <td>
           </td>
         </tr>
       </tbody>

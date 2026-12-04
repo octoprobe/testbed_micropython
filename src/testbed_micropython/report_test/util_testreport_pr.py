@@ -2,10 +2,11 @@
 The data model for the PR report.
 
 Table:
-* Rows: The testgroups (testrunspecs). Example: RUN-TESTS_STANDARD
-* Columns: The tentacles. Example: 5f2c-RPI_PICO2-RISCV
-* Cell: All runs of this testgroup on this tentacle.
+* Rows: The tentacles. Example: 5f2c-RPI_PICO2-RISCV
+* Columns: The FUTs. Example: FUT_MCU_ONLY
+* Cell: All runs of all testgroups of this FUT on this tentacle.
   Example: RUN-TESTS_STANDARD@5f2c-RPI_PICO2-RISCV,a and ...,b
+  and RUN-NATMODTESTS@5f2c-RPI_PICO2-RISCV,a
 
 See: testbed_micropython_reports/experiments/report_dominate/demoreport_b_dominate.py
 """
@@ -14,12 +15,13 @@ from __future__ import annotations
 
 import dataclasses
 
+from ..constants import EnumFut
 from .util_baseclasses import Outcome, ResultTestGroup
 from .util_html import Icon
 
 
 @dataclasses.dataclass(frozen=True, slots=True, order=True)
-class PrColumn:
+class PrTentacle:
     mcu: str
     """
     Example: rp2
@@ -34,8 +36,8 @@ class PrColumn:
     """
 
     @staticmethod
-    def factory(*, testgroup: ResultTestGroup) -> PrColumn:
-        return PrColumn(
+    def factory(*, testgroup: ResultTestGroup) -> PrTentacle:
+        return PrTentacle(
             mcu=testgroup.tentacle_mcu,
             tentacle_variant=testgroup.tentacle_variant,
             board_variant=testgroup.board_variant,
@@ -49,7 +51,7 @@ def _has_failed(testgroup: ResultTestGroup) -> bool:
 @dataclasses.dataclass(slots=True)
 class PrCell:
     """
-    All runs of one testgroup on one tentacle.
+    All runs of all testgroups of one FUT on one tentacle.
     """
 
     testgroups: list[ResultTestGroup] = dataclasses.field(default_factory=list)
@@ -66,8 +68,34 @@ class PrCell:
         return [g for g in self.runs if _has_failed(g)]
 
     @property
+    def by_testgroup(self) -> dict[str, PrCell]:
+        """
+        The runs of this cell split by testgroup.
+        Key: The testgroup. Example: RUN-TESTS_STANDARD
+        """
+        by_testgroup: dict[str, PrCell] = {}
+        for testgroup in sorted(self.testgroups, key=lambda g: g.label_order):
+            by_testgroup.setdefault(testgroup.testgroup, PrCell()).testgroups.append(
+                testgroup
+            )
+        return by_testgroup
+
+    @property
     def icon(self) -> Icon:
         """
+        The suboutcome of every testgroup: see 'icon_runs'.
+        If all suboutcomes are equal: This is the outcome.
+        Else: FLAKY.
+        """
+        icons = {cell.icon_runs for cell in self.by_testgroup.values()}
+        if len(icons) == 1:
+            return icons.pop()
+        return Icon.FLAKY
+
+    @property
+    def icon_runs(self) -> Icon:
+        """
+        The outcome over all runs, regardless of the testgroup.
         RUN_ERROR: No run could be executed, but at least one had an error.
         """
         runs = self.runs
@@ -82,14 +110,26 @@ class PrCell:
         )
 
     @property
-    def text(self) -> str:
+    def text_outcome(self) -> str:
         """
-        Tooltip text. Example: 'flaky: 2 of 3 runs failed'
+        Example: 'flaky: 2 of 3 runs failed'
         """
-        icon = self.icon
+        icon = self.icon_runs
         if icon == Icon.FLAKY:
             return f"{icon.term()}: {len(self.runs_failed)} of {len(self.runs)} runs failed"
         return icon.term()
+
+    @property
+    def text(self) -> str:
+        """
+        Tooltip text: The outcome of every testgroup.
+        Example:
+          RUN-TESTS_STANDARD: flaky: 1 of 2 runs failed
+          RUN-NATMODTESTS: passed
+        """
+        return "\n".join(
+            f"{name}: {cell.text_outcome}" for name, cell in self.by_testgroup.items()
+        )
 
     @property
     def log_output(self) -> str | None:
@@ -104,23 +144,36 @@ class PrCell:
 
 
 @dataclasses.dataclass(slots=True)
-class PrRow:
-    testgroup: ResultTestGroup
+class PrFut:
+    fut: str
     """
-    One of the testgroups of this row: Used for the label and the FUT.
+    Example: FUT_MCU_ONLY
+    Empty if the testgroup is unknown.
     """
-    cells: dict[PrColumn, PrCell] = dataclasses.field(default_factory=dict)
+    fut_order: int
+
+    @property
+    def text(self) -> str:
+        """
+        The column header. Example: 'mcu' for FUT_MCU_ONLY
+        """
+        try:
+            return EnumFut.factory(self.fut).text
+        except KeyError:
+            return self.fut
+
+    cells: dict[PrTentacle, PrCell] = dataclasses.field(default_factory=dict)
 
 
 @dataclasses.dataclass(slots=True)
 class PrTable:
-    columns: list[PrColumn]
+    tentacles: list[PrTentacle]
     """
-    Sorted by mcu, then tentacle.
+    The rows. Sorted by mcu, then tentacle.
     """
-    rows: list[PrRow]
+    futs: list[PrFut]
     """
-    Sorted by FUT, then testrunspec.
+    The columns. Sorted by FUT.
     """
 
     @property
@@ -128,7 +181,7 @@ class PrTable:
         """
         The icon over all runs of all cells.
         """
-        cells = [cell for row in self.rows for cell in row.cells.values()]
+        cells = [cell for fut in self.futs for cell in fut.cells.values()]
         runs = [g for cell in cells for g in cell.runs]
         if len(runs) == 0:
             if any(cell.icon == Icon.RUN_ERROR for cell in cells):
@@ -142,26 +195,23 @@ class PrTable:
 
     @staticmethod
     def factory(*, testgroups: list[ResultTestGroup]) -> PrTable:
-        rows: dict[str, PrRow] = {}
-        columns: set[PrColumn] = set()
+        futs: dict[str, PrFut] = {}
+        tentacles: set[PrTentacle] = set()
         for testgroup in testgroups:
-            column = PrColumn.factory(testgroup=testgroup)
-            columns.add(column)
-            row = rows.get(testgroup.testgroup)
-            if row is None:
-                row = rows[testgroup.testgroup] = PrRow(testgroup=testgroup)
-            cell = row.cells.get(column)
+            tentacle = PrTentacle.factory(testgroup=testgroup)
+            tentacles.add(tentacle)
+            fut = futs.get(testgroup.required_fut)
+            if fut is None:
+                fut = futs[testgroup.required_fut] = PrFut(
+                    fut=testgroup.required_fut,
+                    fut_order=testgroup.required_fut_order,
+                )
+            cell = fut.cells.get(tentacle)
             if cell is None:
-                cell = row.cells[column] = PrCell()
+                cell = fut.cells[tentacle] = PrCell()
             cell.testgroups.append(testgroup)
 
         return PrTable(
-            columns=sorted(columns),
-            rows=sorted(
-                rows.values(),
-                key=lambda row: (
-                    row.testgroup.required_fut_order,
-                    row.testgroup.label_order,
-                ),
-            ),
+            tentacles=sorted(tentacles),
+            futs=sorted(futs.values(), key=lambda fut: fut.fut_order),
         )
