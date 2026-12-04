@@ -4,13 +4,12 @@ The json data of the detail report.
 See: testbed_micropython.report_test.util_detail_report_json
 """
 
-import json
 import pathlib
 
 import pytest
 
 from testbed_micropython.report_test import util_constants
-from testbed_micropython.report_test.util_detail_report_json import get_json
+from testbed_micropython.report_test.util_detail_report_json import DetailReport
 from testbed_micropython.util_pytest_git import assert_git_unchanged
 
 DIRECTORY_OF_THIS_FILE = pathlib.Path(__file__).parent
@@ -31,12 +30,12 @@ def _test_report_detail(directory_testcase: pathlib.Path) -> None:
     )
     filename_json.unlink(missing_ok=True)
 
-    data = get_json(
+    report = DetailReport.factory(
         directory_testresults=directory_testcase,
         label=f"Label {directory_testcase.stem}",
         url_reports="http://localhost:8000",
     )
-    filename_json.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
+    filename_json.write_text(report.json() + "\n")
 
     assert_git_unchanged(filename_json)
 
