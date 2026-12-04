@@ -20,8 +20,7 @@ Example DetailTestgroup:
     "tentacle_variant": "5334-RPI_PICO2-RISCV",
     "tentacle_serial": "5334",
     "tentacle_tag_variant": "RPI_PICO2-RISCV",
-    "tentacle_variant_role": "5334-RPI_PICO2-RISCV",
-    "has_testresults": true
+    "tentacle_variant_role": "5334-RPI_PICO2-RISCV"
   }
 
 Example DetailTest:
@@ -29,11 +28,9 @@ Example DetailTest:
   * 'tg': the index into 'testgroups'.
   * 'runs': the outcome of every testrun.
 
-The link to the results of a testrun, relative to the report:
-  ./{testgroup}@{tentacle_variant_role},{run}/testresults.txt
-  Example: ./RUN-TESTS_STANDARD_VIA_MPY@472b-ESP32_S3_DEVKIT,a/testresults.txt
-  'logger_20_info.log' instead of 'testresults.txt' if the testrun is an 'error'
-  or the testgroup has no 'testresults.txt' (has_testresults=false).
+The link to the directory of a testrun, relative to the report:
+  ./{testgroup}@{tentacle_variant_role},{run}/
+  Example: ./RUN-TESTS_STANDARD_VIA_MPY@472b-ESP32_S3_DEVKIT,a/
 
 Origin: testbed_micropython_reports/experiments/report_tabulator/run_0_extract_raw_data.py
 """
@@ -47,8 +44,6 @@ import pathlib
 from testbed_micropython.report_test.util_baseclasses import Outcome, ResultTestGroup
 from testbed_micropython.report_test.util_html import Icon
 from testbed_micropython.report_test.util_testreport import Data
-
-FILENAME_TESTRESULTS = "testresults.txt"
 
 OUTCOME_ERROR = "error"
 """
@@ -83,11 +78,6 @@ class DetailTestgroup:
     Example: 5334-RPI_PICO2-RISCV
     Example multitests: 0c30-ESP32_C3_DEVKIT-instance0
     """
-    has_testresults: bool
-    """
-    The testruns write 'testresults.txt'. Not for example RUN-FLASH_FORMAT.
-    Testruns with 'error' are not considered.
-    """
 
     @staticmethod
     def run(*, testgroup: ResultTestGroup) -> str:
@@ -97,9 +87,7 @@ class DetailTestgroup:
         return testgroup.directory_relative.rpartition(",")[2]
 
     @staticmethod
-    def factory(
-        *, directory_testresults: pathlib.Path, testgroups: list[ResultTestGroup]
-    ) -> DetailTestgroup:
+    def factory(*, testgroups: list[ResultTestGroup]) -> DetailTestgroup:
         """
         testgroups: All testruns of the same testgroup on the same tentacle (same 'testid').
         """
@@ -113,13 +101,6 @@ class DetailTestgroup:
             tentacle_serial=serial,
             tentacle_tag_variant=tag_variant,
             tentacle_variant_role=testgroup.tentacle_variant_role,
-            has_testresults=any(
-                (
-                    directory_testresults / g.directory_relative / FILENAME_TESTRESULTS
-                ).is_file()
-                for g in testgroups
-                if not g.is_error
-            ),
         )
 
 
@@ -226,12 +207,7 @@ class DetailReport:
         testgroups: list[DetailTestgroup] = []
         tests: list[DetailTest] = []
         for tg, testgroups_of_testid in enumerate(testruns.values()):
-            testgroups.append(
-                DetailTestgroup.factory(
-                    directory_testresults=directory_testresults,
-                    testgroups=testgroups_of_testid,
-                )
-            )
+            testgroups.append(DetailTestgroup.factory(testgroups=testgroups_of_testid))
             # test name -> testrun -> outcome
             runs: dict[str, dict[str, str]] = {}
             for testgroup in testgroups_of_testid:

@@ -15,8 +15,7 @@
    "tentacle_variant": "1133-TEENSY40",
    "tentacle_serial": "1133",
    "tentacle_tag_variant": "TEENSY40",
-   "tentacle_variant_role": "1133-TEENSY40",
-   "has_testresults": false
+   "tentacle_variant_role": "1133-TEENSY40"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -25,8 +24,7 @@
    "tentacle_variant": "3c2a-ARDUINO_NANO_33",
    "tentacle_serial": "3c2a",
    "tentacle_tag_variant": "ARDUINO_NANO_33",
-   "tentacle_variant_role": "3c2a-ARDUINO_NANO_33",
-   "has_testresults": false
+   "tentacle_variant_role": "3c2a-ARDUINO_NANO_33"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -35,8 +33,7 @@
    "tentacle_variant": "5334-RPI_PICO2",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2",
-   "tentacle_variant_role": "5334-RPI_PICO2",
-   "has_testresults": false
+   "tentacle_variant_role": "5334-RPI_PICO2"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -45,8 +42,7 @@
    "tentacle_variant": "5334-RPI_PICO2-RISCV",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2-RISCV",
-   "tentacle_variant_role": "5334-RPI_PICO2-RISCV",
-   "has_testresults": false
+   "tentacle_variant_role": "5334-RPI_PICO2-RISCV"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -55,8 +51,7 @@
    "tentacle_variant": "5f2c-RPI_PICO_W",
    "tentacle_serial": "5f2c",
    "tentacle_tag_variant": "RPI_PICO_W",
-   "tentacle_variant_role": "5f2c-RPI_PICO_W",
-   "has_testresults": false
+   "tentacle_variant_role": "5f2c-RPI_PICO_W"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -65,8 +60,7 @@
    "tentacle_variant": "1133-TEENSY40",
    "tentacle_serial": "1133",
    "tentacle_tag_variant": "TEENSY40",
-   "tentacle_variant_role": "1133-TEENSY40",
-   "has_testresults": false
+   "tentacle_variant_role": "1133-TEENSY40"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -75,8 +69,7 @@
    "tentacle_variant": "3c2a-ARDUINO_NANO_33",
    "tentacle_serial": "3c2a",
    "tentacle_tag_variant": "ARDUINO_NANO_33",
-   "tentacle_variant_role": "3c2a-ARDUINO_NANO_33",
-   "has_testresults": false
+   "tentacle_variant_role": "3c2a-ARDUINO_NANO_33"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -85,8 +78,7 @@
    "tentacle_variant": "5334-RPI_PICO2",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2",
-   "tentacle_variant_role": "5334-RPI_PICO2",
-   "has_testresults": false
+   "tentacle_variant_role": "5334-RPI_PICO2"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -95,8 +87,7 @@
    "tentacle_variant": "5334-RPI_PICO2-RISCV",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2-RISCV",
-   "tentacle_variant_role": "5334-RPI_PICO2-RISCV",
-   "has_testresults": false
+   "tentacle_variant_role": "5334-RPI_PICO2-RISCV"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -105,8 +96,7 @@
    "tentacle_variant": "5f2c-RPI_PICO_W",
    "tentacle_serial": "5f2c",
    "tentacle_tag_variant": "RPI_PICO_W",
-   "tentacle_variant_role": "5f2c-RPI_PICO_W",
-   "has_testresults": false
+   "tentacle_variant_role": "5f2c-RPI_PICO_W"
   },
   {
    "required_fut": "FUT_EXTMOD_HARDWARE",
@@ -115,8 +105,7 @@
    "tentacle_variant": "1133-TEENSY40",
    "tentacle_serial": "1133",
    "tentacle_tag_variant": "TEENSY40",
-   "tentacle_variant_role": "1133-TEENSY40",
-   "has_testresults": false
+   "tentacle_variant_role": "1133-TEENSY40"
   },
   {
    "required_fut": "FUT_EXTMOD_HARDWARE",
@@ -125,8 +114,7 @@
    "tentacle_variant": "3c2a-ARDUINO_NANO_33",
    "tentacle_serial": "3c2a",
    "tentacle_tag_variant": "ARDUINO_NANO_33",
-   "tentacle_variant_role": "3c2a-ARDUINO_NANO_33",
-   "has_testresults": false
+   "tentacle_variant_role": "3c2a-ARDUINO_NANO_33"
   },
   {
    "required_fut": "FUT_EXTMOD_HARDWARE",
@@ -135,8 +123,7 @@
    "tentacle_variant": "5334-RPI_PICO2",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2",
-   "tentacle_variant_role": "5334-RPI_PICO2",
-   "has_testresults": false
+   "tentacle_variant_role": "5334-RPI_PICO2"
   },
   {
    "required_fut": "FUT_EXTMOD_HARDWARE",
@@ -145,8 +132,7 @@
    "tentacle_variant": "5334-RPI_PICO2-RISCV",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2-RISCV",
-   "tentacle_variant_role": "5334-RPI_PICO2-RISCV",
-   "has_testresults": false
+   "tentacle_variant_role": "5334-RPI_PICO2-RISCV"
   },
   {
    "required_fut": "FUT_EXTMOD_HARDWARE",
@@ -155,8 +141,7 @@
    "tentacle_variant": "5f2c-RPI_PICO_W",
    "tentacle_serial": "5f2c",
    "tentacle_tag_variant": "RPI_PICO_W",
-   "tentacle_variant_role": "5f2c-RPI_PICO_W",
-   "has_testresults": false
+   "tentacle_variant_role": "5f2c-RPI_PICO_W"
   },
   {
    "required_fut": "FUT_EXTMOD_HARDWARE",
@@ -165,8 +150,7 @@
    "tentacle_variant": "0c30-ESP32_C3_DEVKIT",
    "tentacle_serial": "0c30",
    "tentacle_tag_variant": "ESP32_C3_DEVKIT",
-   "tentacle_variant_role": "0c30-ESP32_C3_DEVKIT",
-   "has_testresults": false
+   "tentacle_variant_role": "0c30-ESP32_C3_DEVKIT"
   },
   {
    "required_fut": "FUT_EXTMOD_HARDWARE",
@@ -175,8 +159,7 @@
    "tentacle_variant": "1133-TEENSY40",
    "tentacle_serial": "1133",
    "tentacle_tag_variant": "TEENSY40",
-   "tentacle_variant_role": "1133-TEENSY40",
-   "has_testresults": false
+   "tentacle_variant_role": "1133-TEENSY40"
   },
   {
    "required_fut": "FUT_EXTMOD_HARDWARE",
@@ -185,8 +168,7 @@
    "tentacle_variant": "3c2a-ARDUINO_NANO_33",
    "tentacle_serial": "3c2a",
    "tentacle_tag_variant": "ARDUINO_NANO_33",
-   "tentacle_variant_role": "3c2a-ARDUINO_NANO_33",
-   "has_testresults": false
+   "tentacle_variant_role": "3c2a-ARDUINO_NANO_33"
   },
   {
    "required_fut": "FUT_EXTMOD_HARDWARE",
@@ -195,8 +177,7 @@
    "tentacle_variant": "5334-RPI_PICO2",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2",
-   "tentacle_variant_role": "5334-RPI_PICO2",
-   "has_testresults": false
+   "tentacle_variant_role": "5334-RPI_PICO2"
   },
   {
    "required_fut": "FUT_EXTMOD_HARDWARE",
@@ -205,8 +186,7 @@
    "tentacle_variant": "5334-RPI_PICO2-RISCV",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2-RISCV",
-   "tentacle_variant_role": "5334-RPI_PICO2-RISCV",
-   "has_testresults": false
+   "tentacle_variant_role": "5334-RPI_PICO2-RISCV"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -215,8 +195,7 @@
    "tentacle_variant": "1133-TEENSY40",
    "tentacle_serial": "1133",
    "tentacle_tag_variant": "TEENSY40",
-   "tentacle_variant_role": "1133-TEENSY40",
-   "has_testresults": false
+   "tentacle_variant_role": "1133-TEENSY40"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -225,8 +204,7 @@
    "tentacle_variant": "1426-ESP32_H2_DEVKIT",
    "tentacle_serial": "1426",
    "tentacle_tag_variant": "ESP32_H2_DEVKIT",
-   "tentacle_variant_role": "1426-ESP32_H2_DEVKIT",
-   "has_testresults": false
+   "tentacle_variant_role": "1426-ESP32_H2_DEVKIT"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -235,8 +213,7 @@
    "tentacle_variant": "3c2a-ARDUINO_NANO_33",
    "tentacle_serial": "3c2a",
    "tentacle_tag_variant": "ARDUINO_NANO_33",
-   "tentacle_variant_role": "3c2a-ARDUINO_NANO_33",
-   "has_testresults": false
+   "tentacle_variant_role": "3c2a-ARDUINO_NANO_33"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -245,8 +222,7 @@
    "tentacle_variant": "5334-RPI_PICO2",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2",
-   "tentacle_variant_role": "5334-RPI_PICO2",
-   "has_testresults": false
+   "tentacle_variant_role": "5334-RPI_PICO2"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -255,8 +231,7 @@
    "tentacle_variant": "5334-RPI_PICO2-RISCV",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2-RISCV",
-   "tentacle_variant_role": "5334-RPI_PICO2-RISCV",
-   "has_testresults": false
+   "tentacle_variant_role": "5334-RPI_PICO2-RISCV"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -265,8 +240,7 @@
    "tentacle_variant": "5f2c-RPI_PICO_W",
    "tentacle_serial": "5f2c",
    "tentacle_tag_variant": "RPI_PICO_W",
-   "tentacle_variant_role": "5f2c-RPI_PICO_W",
-   "has_testresults": false
+   "tentacle_variant_role": "5f2c-RPI_PICO_W"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -275,8 +249,7 @@
    "tentacle_variant": "1426-ESP32_H2_DEVKIT",
    "tentacle_serial": "1426",
    "tentacle_tag_variant": "ESP32_H2_DEVKIT",
-   "tentacle_variant_role": "1426-ESP32_H2_DEVKIT",
-   "has_testresults": false
+   "tentacle_variant_role": "1426-ESP32_H2_DEVKIT"
   }
  ],
  "tests": [
