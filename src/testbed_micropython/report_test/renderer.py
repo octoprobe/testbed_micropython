@@ -144,6 +144,24 @@ class ReportRenderer:
             filename_html = self.directory_results / f"{filename_stem}.html"
             filename_html.write_text(doc.render(), encoding="utf-8")
 
+        filename_header = (
+            self.directory_results / util_constants.FILENAME_OCTOPROBE_DETAIL_HEADER
+        )
+        filename_header.write_text(
+            self._render_detail_header(action_url=action_url).render(),
+            encoding="utf-8",
+        )
+
+    def _render_detail_header(self, action_url: str | None) -> tags.div:
+        """
+        A html fragment: The header of the summary report.
+        See: util_constants.FILENAME_OCTOPROBE_DETAIL_HEADER
+        """
+        fragment = tags.div(cls="octoprobe-detail-header")
+        with fragment:
+            self._render_header(action_url=action_url)
+        return fragment
+
     def _fix_links(self, report_text: str) -> str:
         for directory, expansion in self.list_directory_expansion:
             report_text = report_text.replace(directory, expansion)

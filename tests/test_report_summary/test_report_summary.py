@@ -82,6 +82,9 @@ def _test_report_summary(directory_testcase: pathlib.Path) -> None:
         util_constants.FILENAME_OCTOPROBE_PR_REPORT_STEM,
     )
     filenames = [directory_testcase / f"{stem}.html" for stem in stems]
+    filenames.append(
+        directory_testcase / util_constants.FILENAME_OCTOPROBE_DETAIL_HEADER
+    )
     for filename in filenames:
         filename.unlink(missing_ok=True)
 
