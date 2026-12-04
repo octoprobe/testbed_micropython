@@ -44,9 +44,9 @@ import dataclasses
 import json
 import pathlib
 
-from testbed_micropython.report_test.renderer import ReportRenderer
 from testbed_micropython.report_test.util_baseclasses import Outcome, ResultTestGroup
 from testbed_micropython.report_test.util_html import Icon
+from testbed_micropython.report_test.util_testreport import Data
 
 FILENAME_TESTRESULTS = "testresults.txt"
 
@@ -205,26 +205,22 @@ class DetailReport:
         *,
         directory_testresults: pathlib.Path,
         label: str,
-        url_reports: str,
         xfail_file: str | None = None,
     ) -> DetailReport:
         """
         directory_testresults: Example: tests/test_report_summary/testdata_testrun_810
         label: Example: github_selfhosted_testrun_810
-        url_reports: Example: https://reports.octoprobe.org
         """
         assert isinstance(directory_testresults, pathlib.Path)
-        renderer = ReportRenderer(
+        data = Data.gather_json_files(
             directory_results=directory_testresults,
-            label=label,
-            url_reports=url_reports,
             xfail_file=xfail_file,
         )
 
         # The testruns ('a', 'b', 'c', ...) of a testgroup on a tentacle.
         # Example testid: 'RUN-TESTS_STANDARD@3c2a-ARDUINO_NANO_33'
         testruns: dict[str, list[ResultTestGroup]] = {}
-        for testgroup in renderer.data.testgroups:
+        for testgroup in data.testgroups:
             testruns.setdefault(testgroup.testid, []).append(testgroup)
 
         testgroups: list[DetailTestgroup] = []
