@@ -28,19 +28,19 @@ class Icon(enum.Enum):
     PASSED = _IconSpec(
         topic=IconTopic.TEST_OUTCOME,
         term="passed",
-        icon="☀️",
+        icon="✅",
         comment="One or more tests passed.",
     )
     FLAKY = _IconSpec(
         topic=IconTopic.TEST_OUTCOME,
         term="flaky",
-        icon="🌦️",
+        icon="〜",
         comment="Some tests passed, others failed.",
     )
     FAILED = _IconSpec(
         topic=IconTopic.TEST_OUTCOME,
         term="failed",
-        icon="🌧️",
+        icon="❌",
         comment="All tests failed.",
     )
     SKIPPED = _IconSpec(
