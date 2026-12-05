@@ -23,9 +23,15 @@ from dominate import tags
 from octoprobe import util_constants
 
 from . import util_xfail
-from .util_baseclasses import Outcome, ResultContext, ResultTestGroup, ResultTestOutcome
+from .util_baseclasses import (
+    AggregateOutcome,
+    Outcome,
+    ResultContext,
+    ResultTestGroup,
+    ResultTestOutcome,
+)
 from .util_constants import anchor_testrunspec
-from .util_html import EnumOutcomeIcon, link
+from .util_html import link
 
 logger = logging.getLogger(__name__)
 
@@ -34,18 +40,19 @@ def count_failed(*, outcomes: typing.Iterable[TestOutcome]) -> int:
     return sum(1 for o in outcomes if o.test_outcome.outcome == Outcome.FAILED)
 
 
-def icon_test_outcome(*, outcomes: typing.Iterable[TestOutcome]) -> EnumOutcomeIcon:
+def icon_test_outcome(*, outcomes: typing.Iterable[TestOutcome]) -> Outcome:
     """
-    Evaluate all outcomes and return the icon.
+    The testruns of a test are merged, then all tests are aggregated.
     """
-    passed = False
-    failed = False
-    for outcome in outcomes:
-        if outcome.test_outcome.outcome == Outcome.FAILED:
-            failed = True
-        elif outcome.test_outcome.outcome in (Outcome.PASSED, Outcome.XFAILED):
-            passed = True
-    return EnumOutcomeIcon.factory_test_outcome(passed=passed, failed=failed)
+    return AggregateOutcome.factory_merged(
+        outcomes=(
+            (
+                (outcome.testgroup.testid, outcome.test_outcome.name),
+                Outcome(outcome.test_outcome.outcome),
+            )
+            for outcome in outcomes
+        )
+    )
 
 
 @dataclasses.dataclass(repr=True, slots=True)
@@ -106,16 +113,16 @@ class OutcomesForOneTest(list[TestOutcome]):
             has_passed = False
             has_skipped = False
             for outcome in outcomes:
-                if outcome.test_outcome.outcome == Outcome.FAILED.value:
+                if outcome.test_outcome.outcome == Outcome.FAILED:
                     has_failed = True
                     continue
                 if outcome.test_outcome.outcome in (
-                    Outcome.PASSED.value,
-                    Outcome.XFAILED.value,
+                    Outcome.PASSED,
+                    Outcome.XFAILED,
                 ):
                     has_passed = True
                     continue
-                if outcome.test_outcome.outcome == Outcome.SKIPPED.value:
+                if outcome.test_outcome.outcome == Outcome.SKIPPED:
                     has_skipped = True
                     continue
 
@@ -157,7 +164,7 @@ class OutcomesForOneTest(list[TestOutcome]):
         return cell
 
     @property
-    def icon(self) -> EnumOutcomeIcon:
+    def icon(self) -> Outcome:
         return icon_test_outcome(outcomes=self)
 
     @property
@@ -244,7 +251,7 @@ class Group(list[OutcomesForOneTest]):
             yield from outcomes_for_one_test
 
     @property
-    def icon(self) -> EnumOutcomeIcon:
+    def icon(self) -> Outcome:
         return icon_test_outcome(outcomes=self.outcomes)
 
     @property

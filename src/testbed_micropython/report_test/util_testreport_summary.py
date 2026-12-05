@@ -2,8 +2,12 @@ from __future__ import annotations
 
 import dataclasses
 
-from .util_baseclasses import Outcome, ResultContext, ResultTestGroup
-from .util_html import EnumOutcomeIcon
+from .util_baseclasses import (
+    AggregateOutcome,
+    Outcome,
+    ResultContext,
+    ResultTestGroup,
+)
 
 
 @dataclasses.dataclass(slots=True)
@@ -12,6 +16,10 @@ class DataSummaryLine:
     testgroup: ResultTestGroup | None = None
     """
     None for the 'Total' line.
+    """
+    testgroups: list[ResultTestGroup] = dataclasses.field(default_factory=list)
+    """
+    All testgroups (including all testruns) of this line.
     """
     label_order: str = ""
     group_label: str = ""
@@ -24,16 +32,12 @@ class DataSummaryLine:
     tests_xfailed: int = 0
 
     @property
-    def icon(self) -> EnumOutcomeIcon:
+    def icon(self) -> Outcome:
         """
-        Evaluate all test outcomes of this line.
-        RUN_ERROR: No group could be run, but at least one had an error.
+        The testruns of a test are merged, then all tests are aggregated.
         """
-        if self.group_run == 0 and self.group_error > 0:
-            return EnumOutcomeIcon.RUN_ERROR
-        return EnumOutcomeIcon.factory_test_outcome(
-            passed=(self.tests_passed + self.tests_xfailed) > 0,
-            failed=self.tests_failed > 0,
+        return AggregateOutcome.factory_merged(
+            outcomes=(o for g in self.testgroups for o in g.outcome_icons)
         )
 
     @staticmethod
@@ -53,6 +57,7 @@ class DataSummaryLine:
                 )
                 dict_summary[testgroup.testgroup] = line
             assert isinstance(line, DataSummaryLine)
+            line.testgroups.append(testgroup)
 
             if testgroup.is_skip:
                 line.group_skipped += 1
@@ -87,6 +92,7 @@ class DataSummaryLine:
 
         total_line = DataSummaryLine(label="Total")
         for line in lines:
+            total_line.testgroups.extend(line.testgroups)
             total_line.group_error += line.group_error
             total_line.group_skipped += line.group_skipped
             total_line.group_run += line.group_run

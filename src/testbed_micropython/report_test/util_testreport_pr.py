@@ -16,8 +16,7 @@ from __future__ import annotations
 import dataclasses
 
 from ..constants import EnumFut
-from .util_baseclasses import Outcome, ResultTestGroup
-from .util_html import EnumOutcomeIcon
+from .util_baseclasses import AggregateOutcome, Outcome, ResultTestGroup
 
 
 @dataclasses.dataclass(frozen=True, slots=True, order=True)
@@ -42,6 +41,15 @@ class PrTentacle:
             tentacle_variant=testgroup.tentacle_variant,
             board_variant=testgroup.board_variant,
         )
+
+
+def _icon(*, testgroups: list[ResultTestGroup]) -> Outcome:
+    """
+    The testruns of a test are merged, then all tests are aggregated.
+    """
+    return AggregateOutcome.factory_merged(
+        outcomes=(o for g in testgroups for o in g.outcome_icons)
+    )
 
 
 def _has_failed(testgroup: ResultTestGroup) -> bool:
@@ -81,41 +89,19 @@ class PrCell:
         return by_testgroup
 
     @property
-    def icon(self) -> EnumOutcomeIcon:
+    def icon(self) -> Outcome:
         """
-        The suboutcome of every testgroup: see 'icon_runs'.
-        If all suboutcomes are equal: This is the outcome.
-        Else: FLAKY.
+        The testruns of a test are merged, then all tests are aggregated.
         """
-        icons = {cell.icon_runs for cell in self.by_testgroup.values()}
-        if len(icons) == 1:
-            return icons.pop()
-        return EnumOutcomeIcon.FLAKY
-
-    @property
-    def icon_runs(self) -> EnumOutcomeIcon:
-        """
-        The outcome over all runs, regardless of the testgroup.
-        RUN_ERROR: No run could be executed, but at least one had an error.
-        """
-        runs = self.runs
-        if len(runs) == 0:
-            if any(g.is_error for g in self.testgroups):
-                return EnumOutcomeIcon.RUN_ERROR
-            return EnumOutcomeIcon.SKIPPED
-        count_failed = len(self.runs_failed)
-        return EnumOutcomeIcon.factory_test_outcome(
-            passed=count_failed < len(runs),
-            failed=count_failed > 0,
-        )
+        return _icon(testgroups=self.testgroups)
 
     @property
     def text_outcome(self) -> str:
         """
         Example: 'flaky: 2 of 3 runs failed'
         """
-        icon = self.icon_runs
-        if icon == EnumOutcomeIcon.FLAKY:
+        icon = self.icon
+        if icon == Outcome.FLAKY:
             return (
                 f"{icon.term}: {len(self.runs_failed)} of {len(self.runs)} runs failed"
             )
@@ -179,20 +165,17 @@ class PrTable:
     """
 
     @property
-    def icon(self) -> EnumOutcomeIcon:
+    def icon(self) -> Outcome:
         """
         The icon over all runs of all cells.
         """
-        cells = [cell for fut in self.futs for cell in fut.cells.values()]
-        runs = [g for cell in cells for g in cell.runs]
-        if len(runs) == 0:
-            if any(cell.icon == EnumOutcomeIcon.RUN_ERROR for cell in cells):
-                return EnumOutcomeIcon.RUN_ERROR
-            return EnumOutcomeIcon.SKIPPED
-        count_failed = sum(1 for g in runs if _has_failed(g))
-        return EnumOutcomeIcon.factory_test_outcome(
-            passed=count_failed < len(runs),
-            failed=count_failed > 0,
+        return _icon(
+            testgroups=[
+                g
+                for fut in self.futs
+                for cell in fut.cells.values()
+                for g in cell.testgroups
+            ]
         )
 
     @staticmethod

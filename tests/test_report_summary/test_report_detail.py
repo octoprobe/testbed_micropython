@@ -32,7 +32,7 @@ def _test_report_detail(directory_testcase: pathlib.Path) -> None:
 
     report = DetailReport.factory(
         directory_testresults=directory_testcase,
-        label=f"Label {directory_testcase.stem}",
+        label=directory_testcase.stem,
     )
     filename_json.write_text(report.json() + "\n")
 

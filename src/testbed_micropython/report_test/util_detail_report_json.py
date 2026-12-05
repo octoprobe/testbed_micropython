@@ -48,17 +48,12 @@ import pathlib
 
 from testbed_micropython.constants import EnumFut
 from testbed_micropython.report_test.util_baseclasses import (
+    MergedOutcome,
     Outcome,
     ResultContext,
     ResultTestGroup,
 )
-from testbed_micropython.report_test.util_html import EnumOutcomeIcon
 from testbed_micropython.report_test.util_testreport import Data
-
-OUTCOME_ERROR = "error"
-"""
-The outcome of a testgroup which could not be run: It has no test outcomes.
-"""
 
 
 @dataclasses.dataclass(frozen=True, slots=True)
@@ -148,42 +143,14 @@ class DetailTest:
     """
 
     @staticmethod
-    def icon_outcome(*, outcome: str) -> EnumOutcomeIcon:
-        """
-        The icon of an outcome. Example: 'failed' -> Icon.FAILED
-        """
-        if outcome == OUTCOME_ERROR:
-            return EnumOutcomeIcon.RUN_ERROR
-        if outcome == EnumOutcomeIcon.FLAKY.term:
-            return EnumOutcomeIcon.FLAKY
-        return EnumOutcomeIcon.factory_test_outcome(
-            passed=outcome in (Outcome.PASSED, Outcome.XFAILED),
-            failed=outcome == Outcome.FAILED,
-        )
-
-    @staticmethod
-    def outcomes(*, testgroup: ResultTestGroup) -> dict[str, str]:
-        """
-        test name -> outcome of this testrun.
-        A testgroup without outcomes provides one test without name: 'error' or 'skipped'.
-        """
-        if len(testgroup.outcomes) > 0:
-            return {o.name: o.outcome for o in testgroup.outcomes}
-        if testgroup.is_error:
-            return {"": OUTCOME_ERROR}
-        if testgroup.is_skip:
-            return {"": Outcome.SKIPPED}
-        return {}
-
-    @staticmethod
     def factory(*, tg: int, name: str, runs: dict[str, str]) -> DetailTest:
-        outcomes = set(runs.values())
+        merged = MergedOutcome([Outcome(o) for o in runs.values()])
+        assert merged.outcome is not None
+        outcome = merged.outcome.term
         return DetailTest(
             tg=tg,
             name=name,
-            outcome=outcomes.pop()
-            if len(outcomes) == 1
-            else EnumOutcomeIcon.FLAKY.term,
+            outcome=outcome,
             runs=dict(sorted(runs.items())),
         )
 
@@ -252,7 +219,7 @@ class DetailReport:
             runs: dict[str, dict[str, str]] = {}
             for testgroup in testgroups_of_testid:
                 run = DetailTestgroup.run(testgroup=testgroup)
-                for name, outcome in DetailTest.outcomes(testgroup=testgroup).items():
+                for name, outcome in testgroup.test_outcomes.items():
                     runs.setdefault(name, {})[run] = outcome
             tests.extend(
                 DetailTest.factory(tg=tg, name=name, runs=runs_of_test)
@@ -265,10 +232,7 @@ class DetailReport:
         return DetailReport(
             label=label,
             url_tests=data.result_context.url_test(python_test="") or "",
-            icons={
-                outcome: DetailTest.icon_outcome(outcome=outcome).icon
-                for outcome in sorted(outcomes)
-            },
+            icons={outcome: Outcome(outcome).icon for outcome in sorted(outcomes)},
             futs={fut.name: fut.text for fut in EnumFut},
             fut_comments={fut.name: fut.comment for fut in EnumFut},
             testgroups=testgroups,

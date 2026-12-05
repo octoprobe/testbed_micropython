@@ -173,13 +173,13 @@ class Data:
 
             for testgroup in data.testgroups:
                 for outcome in testgroup.outcomes:
-                    if outcome.outcome == Outcome.FAILED.value:
+                    if outcome.outcome == Outcome.FAILED:
                         if data.xfail_file.xfail_list.match(
                             testgroup=testgroup.testgroup,
                             test_name=outcome.name,
                             board_variant=testgroup.board_variant,
                         ):
-                            outcome.outcome = Outcome.XFAILED.value
+                            outcome.outcome = Outcome.XFAILED
 
         patch_xfailed()
 

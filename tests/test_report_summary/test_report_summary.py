@@ -90,7 +90,7 @@ def _test_report_summary(directory_testcase: pathlib.Path) -> None:
 
     renderer = ReportRenderer(
         directory_results=directory_testcase,
-        label=f"Label {directory_testcase.stem}",
+        label=directory_testcase.stem,
         url_reports="http://localhost:8000",
         xfail_file=None,
     )

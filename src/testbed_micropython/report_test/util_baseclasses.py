@@ -18,20 +18,204 @@ from . import util_constants
 from .util_html import link
 
 
+class EnumTopic(enum.StrEnum):
+    TEST_OUTCOME = "Test outcome"
+    TEST_RUN = "Test run"
+
+
+@dataclasses.dataclass(frozen=True, slots=True)
+class OutcomeSpec:
+    term: str
+    """
+    Example: 'passed', 'flaky'
+    This is the value of the 'Outcome' StrEnum.
+    """
+    topic: EnumTopic
+    icon: str
+    comment: str
+    severity: int
+    """
+    See AggregateOutcome: The aggregated outcome is the one with the highest severity.
+    """
+    short: str
+    """
+    Example: 'pass', 'FAIL'
+    """
+
+
 class Outcome(enum.StrEnum):
-    PASSED = "passed"
-    FAILED = "failed"
-    XFAILED = "xfailed"
-    SKIPPED = "skipped"
+    """
+    The outcomes and their terms and icons used in the reports.
+    See: https://www.octoprobe.org/testbed_micropython/design/50_reports.html#outcomes
+
+    The value is the term: Outcome('failed') == Outcome.FAILED == 'failed'
+    """
+
+    PASSED = OutcomeSpec(
+        term="passed",
+        topic=EnumTopic.TEST_OUTCOME,
+        icon="✅",
+        comment="One or more tests passed.",
+        severity=0,
+        short="pass",
+    )
+    XFAILED = OutcomeSpec(
+        term="xfailed",
+        topic=EnumTopic.TEST_OUTCOME,
+        icon="☑️",
+        comment="The test failed, but this was expected (xfail list).",
+        severity=0,
+        short="XFAIL",
+    )
+    FLAKY = OutcomeSpec(
+        term="flaky",
+        topic=EnumTopic.TEST_OUTCOME,
+        icon="〜",
+        comment="Some tests passed, others failed.",
+        severity=1,
+        short="flaky",
+    )
+    SKIPPED = OutcomeSpec(
+        term="skipped",
+        topic=EnumTopic.TEST_OUTCOME,
+        icon="↷",
+        comment="Skipped.",
+        severity=2,
+        short="skip",
+    )
+    FAILED = OutcomeSpec(
+        term="failed",
+        topic=EnumTopic.TEST_OUTCOME,
+        icon="❌",
+        comment="All tests failed.",
+        severity=3,
+        short="FAIL",
+    )
+    RUN_SUCCESS = OutcomeSpec(
+        term="success",
+        topic=EnumTopic.TEST_RUN,
+        icon="🔵",
+        comment="The test could be executed successfuly. The test outcome is valid.",
+        severity=0,
+        short="success",
+    )
+    RUN_ERROR = OutcomeSpec(
+        term="error",
+        topic=EnumTopic.TEST_RUN,
+        icon="🔴",
+        comment="Test test could not be executed. For example the flashing failed. There is NO test outcome.",
+        severity=4,
+        short="ERROR",
+    )
+
+    _spec: OutcomeSpec
+
+    if not typing.TYPE_CHECKING:
+        # Hidden from mypy: Else 'Outcome("passed")' would require an 'OutcomeSpec'.
+        def __new__(cls, spec: OutcomeSpec) -> Outcome:
+            obj = str.__new__(cls, spec.term)
+            obj._value_ = spec.term
+            obj._spec = spec
+            return obj
+
+    @property
+    def term(self) -> str:
+        """
+        Example: 'passed', 'flaky'
+        Not called 'name' as this would shadow 'Enum.name'.
+        """
+        return self._spec.term
+
+    @property
+    def topic(self) -> EnumTopic:
+        return self._spec.topic
+
+    @property
+    def icon(self) -> str:
+        return self._spec.icon
+
+    @property
+    def comment(self) -> str:
+        return self._spec.comment
+
+    @property
+    def severity(self) -> int:
+        return self._spec.severity
 
     @property
     def short(self) -> str:
-        return {
-            Outcome.PASSED: "pass",
-            Outcome.FAILED: "FAIL",
-            Outcome.XFAILED: "XFAIL",
-            Outcome.SKIPPED: "skip",
-        }[self]
+        return self._spec.short
+
+    @property
+    def html(self) -> tags.span:
+        """
+        The icon with a title (tooltip).
+        """
+        return tags.span(self.icon, title=f"{self.term}: {self.comment}")
+
+
+class MergedOutcome:
+    """
+    See: https://www.octoprobe.org/testbed_micropython/design/50_reports.html#outcomes
+
+    If there are multiple testruns for one test, this rule applies.
+
+    If all outcomes equal, this becomes merged outcome.
+    else: flaky.
+    """
+
+    def __init__(self, list_outcomes: list[Outcome] | None = None) -> None:
+        self.outcome: Outcome | None = None
+        if list_outcomes is not None:
+            for outcome in list_outcomes:
+                self.push(outcome)
+
+    def push(self, outcome: Outcome) -> None:
+        if self.outcome is None:
+            self.outcome = outcome
+            return
+        if self.outcome != outcome:
+            self.outcome = Outcome.FLAKY
+
+
+class AggregateOutcome:
+    """
+    See: https://www.octoprobe.org/testbed_micropython/design/50_reports.html#outcomes
+
+    When testresults of many different tests and testresults are aggregated, this rule applies:
+
+    The aggregated outcome is the worst of all outcomes.
+    """
+
+    def __init__(self, list_outcomes: list[Outcome] | None = None) -> None:
+        self.outcome = Outcome.PASSED
+        if list_outcomes is not None:
+            for outcome in list_outcomes:
+                self.push(outcome)
+
+    def push(self, outcome: Outcome) -> None:
+        if outcome.severity > self.outcome.severity:
+            self.outcome = outcome
+
+    @staticmethod
+    def factory_merged(
+        *, outcomes: typing.Iterable[tuple[typing.Hashable, Outcome]]
+    ) -> Outcome:
+        """
+        outcomes: (key, outcome). The key identifies a test,
+          for example (testid, test name). The testruns of a test share the same key.
+
+        The outcomes of the same key are merged (MergedOutcome),
+        then all merged outcomes are aggregated (AggregateOutcome).
+        """
+        merged: dict[typing.Hashable, MergedOutcome] = {}
+        for key, outcome in outcomes:
+            merged.setdefault(key, MergedOutcome()).push(outcome)
+        aggregate = AggregateOutcome()
+        for merged_outcome in merged.values():
+            assert merged_outcome.outcome is not None
+            aggregate.push(merged_outcome.outcome)
+        return aggregate.outcome
 
 
 @dataclasses.dataclass(slots=True)
@@ -354,6 +538,30 @@ class ResultTestGroup:
     @property
     def is_skip(self) -> bool:
         return self.msg_skipped != ""
+
+    @property
+    def test_outcomes(self) -> dict[str, str]:
+        """
+        test name -> outcome of this testrun.
+        A testgroup without outcomes provides one test without name: 'error' or 'skipped'.
+        Example: {'basics/int_big.py': 'passed', 'basics/0prelim.py': 'xfailed'}
+        """
+        if len(self.outcomes) > 0:
+            return {o.name: o.outcome for o in self.outcomes}
+        if self.is_error:
+            return {"": Outcome.RUN_ERROR}
+        if self.is_skip:
+            return {"": Outcome.SKIPPED}
+        return {}
+
+    @property
+    def outcome_icons(self) -> typing.Iterator[tuple[tuple[str, str], Outcome]]:
+        """
+        ((testid, test name), icon) for every test of this testrun.
+        The key is the same for all testruns of a test: See 'AggregateOutcome.factory_merged()'.
+        """
+        for name, outcome in self.test_outcomes.items():
+            yield (self.testid, name), Outcome(outcome)
 
     @property
     def results_failed(self) -> list[ResultTestOutcome]:

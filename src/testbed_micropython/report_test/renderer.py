@@ -15,9 +15,12 @@ from octoprobe.util_pytest import util_logging
 
 from testbed_micropython.constants import EnumFut
 from testbed_micropython.report_test import util_constants, util_dominate_table
-from testbed_micropython.report_test.util_baseclasses import GitRef, ResultTestGroup
+from testbed_micropython.report_test.util_baseclasses import (
+    GitRef,
+    Outcome,
+    ResultTestGroup,
+)
 from testbed_micropython.report_test.util_html import (
-    EnumOutcomeIcon,
     HTML_SCRIPT_OPEN_DETAILS,
     HTML_STYLE,
     link,
@@ -551,7 +554,7 @@ class ReportRenderer:
         self._render_testgroups(
             title="Testgroups errors - ignored and retried",
             column_msg="Error",
-            icon=EnumOutcomeIcon.RUN_ERROR,
+            icon=Outcome.RUN_ERROR,
             testgroups=[(g, g.msg_error) for g in self.data.testgroups_error_ordered],
         )
 
@@ -560,7 +563,7 @@ class ReportRenderer:
         *,
         title: str,
         column_msg: str,
-        icon: EnumOutcomeIcon | None,
+        icon: Outcome | None,
         testgroups: list[tuple[ResultTestGroup, str]],
     ) -> None:
         """
