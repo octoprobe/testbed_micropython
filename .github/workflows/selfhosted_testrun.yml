@@ -147,7 +147,7 @@ jobs:
         comment-id: ${{ steps.findcommend_id.outputs.comment-id }}
         repository: ${{ inputs.pr_repo }}
         issue-number: ${{ inputs.pr_number }}
-        body-path: ./testresults/octoprobe_pr_report.md
+        body-path: ./testresults/octoprobe_pr_report.html
         edit-mode: replace
 
     - name: Send email
