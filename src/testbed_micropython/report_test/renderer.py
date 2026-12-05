@@ -168,6 +168,7 @@ class ReportRenderer:
             )
             if len(references) > 0:
                 tags.p(f"Reference: {', '.join(references)}")
+            self._render_testgroups_error()
         return fragment
 
     def _fix_links(self, report_text: str) -> str:
@@ -204,14 +205,7 @@ class ReportRenderer:
             self._render_summary(columns=_COLUMNS_GROUPS + _COLUMNS_TESTS)
             tags.h2("All test results")
             self._render_failures(only_failures=False)
-            self._render_testgroups(
-                title="Testsgroups errors - ignored and retried",
-                column_msg="Error",
-                icon=Icon.RUN_ERROR,
-                testgroups=[
-                    (g, g.msg_error) for g in self.data.testgroups_error_ordered
-                ],
-            )
+            self._render_testgroups_error()
             self._render_testgroups(
                 title="Testsgroups which where skipped",
                 column_msg="Skip Reason",
@@ -502,6 +496,14 @@ class ReportRenderer:
                                 xfail_files=data.xfail_files,
                             )
 
+    def _render_testgroups_error(self) -> None:
+        self._render_testgroups(
+            title="Testgroups errors - ignored and retried",
+            column_msg="Error",
+            icon=Icon.RUN_ERROR,
+            testgroups=[(g, g.msg_error) for g in self.data.testgroups_error_ordered],
+        )
+
     def _render_testgroups(
         self,
         *,
@@ -517,26 +519,29 @@ class ReportRenderer:
 
         rows = [(testgroup, msg) for testgroup, msg in testgroups if msg]
 
-        tags.h2(title)
-        with tags.table():
-            with tags.thead(), tags.tr():
-                tags.th("Testgroup")
-                tags.th("Logfile")
-                tags.th(column_msg)
-            if not rows:
-                return
-            with tags.tbody():
-                for testgroup, msg in rows:
-                    with tags.tr():
-                        tags.td(
-                            *([icon.html(), " "] if icon is not None else []),
-                            testgroup.testgroup_html(result_context=rc),
-                            tags.br(),
-                            testgroup.tentacle_variant,
-                            cls="left",
-                        )
-                        tags.td(self._link_fixed(testgroup.log_output, label="logfile"))
-                        tags.td(tags.pre(tags.code(self._fix_links(msg))))
+        with tags.details():
+            tags.summary(title)
+            with tags.table():
+                with tags.thead(), tags.tr():
+                    tags.th("Testgroup")
+                    tags.th("Logfile")
+                    tags.th(column_msg)
+                if not rows:
+                    return
+                with tags.tbody():
+                    for testgroup, msg in rows:
+                        with tags.tr():
+                            tags.td(
+                                *([icon.html(), " "] if icon is not None else []),
+                                testgroup.testgroup_html(result_context=rc),
+                                tags.br(),
+                                testgroup.tentacle_variant,
+                                cls="left",
+                            )
+                            tags.td(
+                                self._link_fixed(testgroup.log_output, label="logfile")
+                            )
+                            tags.td(tags.pre(tags.code(self._fix_links(msg))))
 
 
 def _text_failed(*, count: int) -> str:

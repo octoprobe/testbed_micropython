@@ -5,7 +5,7 @@ A testcase should include
 * flaky (pass & fail)
 * skip
 
-Testsgroups errors - ignored and retried
+Testgroups errors - ignored and retried
    https://reports.octoprobe.org/github_selfhosted_testrun_810
 Testsgroups errors
    No report found...
