@@ -19,6 +19,11 @@ if typing.TYPE_CHECKING:
 
     from .tentacle_spec import TentacleMicropython
 
+REPORT_LABEL_USE_DIRECTORY_NAME = "-"
+"""
+The label of the report should be the directory name.
+"""
+
 TAG_BUILD_VARIANTS = "build_variants"
 TAG_BOARD = "board"
 

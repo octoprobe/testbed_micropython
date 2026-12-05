@@ -32,4 +32,4 @@ def test_iter_colums() -> None:
 
 
 def test_iter_colums_empty() -> None:
-    assert list(util_dominate_table.iter_colums(columns=[], key=lambda c: c)) == []
+    assert not list(util_dominate_table.iter_colums(columns=[], key=lambda c: c))

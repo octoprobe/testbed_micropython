@@ -501,7 +501,7 @@ def report(
     action_url: TyperAnnotated[
         str,
         typer.Option(
-            help="The url which points back to the github action. For example '://github.com/octoprobe/testbed_micropython_runner/actions/runs/14647476492'.",
+            help="The url which points back to the github action. For example '://github.com/octoprobe/testbed_micropython_runner/actions/runs/14647476492'. If '-', the directory name is used.",
         ),
     ] = None,  # type: ignore
     email: TyperAnnotated[
@@ -526,6 +526,8 @@ def report(
         label = DirectoryManualWorkflow.factory_directory_results(
             directory_results
         ).directory_name
+    if label == constants.REPORT_LABEL_USE_DIRECTORY_NAME:
+        label = directory_results.name
     renderer = ReportRenderer(
         directory_results=directory_results,
         label=label,

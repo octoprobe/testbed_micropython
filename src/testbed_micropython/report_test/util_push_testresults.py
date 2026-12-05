@@ -100,16 +100,15 @@ class DirectoryManualWorkflow:
     def started_at_text(self) -> str:
         return self.started_at.strftime(util_constants.FORMAT_HTTP_STARTED_AT)
 
-    @classmethod
-    def factory_now(cls) -> DirectoryManualWorkflow:
-        return cls(
+    @staticmethod
+    def factory_now() -> DirectoryManualWorkflow:
+        return DirectoryManualWorkflow(
             hostname=platform.node(),
             started_at=datetime.datetime.now(),
         )
 
-    @classmethod
+    @staticmethod
     def factory_directory_results(
-        cls,
         directory_results: pathlib.Path,
     ) -> DirectoryManualWorkflow:
         """
@@ -123,7 +122,7 @@ class DirectoryManualWorkflow:
         result_context = util_baseclasses.ResultContext.factory(
             directory_results / util_constants.FILENAME_CONTEXT_JSON
         )
-        return cls(
+        return DirectoryManualWorkflow(
             hostname=result_context.testbed_instance,
             started_at=result_context.time_start_datetime,
         )

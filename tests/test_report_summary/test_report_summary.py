@@ -62,7 +62,6 @@ def prettify(filename_html: pathlib.Path, remove_styles: bool) -> None:
             #   </a>
             # </strong>
             tag.unwrap()
-            pass
         for tag in soup.find_all("em"):
             # <em>
             #   <a href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@3c2a-ARDUINO_NANO_33,a/logger_20_info.log">
