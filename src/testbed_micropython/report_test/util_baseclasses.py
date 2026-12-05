@@ -436,19 +436,36 @@ class ResultTestGroup:
         if testspec is None:
             return self.testgroup
 
-        python_test = MICROPYTHON_DIRECTORY_TESTS + "/" + testspec.command_executable
         label_intuitive = testspec.label_intuitive
+
+        url_testgroup = self.url_testgroup(result_context=result_context)
+        if url_testgroup is None:
+            return f"{label_intuitive} ({self.testgroup})"
+
+        return link(
+            label=label_intuitive,
+            href=url_testgroup,
+            title=self.testgroup,
+        )
+
+    def url_testgroup(self, *, result_context: ResultContext) -> str | None:
+        """
+        The link to the executable of the testrunspec in the micropython tests repository.
+        Example return: https://github.com/micropython/micropython/pull/19824/tests/run-natmodtests.py
+        Return None: The testrunspec or the tests repository is not known.
+        """
+        testspec = self.testrun_spec
+        if testspec is None:
+            return None
 
         # Find the git_ref for the micropython tests repository
         ref_tests = result_context.git_ref.get(DirectoryTag.T, None)
         if ref_tests is None:
-            return f"{label_intuitive} ({self.testgroup})"
+            return None
         ref = GitRef.factory(ref=ref_tests)
 
-        return link(
-            label=label_intuitive,
-            href=ref.link(file=python_test),
-            title=self.testgroup,
+        return ref.link(
+            file=MICROPYTHON_DIRECTORY_TESTS + "/" + testspec.command_executable
         )
 
     @property

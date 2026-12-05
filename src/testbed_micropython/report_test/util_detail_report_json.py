@@ -20,7 +20,8 @@ Example DetailTestgroup:
     "tentacle_mcu": "rp2",
     "tentacle_serial": "5334",
     "tentacle_tag_variant": "RPI_PICO2-RISCV",
-    "tentacle_variant_role": "5334-RPI_PICO2-RISCV"
+    "tentacle_variant_role": "5334-RPI_PICO2-RISCV",
+    "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-tests.py"
   }
 
 Example DetailTest:
@@ -44,7 +45,11 @@ import dataclasses
 import json
 import pathlib
 
-from testbed_micropython.report_test.util_baseclasses import Outcome, ResultTestGroup
+from testbed_micropython.report_test.util_baseclasses import (
+    Outcome,
+    ResultContext,
+    ResultTestGroup,
+)
 from testbed_micropython.report_test.util_html import Icon
 from testbed_micropython.report_test.util_testreport import Data
 
@@ -78,6 +83,12 @@ class DetailTestgroup:
     Example: 5334-RPI_PICO2-RISCV
     Example multitests: 0c30-ESP32_C3_DEVKIT-instance0
     """
+    url_testgroup: str
+    """
+    The link to the executable of the testrunspec.
+    Example: https://github.com/micropython/micropython/pull/19824/tests/run-natmodtests.py
+    Empty if not known.
+    """
 
     @staticmethod
     def run(*, testgroup: ResultTestGroup) -> str:
@@ -87,7 +98,11 @@ class DetailTestgroup:
         return testgroup.directory_relative.rpartition(",")[2]
 
     @staticmethod
-    def factory(*, testgroups: list[ResultTestGroup]) -> DetailTestgroup:
+    def factory(
+        *,
+        testgroups: list[ResultTestGroup],
+        result_context: ResultContext,
+    ) -> DetailTestgroup:
         """
         testgroups: All testruns of the same testgroup on the same tentacle (same 'testid').
         """
@@ -101,6 +116,7 @@ class DetailTestgroup:
             tentacle_serial=serial,
             tentacle_tag_variant=tag_variant,
             tentacle_variant_role=testgroup.tentacle_variant_role,
+            url_testgroup=testgroup.url_testgroup(result_context=result_context) or "",
         )
 
 
@@ -213,7 +229,12 @@ class DetailReport:
         testgroups: list[DetailTestgroup] = []
         tests: list[DetailTest] = []
         for tg, testgroups_of_testid in enumerate(testruns.values()):
-            testgroups.append(DetailTestgroup.factory(testgroups=testgroups_of_testid))
+            testgroups.append(
+                DetailTestgroup.factory(
+                    testgroups=testgroups_of_testid,
+                    result_context=data.result_context,
+                )
+            )
             # test name -> testrun -> outcome
             runs: dict[str, dict[str, str]] = {}
             for testgroup in testgroups_of_testid:

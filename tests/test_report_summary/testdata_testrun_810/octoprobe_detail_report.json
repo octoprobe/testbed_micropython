@@ -15,7 +15,8 @@
    "tentacle_mcu": "mimxrt",
    "tentacle_serial": "1133",
    "tentacle_tag_variant": "TEENSY40",
-   "tentacle_variant_role": "1133-TEENSY40"
+   "tentacle_variant_role": "1133-TEENSY40",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/format_flash"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -23,7 +24,8 @@
    "tentacle_mcu": "nrf",
    "tentacle_serial": "3c2a",
    "tentacle_tag_variant": "ARDUINO_NANO_33",
-   "tentacle_variant_role": "3c2a-ARDUINO_NANO_33"
+   "tentacle_variant_role": "3c2a-ARDUINO_NANO_33",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/format_flash"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -31,7 +33,8 @@
    "tentacle_mcu": "rp2",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2",
-   "tentacle_variant_role": "5334-RPI_PICO2"
+   "tentacle_variant_role": "5334-RPI_PICO2",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/format_flash"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -39,7 +42,8 @@
    "tentacle_mcu": "rp2",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2-RISCV",
-   "tentacle_variant_role": "5334-RPI_PICO2-RISCV"
+   "tentacle_variant_role": "5334-RPI_PICO2-RISCV",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/format_flash"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -47,7 +51,8 @@
    "tentacle_mcu": "rp2",
    "tentacle_serial": "5f2c",
    "tentacle_tag_variant": "RPI_PICO_W",
-   "tentacle_variant_role": "5f2c-RPI_PICO_W"
+   "tentacle_variant_role": "5f2c-RPI_PICO_W",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/format_flash"
   },
   {
    "required_fut": "FUT_WLAN",
@@ -55,7 +60,8 @@
    "tentacle_mcu": "esp32",
    "tentacle_serial": "0c30",
    "tentacle_tag_variant": "ESP32_C3_DEVKIT",
-   "tentacle_variant_role": "0c30-ESP32_C3_DEVKIT-instance1"
+   "tentacle_variant_role": "0c30-ESP32_C3_DEVKIT-instance1",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-multitests.py"
   },
   {
    "required_fut": "FUT_WLAN",
@@ -63,7 +69,8 @@
    "tentacle_mcu": "esp32",
    "tentacle_serial": "2926",
    "tentacle_tag_variant": "ESP32_C6_DEVKIT",
-   "tentacle_variant_role": "2926-ESP32_C6_DEVKIT-instance0"
+   "tentacle_variant_role": "2926-ESP32_C6_DEVKIT-instance0",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-multitests.py"
   },
   {
    "required_fut": "FUT_WLAN",
@@ -71,7 +78,8 @@
    "tentacle_mcu": "esp32",
    "tentacle_serial": "2926",
    "tentacle_tag_variant": "ESP32_C6_DEVKIT",
-   "tentacle_variant_role": "2926-ESP32_C6_DEVKIT-instance1"
+   "tentacle_variant_role": "2926-ESP32_C6_DEVKIT-instance1",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-multitests.py"
   },
   {
    "required_fut": "FUT_WLAN",
@@ -79,7 +87,8 @@
    "tentacle_mcu": "rp2",
    "tentacle_serial": "552b",
    "tentacle_tag_variant": "RPI_PICO2_W",
-   "tentacle_variant_role": "552b-RPI_PICO2_W-instance0"
+   "tentacle_variant_role": "552b-RPI_PICO2_W-instance0",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-multitests.py"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -87,7 +96,8 @@
    "tentacle_mcu": "mimxrt",
    "tentacle_serial": "1133",
    "tentacle_tag_variant": "TEENSY40",
-   "tentacle_variant_role": "1133-TEENSY40"
+   "tentacle_variant_role": "1133-TEENSY40",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-natmodtests.py"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -95,7 +105,8 @@
    "tentacle_mcu": "nrf",
    "tentacle_serial": "3c2a",
    "tentacle_tag_variant": "ARDUINO_NANO_33",
-   "tentacle_variant_role": "3c2a-ARDUINO_NANO_33"
+   "tentacle_variant_role": "3c2a-ARDUINO_NANO_33",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-natmodtests.py"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -103,7 +114,8 @@
    "tentacle_mcu": "rp2",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2",
-   "tentacle_variant_role": "5334-RPI_PICO2"
+   "tentacle_variant_role": "5334-RPI_PICO2",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-natmodtests.py"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -111,7 +123,8 @@
    "tentacle_mcu": "rp2",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2-RISCV",
-   "tentacle_variant_role": "5334-RPI_PICO2-RISCV"
+   "tentacle_variant_role": "5334-RPI_PICO2-RISCV",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-natmodtests.py"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -119,7 +132,8 @@
    "tentacle_mcu": "rp2",
    "tentacle_serial": "5f2c",
    "tentacle_tag_variant": "RPI_PICO_W",
-   "tentacle_variant_role": "5f2c-RPI_PICO_W"
+   "tentacle_variant_role": "5f2c-RPI_PICO_W",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-natmodtests.py"
   },
   {
    "required_fut": "FUT_EXTMOD_HARDWARE",
@@ -127,7 +141,8 @@
    "tentacle_mcu": "mimxrt",
    "tentacle_serial": "1133",
    "tentacle_tag_variant": "TEENSY40",
-   "tentacle_variant_role": "1133-TEENSY40"
+   "tentacle_variant_role": "1133-TEENSY40",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-perfbench.py"
   },
   {
    "required_fut": "FUT_EXTMOD_HARDWARE",
@@ -135,7 +150,8 @@
    "tentacle_mcu": "nrf",
    "tentacle_serial": "3c2a",
    "tentacle_tag_variant": "ARDUINO_NANO_33",
-   "tentacle_variant_role": "3c2a-ARDUINO_NANO_33"
+   "tentacle_variant_role": "3c2a-ARDUINO_NANO_33",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-perfbench.py"
   },
   {
    "required_fut": "FUT_EXTMOD_HARDWARE",
@@ -143,7 +159,8 @@
    "tentacle_mcu": "rp2",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2",
-   "tentacle_variant_role": "5334-RPI_PICO2"
+   "tentacle_variant_role": "5334-RPI_PICO2",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-perfbench.py"
   },
   {
    "required_fut": "FUT_EXTMOD_HARDWARE",
@@ -151,7 +168,8 @@
    "tentacle_mcu": "rp2",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2-RISCV",
-   "tentacle_variant_role": "5334-RPI_PICO2-RISCV"
+   "tentacle_variant_role": "5334-RPI_PICO2-RISCV",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-perfbench.py"
   },
   {
    "required_fut": "FUT_EXTMOD_HARDWARE",
@@ -159,7 +177,8 @@
    "tentacle_mcu": "rp2",
    "tentacle_serial": "5f2c",
    "tentacle_tag_variant": "RPI_PICO_W",
-   "tentacle_variant_role": "5f2c-RPI_PICO_W"
+   "tentacle_variant_role": "5f2c-RPI_PICO_W",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-perfbench.py"
   },
   {
    "required_fut": "FUT_EXTMOD_HARDWARE",
@@ -167,7 +186,8 @@
    "tentacle_mcu": "esp32",
    "tentacle_serial": "0c30",
    "tentacle_tag_variant": "ESP32_C3_DEVKIT",
-   "tentacle_variant_role": "0c30-ESP32_C3_DEVKIT"
+   "tentacle_variant_role": "0c30-ESP32_C3_DEVKIT",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-tests.py"
   },
   {
    "required_fut": "FUT_EXTMOD_HARDWARE",
@@ -175,7 +195,8 @@
    "tentacle_mcu": "mimxrt",
    "tentacle_serial": "1133",
    "tentacle_tag_variant": "TEENSY40",
-   "tentacle_variant_role": "1133-TEENSY40"
+   "tentacle_variant_role": "1133-TEENSY40",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-tests.py"
   },
   {
    "required_fut": "FUT_EXTMOD_HARDWARE",
@@ -183,7 +204,8 @@
    "tentacle_mcu": "nrf",
    "tentacle_serial": "3c2a",
    "tentacle_tag_variant": "ARDUINO_NANO_33",
-   "tentacle_variant_role": "3c2a-ARDUINO_NANO_33"
+   "tentacle_variant_role": "3c2a-ARDUINO_NANO_33",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-tests.py"
   },
   {
    "required_fut": "FUT_EXTMOD_HARDWARE",
@@ -191,7 +213,8 @@
    "tentacle_mcu": "rp2",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2",
-   "tentacle_variant_role": "5334-RPI_PICO2"
+   "tentacle_variant_role": "5334-RPI_PICO2",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-tests.py"
   },
   {
    "required_fut": "FUT_EXTMOD_HARDWARE",
@@ -199,7 +222,8 @@
    "tentacle_mcu": "rp2",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2-RISCV",
-   "tentacle_variant_role": "5334-RPI_PICO2-RISCV"
+   "tentacle_variant_role": "5334-RPI_PICO2-RISCV",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-tests.py"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -207,7 +231,8 @@
    "tentacle_mcu": "mimxrt",
    "tentacle_serial": "1133",
    "tentacle_tag_variant": "TEENSY40",
-   "tentacle_variant_role": "1133-TEENSY40"
+   "tentacle_variant_role": "1133-TEENSY40",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-tests.py"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -215,7 +240,8 @@
    "tentacle_mcu": "esp32",
    "tentacle_serial": "1426",
    "tentacle_tag_variant": "ESP32_H2_DEVKIT",
-   "tentacle_variant_role": "1426-ESP32_H2_DEVKIT"
+   "tentacle_variant_role": "1426-ESP32_H2_DEVKIT",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-tests.py"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -223,7 +249,8 @@
    "tentacle_mcu": "nrf",
    "tentacle_serial": "3c2a",
    "tentacle_tag_variant": "ARDUINO_NANO_33",
-   "tentacle_variant_role": "3c2a-ARDUINO_NANO_33"
+   "tentacle_variant_role": "3c2a-ARDUINO_NANO_33",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-tests.py"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -231,7 +258,8 @@
    "tentacle_mcu": "rp2",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2",
-   "tentacle_variant_role": "5334-RPI_PICO2"
+   "tentacle_variant_role": "5334-RPI_PICO2",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-tests.py"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -239,7 +267,8 @@
    "tentacle_mcu": "rp2",
    "tentacle_serial": "5334",
    "tentacle_tag_variant": "RPI_PICO2-RISCV",
-   "tentacle_variant_role": "5334-RPI_PICO2-RISCV"
+   "tentacle_variant_role": "5334-RPI_PICO2-RISCV",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-tests.py"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -247,7 +276,8 @@
    "tentacle_mcu": "rp2",
    "tentacle_serial": "5f2c",
    "tentacle_tag_variant": "RPI_PICO_W",
-   "tentacle_variant_role": "5f2c-RPI_PICO_W"
+   "tentacle_variant_role": "5f2c-RPI_PICO_W",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-tests.py"
   },
   {
    "required_fut": "FUT_MCU_ONLY",
@@ -255,7 +285,8 @@
    "tentacle_mcu": "esp32",
    "tentacle_serial": "1426",
    "tentacle_tag_variant": "ESP32_H2_DEVKIT",
-   "tentacle_variant_role": "1426-ESP32_H2_DEVKIT"
+   "tentacle_variant_role": "1426-ESP32_H2_DEVKIT",
+   "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-tests.py"
   }
  ],
  "tests": [
