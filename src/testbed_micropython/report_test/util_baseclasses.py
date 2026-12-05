@@ -56,7 +56,7 @@ class Outcome(enum.StrEnum):
         topic=EnumTopic.TEST_OUTCOME,
         icon="✅",
         comment="One or more tests passed.",
-        severity=0,
+        severity=1,
         short="pass",
     )
     XFAILED = OutcomeSpec(
@@ -72,16 +72,8 @@ class Outcome(enum.StrEnum):
         topic=EnumTopic.TEST_OUTCOME,
         icon="〜",
         comment="Some tests passed, others failed.",
-        severity=1,
-        short="flaky",
-    )
-    SKIPPED = OutcomeSpec(
-        term="skipped",
-        topic=EnumTopic.TEST_OUTCOME,
-        icon="↷",
-        comment="Skipped.",
         severity=2,
-        short="skip",
+        short="flaky",
     )
     FAILED = OutcomeSpec(
         term="failed",
@@ -90,6 +82,14 @@ class Outcome(enum.StrEnum):
         comment="All tests failed.",
         severity=3,
         short="FAIL",
+    )
+    SKIPPED = OutcomeSpec(
+        term="skipped",
+        topic=EnumTopic.TEST_OUTCOME,
+        icon="↷",
+        comment="Skipped.",
+        severity=0,
+        short="skip",
     )
     RUN_SUCCESS = OutcomeSpec(
         term="success",
@@ -174,6 +174,8 @@ class MergedOutcome:
         if self.outcome is None:
             self.outcome = outcome
             return
+        if outcome == Outcome.SKIPPED:
+            return
         if self.outcome != outcome:
             self.outcome = Outcome.FLAKY
 
@@ -188,7 +190,7 @@ class AggregateOutcome:
     """
 
     def __init__(self, list_outcomes: list[Outcome] | None = None) -> None:
-        self.outcome = Outcome.PASSED
+        self.outcome = Outcome.SKIPPED
         if list_outcomes is not None:
             for outcome in list_outcomes:
                 self.push(outcome)
