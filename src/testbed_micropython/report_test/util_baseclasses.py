@@ -171,10 +171,10 @@ class MergedOutcome:
                 self.push(outcome)
 
     def push(self, outcome: Outcome) -> None:
+        if outcome == Outcome.SKIPPED:
+            return
         if self.outcome is None:
             self.outcome = outcome
-            return
-        if outcome == Outcome.SKIPPED:
             return
         if self.outcome != outcome:
             self.outcome = Outcome.FLAKY
