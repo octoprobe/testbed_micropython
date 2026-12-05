@@ -131,21 +131,38 @@ class ReportRenderer:
 
     def render(self, action_url: str | None = None) -> None:
         assert isinstance(action_url, str | None)
-        for filename_stem, doc in (
-            (
+
+        def purge() -> None:
+            """
+            Remove the reports of a previous run: All files starting with one of the stems.
+            Example: octoprobe_detail_report.html, octoprobe_detail_report_include.html, octoprobe_detail_report.json.gz
+            """
+            filename_stems = (
                 util_constants.FILENAME_OCTOPROBE_SUMMARY_REPORT_STEM,
-                self._render_summary_report(
-                    title="Octoprobe test report",
-                    action_url=action_url,
-                ),
-            ),
-            (
                 util_constants.FILENAME_OCTOPROBE_PR_REPORT_STEM,
-                self._render_pr_report(title="Octoprobe PR report"),
-            ),
-        ):
+                util_constants.FILENAME_OCTOPROBE_DETAIL_REPORT_STEM,
+            )
+            for filename in self.directory_results.iterdir():
+                if filename.is_file() and filename.name.startswith(filename_stems):
+                    filename.unlink()
+
+        purge()
+
+        def write(filename_stem: str, doc: dominate.document) -> None:
             filename_html = self.directory_results / f"{filename_stem}.html"
             filename_html.write_text(doc.render(), encoding="utf-8")
+
+        write(
+            filename_stem=util_constants.FILENAME_OCTOPROBE_SUMMARY_REPORT_STEM,
+            doc=self._render_summary_report(
+                title="Octoprobe summary report",
+                action_url=action_url,
+            ),
+        )
+        write(
+            filename_stem=util_constants.FILENAME_OCTOPROBE_PR_REPORT_STEM,
+            doc=self._render_pr_report(title="Octoprobe PR report"),
+        )
 
         filename_header = (
             self.directory_results

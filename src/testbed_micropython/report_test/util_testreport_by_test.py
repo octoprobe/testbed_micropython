@@ -223,6 +223,13 @@ class Group(list[OutcomesForOneTest]):
     """
     The columns headers of the table but sorted.
     """
+    _by_test_name: dict[str, OutcomesForOneTest] = dataclasses.field(
+        default_factory=dict
+    )
+    """
+    The index for 'find_or_new()': test_name -> the element of this list.
+    Only valid while the list is built by 'find_or_new()'.
+    """
 
     def __post_init__(self) -> None:
         assert isinstance(self.outcome_columns, set)
@@ -252,15 +259,16 @@ class Group(list[OutcomesForOneTest]):
         testgroup: ResultTestGroup,
         test_name: str,
     ) -> OutcomesForOneTest:
-        for outcomes_for_one_test in self:
-            if outcomes_for_one_test.test_name == test_name:
-                return outcomes_for_one_test
+        outcomes_for_one_test = self._by_test_name.get(test_name)
+        if outcomes_for_one_test is not None:
+            return outcomes_for_one_test
 
         outcomes_for_one_test = OutcomesForOneTest(
             testgroup=testgroup,
             test_name=test_name,
         )
         self.append(outcomes_for_one_test)
+        self._by_test_name[test_name] = outcomes_for_one_test
         return outcomes_for_one_test
 
     def __repr__(self) -> str:
