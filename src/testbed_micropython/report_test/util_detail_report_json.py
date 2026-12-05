@@ -7,6 +7,7 @@ Contains only what this page needs.
 Structure of the json:
 {
   "label": "github_selfhosted_testrun_810",
+  "url_tests": "https://github.com/micropython/micropython/pull/19824//tests/",
   "icons": {"passed": "✅", "failed": "❌", "flaky": "〜", ...},
   "testgroups": [DetailTestgroup, ...],
   "tests": [DetailTest, ...]
@@ -26,6 +27,9 @@ Example DetailTest:
   {"tg": 3, "name": "basics/int_big.py", "outcome": "flaky", "runs": {"a": "failed", "b": "passed"}}
   * 'tg': the index into 'testgroups'.
   * 'runs': the outcome of every testrun.
+
+The link to a test: {url_tests}{name}
+  Example: https://github.com/micropython/micropython/pull/19824//tests/test_recursive_cp.sh
 
 The link to the directory of a testrun, relative to the report:
   ./{testgroup}@{tentacle_variant_role},{run}/
@@ -170,6 +174,12 @@ class DetailReport:
     """
     Example: github_selfhosted_testrun_810
     """
+    url_tests: str
+    """
+    The test name appended gives the link to the test.
+    Example: https://github.com/micropython/micropython/pull/19824//tests/
+    Empty if the tests repository is not known.
+    """
     icons: dict[str, str]
     """
     outcome -> icon. Example: {'failed': '❌', 'error': '🔴'}
@@ -220,6 +230,7 @@ class DetailReport:
         }
         return DetailReport(
             label=label,
+            url_tests=data.result_context.url_test(python_test="") or "",
             icons={
                 outcome: DetailTest.icon_outcome(outcome=outcome).icon()
                 for outcome in sorted(outcomes)

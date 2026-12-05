@@ -215,6 +215,20 @@ class ResultContext:
     def ref_tests2(self) -> GitRef:
         return GitRef.factory(self.ref_tests)
 
+    def url_test(self, *, python_test: str) -> str | None:
+        """
+        The link to a test in the micropython tests repository.
+        python_test: Example: basics/builtin_pow3_intbig.py
+          python_test="": The url of the tests directory.
+        Example return: https://github.com/micropython/micropython/tree/master/tests/basics/builtin_pow3_intbig.py
+        Return None: The tests repository is not known.
+        """
+        ref_tests = self.git_ref.get(DirectoryTag.T, None)
+        if ref_tests is None:
+            return None
+        ref = GitRef.factory(ref=ref_tests)
+        return ref.link(file=f"/{MICROPYTHON_DIRECTORY_TESTS}/{python_test}")
+
     @property
     def time_start_datetime(self) -> datetime:
         time_str = util_constants.patch_time_format(self.time_start)
@@ -459,13 +473,11 @@ class ResultTestGroup:
         """
         assert isinstance(result_context, ResultContext)
 
-        # Find the git_ref for the micropython tests repository
-        ref_tests = result_context.git_ref.get(DirectoryTag.T, None)
-        if ref_tests is None:
+        url_test = result_context.url_test(python_test=python_test)
+        if url_test is None:
             return python_test
-        ref = GitRef.factory(ref=ref_tests)
 
         return link(
             label=python_test,
-            href=ref.link(file=f"/{MICROPYTHON_DIRECTORY_TESTS}/{python_test}"),
+            href=url_test,
         )

@@ -120,44 +120,46 @@ ed25ebe170 tests: Migrate complex skip logic to new "requires:" syntax.</pre>
   <p>
     Reference: 5f2c-RPI_PICO_W
   </p>
-  <h2>
-    Testsgroups errors - ignored and retried
-  </h2>
-  <table>
-    <thead>
-      <tr>
-        <th>
-          Testgroup
-        </th>
-        <th>
-          Logfile
-        </th>
-        <th>
-          Error
-        </th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td class="left">
-          <span title="error: Test test could not be executed. For example the flashing failed. There is NO test outcome.">
-            🔴
-          </span>
-          <a href="https://github.com/micropython/micropython/pull/19824/tests/run-tests.py" rel="noopener" target="_blank" title="RUN-TESTS_STANDARD_VIA_MPY">
-            run-tests.py --via-mpy
-          </a>
-          <br/>
-          1426-ESP32_H2_DEVKIT
-        </td>
-        <td>
-          <a href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD_VIA_MPY@1426-ESP32_H2_DEVKIT,a/logger_20_info.log" rel="noopener" target="_blank">
-            logfile
-          </a>
-        </td>
-        <td>
-          <pre><code>RUN-TESTS_STANDARD_VIA_MPY@1426-ESP32_H2_DEVKIT,a: Terminating test due to: TransportError('failed to access /dev/ttyACM7')</code></pre>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+  <details>
+    <summary>
+      Testgroups errors - ignored and retried
+    </summary>
+    <table>
+      <thead>
+        <tr>
+          <th>
+            Testgroup
+          </th>
+          <th>
+            Logfile
+          </th>
+          <th>
+            Error
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="left">
+            <span title="error: Test test could not be executed. For example the flashing failed. There is NO test outcome.">
+              🔴
+            </span>
+            <a href="https://github.com/micropython/micropython/pull/19824/tests/run-tests.py" rel="noopener" target="_blank" title="RUN-TESTS_STANDARD_VIA_MPY">
+              run-tests.py --via-mpy
+            </a>
+            <br/>
+            1426-ESP32_H2_DEVKIT
+          </td>
+          <td>
+            <a href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_STANDARD_VIA_MPY@1426-ESP32_H2_DEVKIT,a/logger_20_info.log" rel="noopener" target="_blank">
+              logfile
+            </a>
+          </td>
+          <td>
+            <pre><code>RUN-TESTS_STANDARD_VIA_MPY@1426-ESP32_H2_DEVKIT,a: Terminating test due to: TransportError('failed to access /dev/ttyACM7')</code></pre>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </details>
 </div>
