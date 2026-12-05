@@ -17,7 +17,7 @@ import dataclasses
 
 from ..constants import EnumFut
 from .util_baseclasses import Outcome, ResultTestGroup
-from .util_html import Icon
+from .util_html import EnumOutcomeIcon
 
 
 @dataclasses.dataclass(frozen=True, slots=True, order=True)
@@ -81,7 +81,7 @@ class PrCell:
         return by_testgroup
 
     @property
-    def icon(self) -> Icon:
+    def icon(self) -> EnumOutcomeIcon:
         """
         The suboutcome of every testgroup: see 'icon_runs'.
         If all suboutcomes are equal: This is the outcome.
@@ -90,10 +90,10 @@ class PrCell:
         icons = {cell.icon_runs for cell in self.by_testgroup.values()}
         if len(icons) == 1:
             return icons.pop()
-        return Icon.FLAKY
+        return EnumOutcomeIcon.FLAKY
 
     @property
-    def icon_runs(self) -> Icon:
+    def icon_runs(self) -> EnumOutcomeIcon:
         """
         The outcome over all runs, regardless of the testgroup.
         RUN_ERROR: No run could be executed, but at least one had an error.
@@ -101,10 +101,10 @@ class PrCell:
         runs = self.runs
         if len(runs) == 0:
             if any(g.is_error for g in self.testgroups):
-                return Icon.RUN_ERROR
-            return Icon.SKIPPED
+                return EnumOutcomeIcon.RUN_ERROR
+            return EnumOutcomeIcon.SKIPPED
         count_failed = len(self.runs_failed)
-        return Icon.factory_test_outcome(
+        return EnumOutcomeIcon.factory_test_outcome(
             passed=count_failed < len(runs),
             failed=count_failed > 0,
         )
@@ -115,7 +115,7 @@ class PrCell:
         Example: 'flaky: 2 of 3 runs failed'
         """
         icon = self.icon_runs
-        if icon == Icon.FLAKY:
+        if icon == EnumOutcomeIcon.FLAKY:
             return (
                 f"{icon.term}: {len(self.runs_failed)} of {len(self.runs)} runs failed"
             )
@@ -179,18 +179,18 @@ class PrTable:
     """
 
     @property
-    def icon(self) -> Icon:
+    def icon(self) -> EnumOutcomeIcon:
         """
         The icon over all runs of all cells.
         """
         cells = [cell for fut in self.futs for cell in fut.cells.values()]
         runs = [g for cell in cells for g in cell.runs]
         if len(runs) == 0:
-            if any(cell.icon == Icon.RUN_ERROR for cell in cells):
-                return Icon.RUN_ERROR
-            return Icon.SKIPPED
+            if any(cell.icon == EnumOutcomeIcon.RUN_ERROR for cell in cells):
+                return EnumOutcomeIcon.RUN_ERROR
+            return EnumOutcomeIcon.SKIPPED
         count_failed = sum(1 for g in runs if _has_failed(g))
-        return Icon.factory_test_outcome(
+        return EnumOutcomeIcon.factory_test_outcome(
             passed=count_failed < len(runs),
             failed=count_failed > 0,
         )

@@ -25,7 +25,7 @@ from octoprobe import util_constants
 from . import util_xfail
 from .util_baseclasses import Outcome, ResultContext, ResultTestGroup, ResultTestOutcome
 from .util_constants import anchor_testrunspec
-from .util_html import Icon, link
+from .util_html import EnumOutcomeIcon, link
 
 logger = logging.getLogger(__name__)
 
@@ -34,7 +34,7 @@ def count_failed(*, outcomes: typing.Iterable[TestOutcome]) -> int:
     return sum(1 for o in outcomes if o.test_outcome.outcome == Outcome.FAILED)
 
 
-def icon_test_outcome(*, outcomes: typing.Iterable[TestOutcome]) -> Icon:
+def icon_test_outcome(*, outcomes: typing.Iterable[TestOutcome]) -> EnumOutcomeIcon:
     """
     Evaluate all outcomes and return the icon.
     """
@@ -45,7 +45,7 @@ def icon_test_outcome(*, outcomes: typing.Iterable[TestOutcome]) -> Icon:
             failed = True
         elif outcome.test_outcome.outcome in (Outcome.PASSED, Outcome.XFAILED):
             passed = True
-    return Icon.factory_test_outcome(passed=passed, failed=failed)
+    return EnumOutcomeIcon.factory_test_outcome(passed=passed, failed=failed)
 
 
 @dataclasses.dataclass(repr=True, slots=True)
@@ -157,7 +157,7 @@ class OutcomesForOneTest(list[TestOutcome]):
         return cell
 
     @property
-    def icon(self) -> Icon:
+    def icon(self) -> EnumOutcomeIcon:
         return icon_test_outcome(outcomes=self)
 
     @property
@@ -244,7 +244,7 @@ class Group(list[OutcomesForOneTest]):
             yield from outcomes_for_one_test
 
     @property
-    def icon(self) -> Icon:
+    def icon(self) -> EnumOutcomeIcon:
         return icon_test_outcome(outcomes=self.outcomes)
 
     @property

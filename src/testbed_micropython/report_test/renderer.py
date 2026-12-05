@@ -17,9 +17,9 @@ from testbed_micropython.constants import EnumFut
 from testbed_micropython.report_test import util_constants, util_dominate_table
 from testbed_micropython.report_test.util_baseclasses import GitRef, ResultTestGroup
 from testbed_micropython.report_test.util_html import (
+    EnumOutcomeIcon,
     HTML_SCRIPT_OPEN_DETAILS,
     HTML_STYLE,
-    Icon,
     link,
 )
 from testbed_micropython.report_test.util_testreport import Data
@@ -551,7 +551,7 @@ class ReportRenderer:
         self._render_testgroups(
             title="Testgroups errors - ignored and retried",
             column_msg="Error",
-            icon=Icon.RUN_ERROR,
+            icon=EnumOutcomeIcon.RUN_ERROR,
             testgroups=[(g, g.msg_error) for g in self.data.testgroups_error_ordered],
         )
 
@@ -560,7 +560,7 @@ class ReportRenderer:
         *,
         title: str,
         column_msg: str,
-        icon: Icon | None,
+        icon: EnumOutcomeIcon | None,
         testgroups: list[tuple[ResultTestGroup, str]],
     ) -> None:
         """

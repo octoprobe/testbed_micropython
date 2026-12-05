@@ -52,7 +52,7 @@ from testbed_micropython.report_test.util_baseclasses import (
     ResultContext,
     ResultTestGroup,
 )
-from testbed_micropython.report_test.util_html import Icon
+from testbed_micropython.report_test.util_html import EnumOutcomeIcon
 from testbed_micropython.report_test.util_testreport import Data
 
 OUTCOME_ERROR = "error"
@@ -148,15 +148,15 @@ class DetailTest:
     """
 
     @staticmethod
-    def icon_outcome(*, outcome: str) -> Icon:
+    def icon_outcome(*, outcome: str) -> EnumOutcomeIcon:
         """
         The icon of an outcome. Example: 'failed' -> Icon.FAILED
         """
         if outcome == OUTCOME_ERROR:
-            return Icon.RUN_ERROR
-        if outcome == Icon.FLAKY.term:
-            return Icon.FLAKY
-        return Icon.factory_test_outcome(
+            return EnumOutcomeIcon.RUN_ERROR
+        if outcome == EnumOutcomeIcon.FLAKY.term:
+            return EnumOutcomeIcon.FLAKY
+        return EnumOutcomeIcon.factory_test_outcome(
             passed=outcome in (Outcome.PASSED, Outcome.XFAILED),
             failed=outcome == Outcome.FAILED,
         )
@@ -181,7 +181,9 @@ class DetailTest:
         return DetailTest(
             tg=tg,
             name=name,
-            outcome=outcomes.pop() if len(outcomes) == 1 else Icon.FLAKY.term,
+            outcome=outcomes.pop()
+            if len(outcomes) == 1
+            else EnumOutcomeIcon.FLAKY.term,
             runs=dict(sorted(runs.items())),
         )
 

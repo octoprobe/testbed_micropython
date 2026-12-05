@@ -12,7 +12,7 @@ class IconTopic(enum.StrEnum):
 
 
 @dataclasses.dataclass(frozen=True, slots=True)
-class _IconSpec:
+class _OutcomeIconSpec:
     topic: IconTopic
     term: str
     icon: str
@@ -20,48 +20,48 @@ class _IconSpec:
     severity: int
 
 
-class Icon(enum.Enum):
+class EnumOutcomeIcon(enum.Enum):
     """
     The terms and icons used in the reports.
     See: testbed_micropython_reports/experiments/report_formats/AGENT_report_design.md
     """
 
-    PASSED = _IconSpec(
+    PASSED = _OutcomeIconSpec(
         topic=IconTopic.TEST_OUTCOME,
         term="passed",
         icon="✅",
         comment="One or more tests passed.",
         severity=0,
     )
-    FLAKY = _IconSpec(
+    FLAKY = _OutcomeIconSpec(
         topic=IconTopic.TEST_OUTCOME,
         term="flaky",
         icon="〜",
         comment="Some tests passed, others failed.",
         severity=1,
     )
-    SKIPPED = _IconSpec(
+    SKIPPED = _OutcomeIconSpec(
         topic=IconTopic.TEST_OUTCOME,
         term="skipped",
         icon="↷",
         comment="All tests failed.",
         severity=2,
     )
-    FAILED = _IconSpec(
+    FAILED = _OutcomeIconSpec(
         topic=IconTopic.TEST_OUTCOME,
         term="failed",
         icon="❌",
         comment="All tests failed.",
         severity=3,
     )
-    RUN_SUCCESS = _IconSpec(
+    RUN_SUCCESS = _OutcomeIconSpec(
         topic=IconTopic.TEST_RUN,
         term="success",
         icon="🔵",
         comment="The test could be executed successfuly. The test outcome is valid.",
         severity=0,
     )
-    RUN_ERROR = _IconSpec(
+    RUN_ERROR = _OutcomeIconSpec(
         topic=IconTopic.TEST_RUN,
         term="error",
         icon="🔴",
@@ -101,16 +101,16 @@ class Icon(enum.Enum):
         return tags.span(self.icon, title=f"{self.term}: {self.comment}")
 
     @staticmethod
-    def factory_test_outcome(*, passed: bool, failed: bool) -> Icon:
+    def factory_test_outcome(*, passed: bool, failed: bool) -> EnumOutcomeIcon:
         """
         passed: At least one test passed (or xfailed).
         failed: At least one test failed.
         """
         if failed:
-            return Icon.FLAKY if passed else Icon.FAILED
+            return EnumOutcomeIcon.FLAKY if passed else EnumOutcomeIcon.FAILED
         if passed:
-            return Icon.PASSED
-        return Icon.SKIPPED
+            return EnumOutcomeIcon.PASSED
+        return EnumOutcomeIcon.SKIPPED
 
 
 class MergedOutcomeIcon:
@@ -123,13 +123,13 @@ class MergedOutcomeIcon:
     else: flaky.
     """
 
-    def __init__(self, list_outcomes: list[Icon] | None = None) -> None:
-        self.outcome: Icon | None = None
+    def __init__(self, list_outcomes: list[EnumOutcomeIcon] | None = None) -> None:
+        self.outcome: EnumOutcomeIcon | None = None
         if list_outcomes is not None:
             for outcome in list_outcomes:
                 self.push(outcome)
 
-    def push(self, outcome: Icon) -> None:
+    def push(self, outcome: EnumOutcomeIcon) -> None:
         if self.outcome is None:
             self.outcome = outcome
             return
@@ -146,13 +146,13 @@ class AggregateOutcomeIcon:
     The aggregated outcome is the worst of all outcomes.
     """
 
-    def __init__(self, list_outcomes: list[Icon] | None = None) -> None:
-        self.outcome = Icon.PASSED
+    def __init__(self, list_outcomes: list[EnumOutcomeIcon] | None = None) -> None:
+        self.outcome = EnumOutcomeIcon.PASSED
         if list_outcomes is not None:
             for outcome in list_outcomes:
                 self.push(outcome)
 
-    def push(self, outcome: Icon) -> None:
+    def push(self, outcome: EnumOutcomeIcon) -> None:
         if outcome.severity > self.outcome.severity:
             self.outcome = outcome
 
