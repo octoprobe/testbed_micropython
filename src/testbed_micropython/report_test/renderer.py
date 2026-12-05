@@ -363,6 +363,11 @@ class ReportRenderer:
             if data.xfail_file:
                 _li(f"XFail: {data.xfail_file.filename.name}")
             _li(
+                link(
+                    label="PR Report",
+                    href=f"./{util_constants.FILENAME_OCTOPROBE_PR_REPORT_STEM}.html",
+                ),
+                ", ",
                 link(label="Logdirectory", href="."),
                 ", ",
                 link(label="Logoutput", href=f"./{util_logging.LOGFILENAME_HACK}"),

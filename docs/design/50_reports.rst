@@ -84,11 +84,14 @@ Examples:
     * - ✅✅✅
       - ✅
       - Worst outcome
-    * - ❌❌❌
-      - ❌
+    * - ✅〜✅
+      - 〜
       - Worst outcome
     * - ✅❌✅
-      - 〜
+      - ❌
+      - Worst outcome
+    * - ❌❌❌
+      - ❌
       - Worst outcome
     * - ✅❌🔴
       - 🔴
