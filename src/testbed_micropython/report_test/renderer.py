@@ -153,7 +153,7 @@ class ReportRenderer:
             filename_html = self.directory_results / f"{filename_stem}.html"
             filename_html.write_text(doc.render(), encoding="utf-8")
 
-        if False:
+        if util_constants.SKIP_OCTOPROBE_SUMMARY_REPORT:
             write(
                 filename_stem=util_constants.FILENAME_OCTOPROBE_SUMMARY_REPORT_STEM,
                 doc=self._render_summary_report(
@@ -256,7 +256,7 @@ class ReportRenderer:
         with doc:
             raw(rc.pr_marker)
             tags.h1(
-                tags.span(icon.icon(), cls="icon-big", title=icon.term()),
+                tags.span(icon.icon, cls="icon-big", title=icon.term),
                 f" {title}",
             )
             with tags.ul():
@@ -327,7 +327,7 @@ class ReportRenderer:
                             icon = cell.icon
                             log_output = cell.log_output
                             if log_output is None:
-                                tags.td(tags.span(icon.icon(), title=cell.text))
+                                tags.td(tags.span(icon.icon, title=cell.text))
                                 continue
                             # The parameters: see 'FILTER_CATEGORIES' in octoprobe_detail_report.html
                             params = urllib.parse.urlencode(
@@ -340,7 +340,7 @@ class ReportRenderer:
                             href = f"{url_details_report}?{params}"
                             tags.td(
                                 link(
-                                    label=icon.icon(),
+                                    label=icon.icon,
                                     href=href,
                                     title=cell.text,
                                     cls="icon-link",
@@ -462,7 +462,7 @@ class ReportRenderer:
                                 **util_dominate_table.rowspan(fut_span),
                             )
                         tags.td(label(line), cls="left")
-                        tags.td(line.icon.html())
+                        tags.td(line.icon.html)
                         for column in columns:
                             tags.td(_hidezero(getattr(line, column.member_name)))
                         tags.td(tests_failed(line))
@@ -481,7 +481,7 @@ class ReportRenderer:
             with tags.details(id=util_constants.anchor_fut(fut=fut)):
                 with tags.summary(cls="fut"):
                     tags.strong(
-                        icon_test_outcome(outcomes=outcomes_fut).html(),
+                        icon_test_outcome(outcomes=outcomes_fut).html,
                         f" FUT: {fut or 'unknown'}",
                         _text_failed(count=count_failed(outcomes=outcomes_fut)),
                     )
@@ -497,7 +497,7 @@ class ReportRenderer:
         with tags.details(id=group.group_anchor):
             with tags.summary(cls="testrunspec"):
                 tags.strong(
-                    group.icon.html(),
+                    group.icon.html,
                     " Testrunspec: ",
                     group.testgroup.testgroup_html(result_context=rc),
                     _text_failed(count=count_failed(outcomes=group.outcomes)),
@@ -535,7 +535,7 @@ class ReportRenderer:
                 for outcomes_for_one_test in group:
                     with tags.tr():
                         tags.td(
-                            outcomes_for_one_test.icon.html(),
+                            outcomes_for_one_test.icon.html,
                             " ",
                             outcomes_for_one_test.test_name_link(rc),
                             cls="left",
@@ -583,7 +583,7 @@ class ReportRenderer:
                     for testgroup, msg in rows:
                         with tags.tr():
                             tags.td(
-                                *([icon.html(), " "] if icon is not None else []),
+                                *([icon.html, " "] if icon is not None else []),
                                 testgroup.testgroup_html(result_context=rc),
                                 tags.br(),
                                 testgroup.tentacle_variant,

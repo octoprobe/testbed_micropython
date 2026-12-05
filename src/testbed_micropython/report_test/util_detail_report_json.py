@@ -154,7 +154,7 @@ class DetailTest:
         """
         if outcome == OUTCOME_ERROR:
             return Icon.RUN_ERROR
-        if outcome == Icon.FLAKY.term():
+        if outcome == Icon.FLAKY.term:
             return Icon.FLAKY
         return Icon.factory_test_outcome(
             passed=outcome in (Outcome.PASSED, Outcome.XFAILED),
@@ -181,7 +181,7 @@ class DetailTest:
         return DetailTest(
             tg=tg,
             name=name,
-            outcome=outcomes.pop() if len(outcomes) == 1 else Icon.FLAKY.term(),
+            outcome=outcomes.pop() if len(outcomes) == 1 else Icon.FLAKY.term,
             runs=dict(sorted(runs.items())),
         )
 
@@ -264,7 +264,7 @@ class DetailReport:
             label=label,
             url_tests=data.result_context.url_test(python_test="") or "",
             icons={
-                outcome: DetailTest.icon_outcome(outcome=outcome).icon()
+                outcome: DetailTest.icon_outcome(outcome=outcome).icon
                 for outcome in sorted(outcomes)
             },
             futs={fut.name: fut.text for fut in EnumFut},

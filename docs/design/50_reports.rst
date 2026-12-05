@@ -69,7 +69,7 @@ Examples:
 Aggregate Outcome
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-If now the testresults of many different tests and testresults are aggregated, this rule applies:
+When testresults of many different tests and testresults are aggregated, this rule applies:
 
 The aggregated outcome is the worst of all outcomes.
 

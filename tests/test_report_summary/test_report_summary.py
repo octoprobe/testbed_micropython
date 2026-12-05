@@ -76,10 +76,11 @@ def _test_report_summary(directory_testcase: pathlib.Path) -> None:
     assert isinstance(directory_testcase, pathlib.Path)
     init_logging()
 
-    stems = (
-        util_constants.FILENAME_OCTOPROBE_SUMMARY_REPORT_STEM,
+    stems = [
         util_constants.FILENAME_OCTOPROBE_PR_REPORT_STEM,
-    )
+    ]
+    if util_constants.SKIP_OCTOPROBE_SUMMARY_REPORT:
+        stems.append(util_constants.FILENAME_OCTOPROBE_SUMMARY_REPORT_STEM)
     filenames = [directory_testcase / f"{stem}.html" for stem in stems]
     filenames.append(
         directory_testcase / util_constants.FILENAME_OCTOPROBE_DETAIL_REPORT_INCLUDE

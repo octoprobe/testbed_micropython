@@ -26,6 +26,11 @@ A html fragment (no <html>, no <body>): The header of the summary report.
 Included by the detail report: testbed_micropython_reports/app/templates/octoprobe_detail_report.html
 """
 
+SKIP_OCTOPROBE_SUMMARY_REPORT = True
+"""
+Do NOT create the summary report.
+"""
+
 PREFIX_ANCHOR = "anchor_"
 
 

@@ -116,8 +116,10 @@ class PrCell:
         """
         icon = self.icon_runs
         if icon == Icon.FLAKY:
-            return f"{icon.term()}: {len(self.runs_failed)} of {len(self.runs)} runs failed"
-        return icon.term()
+            return (
+                f"{icon.term}: {len(self.runs_failed)} of {len(self.runs)} runs failed"
+            )
+        return icon.term
 
     @property
     def text(self) -> str:
