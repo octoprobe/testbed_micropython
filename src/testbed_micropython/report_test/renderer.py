@@ -4,6 +4,7 @@ import dataclasses
 import itertools
 import logging
 import pathlib
+import urllib.parse
 
 import dominate
 from dominate import tags
@@ -224,9 +225,9 @@ class ReportRenderer:
         """
         data = self.data
         rc = data.result_context
-        url_summary_report = (
+        url_details_report = (
             rc.log_directory.rstrip("/")
-            + f"/{util_constants.FILENAME_OCTOPROBE_SUMMARY_REPORT_STEM}.html"
+            + f"/{util_constants.FILENAME_OCTOPROBE_DETAIL_REPORT_STEM}.html"
         )
 
         pr_table = PrTable.factory(testgroups=data.testgroups)
@@ -247,22 +248,26 @@ class ReportRenderer:
                 tags.li(f"Tested ports: {ports}")
                 with tags.li():
                     self._link_fixed(
-                        url_summary_report,
-                        label=f"Summary Report {rc.worflow_job_number}".strip(),
+                        url_details_report,
+                        label=f"Detail Report {rc.worflow_job_number}".strip(),
                     )
                     text(", ")
                     self._link_fixed(rc.log_directory, label="Logdirectory")
                 if rc.error:
                     tags.li(tags.strong(f"Error: {rc.error}"))
-            self._render_pr_table(pr_table=pr_table)
+            self._render_pr_table(
+                pr_table=pr_table,
+                url_details_report=self._fix_links(url_details_report),
+            )
         return doc
 
-    def _render_pr_table(self, *, pr_table: PrTable) -> None:
+    def _render_pr_table(self, *, pr_table: PrTable, url_details_report: str) -> None:
         """
         Rows: mcu and tentacle
         Columns: FUT
         Cell: The icon over all runs of all testgroups of this FUT,
-          linked to the logfile.
+          linked to the detail report, filtered by FUT, mcu and tentacle.
+          Example: .../octoprobe_detail_report.html?fut=FUT_MCU_ONLY&mcu=esp32&tentacle=0c30-ESP32_C3_DEVKIT
         """
         tentacles = pr_table.tentacles
         futs = pr_table.futs
@@ -305,12 +310,21 @@ class ReportRenderer:
                             if log_output is None:
                                 tags.td(tags.span(icon.icon(), title=cell.text))
                                 continue
+                            # The parameters: see 'FILTER_CATEGORIES' in octoprobe_detail_report.html
+                            params = urllib.parse.urlencode(
+                                {
+                                    "fut": fut.fut,
+                                    "mcu": tentacle.mcu,
+                                    "tentacle": tentacle.tentacle_variant,
+                                }
+                            )
+                            href = f"{url_details_report}?{params}"
                             tags.td(
-                                tags.a(
-                                    icon.icon(),
-                                    cls="icon-link",
-                                    href=self._fix_links(log_output),
+                                link(
+                                    label=icon.icon(),
+                                    href=href,
                                     title=cell.text,
+                                    cls="icon-link",
                                 )
                             )
 

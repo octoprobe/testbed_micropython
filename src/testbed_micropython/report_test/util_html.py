@@ -173,11 +173,19 @@ window.addEventListener("DOMContentLoaded", openDetailsForHash);
 """
 
 
-def link(label: str, href: str, title: str | None = None) -> tags.a:
+def link(
+    label: str,
+    href: str,
+    title: str | None = None,
+    *,
+    cls: str | None = None,
+) -> tags.a:
     """
     A link which opens in a new tab.
     """
     kwargs: dict[str, str] = {}
     if title:
         kwargs["title"] = title
+    if cls:
+        kwargs["cls"] = cls
     return tags.a(label, href=href, target="_blank", rel="noopener", **kwargs)
