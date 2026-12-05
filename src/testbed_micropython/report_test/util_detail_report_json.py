@@ -9,6 +9,7 @@ Structure of the json:
   "label": "github_selfhosted_testrun_810",
   "url_tests": "https://github.com/micropython/micropython/pull/19824//tests/",
   "icons": {"passed": "✅", "failed": "❌", "flaky": "〜", ...},
+  "futs": {"FUT_MCU_ONLY": "mcu", "FUT_EXTMOD_HARDWARE": "hardware", ...},
   "testgroups": [DetailTestgroup, ...],
   "tests": [DetailTest, ...]
 }
@@ -45,6 +46,7 @@ import dataclasses
 import json
 import pathlib
 
+from testbed_micropython.constants import EnumFut
 from testbed_micropython.report_test.util_baseclasses import (
     Outcome,
     ResultContext,
@@ -200,6 +202,10 @@ class DetailReport:
     """
     outcome -> icon. Example: {'failed': '❌', 'error': '🔴'}
     """
+    futs: dict[str, str]
+    """
+    required_fut -> text, see EnumFut.text. Example: {'FUT_MCU_ONLY': 'mcu'}
+    """
     testgroups: list[DetailTestgroup]
     tests: list[DetailTest]
 
@@ -256,6 +262,7 @@ class DetailReport:
                 outcome: DetailTest.icon_outcome(outcome=outcome).icon()
                 for outcome in sorted(outcomes)
             },
+            futs={fut.name: fut.text for fut in EnumFut},
             testgroups=testgroups,
             tests=tests,
         )

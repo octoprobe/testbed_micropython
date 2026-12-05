@@ -8,6 +8,12 @@
   "passed": "✅",
   "skipped": "↷"
  },
+ "futs": {
+  "FUT_MCU_ONLY": "mcu",
+  "FUT_EXTMOD_HARDWARE": "hardware",
+  "FUT_WLAN": "WLAN",
+  "FUT_BLE": "BLE"
+ },
  "testgroups": [
   {
    "required_fut": "FUT_MCU_ONLY",
