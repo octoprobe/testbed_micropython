@@ -10,6 +10,7 @@ from dominate import tags
 from dominate.util import raw, text
 from git_cached_repo.git_cached_repo import GitMetadata
 from octoprobe.util_constants import DirectoryTag
+from octoprobe.util_pytest import util_logging
 
 from testbed_micropython.constants import EnumFut
 from testbed_micropython.report_test import util_constants, util_dominate_table
@@ -328,8 +329,11 @@ class ReportRenderer:
             _li(f"Duration: {rc.time_duration_text} {data.duration_per_test_text}")
             if data.xfail_file:
                 _li(f"XFail: {data.xfail_file.filename.name}")
-            _li("Logdirectory: ", self._link_fixed(rc.log_directory))
-            _li("Logoutput: ", self._link_fixed(rc.log_output))
+            _li(
+                link(label="Logdirectory", href="."),
+                ", ",
+                link(label="Logoutput", href=f"./{util_logging.LOGFILENAME_HACK}"),
+            )
             if rc.pr_link:
                 _li("PR: ", self._link_fixed(rc.pr_link))
             self._render_repo(
