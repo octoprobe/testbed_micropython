@@ -14,6 +14,12 @@
   "FUT_WLAN": "WLAN",
   "FUT_BLE": "BLE"
  },
+ "fut_comments": {
+  "FUT_MCU_ONLY": "Testing the mcu only",
+  "FUT_EXTMOD_HARDWARE": "Testing external hardware as timer, i2c, uart.",
+  "FUT_WLAN": "Testing WLAN accesspoint and client",
+  "FUT_BLE": "Testing BLE"
+ },
  "testgroups": [
   {
    "required_fut": "FUT_MCU_ONLY",

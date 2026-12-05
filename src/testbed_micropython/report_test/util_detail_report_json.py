@@ -206,6 +206,11 @@ class DetailReport:
     """
     required_fut -> text, see EnumFut.text. Example: {'FUT_MCU_ONLY': 'mcu'}
     """
+    fut_comments: dict[str, str]
+    """
+    required_fut -> comment, see EnumFut.comment.
+    Example: {'FUT_MCU_ONLY': 'Just testing the mcu'}
+    """
     testgroups: list[DetailTestgroup]
     tests: list[DetailTest]
 
@@ -263,6 +268,7 @@ class DetailReport:
                 for outcome in sorted(outcomes)
             },
             futs={fut.name: fut.text for fut in EnumFut},
+            fut_comments={fut.name: fut.comment for fut in EnumFut},
             testgroups=testgroups,
             tests=tests,
         )

@@ -11,6 +11,7 @@ from dominate.util import raw, text
 from git_cached_repo.git_cached_repo import GitMetadata
 from octoprobe.util_constants import DirectoryTag
 
+from testbed_micropython.constants import EnumFut
 from testbed_micropython.report_test import util_constants, util_dominate_table
 from testbed_micropython.report_test.util_baseclasses import GitRef, ResultTestGroup
 from testbed_micropython.report_test.util_html import (
@@ -367,9 +368,17 @@ class ReportRenderer:
             return line.testgroup.testgroup_html(result_context=rc)
 
         def fut(line: DataSummaryLine) -> str:
+            """
+            Example: 'Testing the mcu only (FUT_MCU_ONLY)'
+            """
             if line.testgroup is None:
                 return ""
-            return line.testgroup.required_fut
+            required_fut = line.testgroup.required_fut
+            try:
+                comment = EnumFut.factory(required_fut).comment
+            except KeyError:
+                return required_fut
+            return f"{comment} ({required_fut})"
 
         def tests_failed(line: DataSummaryLine) -> tags.html_tag | str:
             if line.tests_failed == 0:

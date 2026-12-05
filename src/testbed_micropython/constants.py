@@ -95,10 +95,12 @@ class EnumFut(enum.StrEnum):
     """
     Do not provide a empty list, use FUT_MCU_ONLY instead!
     """
+
     FUT_EXTMOD_HARDWARE = enum.auto()
     """
     rx-tx loopback connection
     """
+
     FUT_WLAN = enum.auto()
     FUT_BLE = enum.auto()
 
@@ -114,13 +116,29 @@ class EnumFut(enum.StrEnum):
 
     @property
     def text(self) -> str:
-        texts: dict[EnumFut, str] = {
-            EnumFut.FUT_MCU_ONLY: "mcu",
-            EnumFut.FUT_EXTMOD_HARDWARE: "hardware",
-            EnumFut.FUT_BLE: "BLE",
-            EnumFut.FUT_WLAN: "WLAN",
-        }
-        return texts[self]
+        match self:
+            case EnumFut.FUT_MCU_ONLY:
+                return "mcu"
+            case EnumFut.FUT_EXTMOD_HARDWARE:
+                return "hardware"
+            case EnumFut.FUT_WLAN:
+                return "WLAN"
+            case EnumFut.FUT_BLE:
+                return "BLE"
+        typing.assert_never(self)
+
+    @property
+    def comment(self) -> str:
+        match self:
+            case EnumFut.FUT_MCU_ONLY:
+                return "Testing the mcu only"
+            case EnumFut.FUT_EXTMOD_HARDWARE:
+                return "Testing external hardware as timer, i2c, uart."
+            case EnumFut.FUT_WLAN:
+                return "Testing WLAN accesspoint and client"
+            case EnumFut.FUT_BLE:
+                return "Testing BLE"
+        typing.assert_never(self)
 
 
 def is_url(filename: str) -> bool:
