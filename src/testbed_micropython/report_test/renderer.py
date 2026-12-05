@@ -206,8 +206,8 @@ class ReportRenderer:
             self._render_header(action_url=action_url)
             tags.h2("Summary")
             self._render_summary(columns=_COLUMNS_GROUPS + _COLUMNS_TESTS)
-            tags.h2("All test results")
-            self._render_failures(only_failures=False)
+            tags.h2("Failures")
+            self._render_failures(only_failures=True)
             self._render_testgroups_error()
             self._render_testgroups(
                 title="Testsgroups which where skipped",
