@@ -165,7 +165,7 @@ class MergedOutcome:
     """
 
     def __init__(self, list_outcomes: list[Outcome] | None = None) -> None:
-        self.outcome: Outcome | None = None
+        self._outcome: Outcome | None = None
         if list_outcomes is not None:
             for outcome in list_outcomes:
                 self.push(outcome)
@@ -173,11 +173,17 @@ class MergedOutcome:
     def push(self, outcome: Outcome) -> None:
         if outcome == Outcome.SKIPPED:
             return
-        if self.outcome is None:
-            self.outcome = outcome
+        if self._outcome is None:
+            self._outcome = outcome
             return
-        if self.outcome != outcome:
-            self.outcome = Outcome.FLAKY
+        if self._outcome != outcome:
+            self._outcome = Outcome.FLAKY
+
+    @property
+    def outcome(self) -> Outcome:
+        if self._outcome is None:
+            return Outcome.SKIPPED
+        return self._outcome
 
 
 class AggregateOutcome:
