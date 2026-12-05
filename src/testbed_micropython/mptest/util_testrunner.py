@@ -32,6 +32,7 @@ from octoprobe.util_serialnumber import assert_serialdelimted_valid
 from octoprobe.util_subprocess import SubprocessExitCodeException
 from octoprobe.util_testbed_lock import TestbedLock
 
+from testbed_micropython.report_task import util_report_task_constants
 from testbed_micropython.report_test import util_constants
 
 from .. import constants, util_multiprocessing
@@ -500,9 +501,12 @@ class TestRunner:
         report_tasks = util_report_tasks.Tasks()
 
         def generate_task_report(align_time: bool = False) -> None:
-            filename_report_base = self.args.directory_results / "task_report"
+            filename_report_stem = (
+                self.args.directory_results
+                / util_report_task_constants.FILENAME_TASK_REPORT_STEM
+            )
             (
-                self.args.directory_results / (filename_report_base.name + "_repr.py")
+                self.args.directory_results / (filename_report_stem.name + "_repr.py")
             ).write_text(repr(report_tasks))
 
             report = util_report_tasks.TaskReport(tasks=report_tasks)
@@ -511,7 +515,7 @@ class TestRunner:
                 (".md", util_report_renderer.RendererMarkdown),
                 (".html", util_report_renderer.RendererHtml),
             ):
-                filename_report = filename_report_base.with_suffix(suffix)
+                filename_report = filename_report_stem.with_suffix(suffix)
                 with filename_report.open("w", encoding="ascii") as f:
                     report.report(renderer=cls_renderer(f))
 

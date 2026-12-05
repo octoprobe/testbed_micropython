@@ -138,6 +138,7 @@ class ReportRenderer:
             Example: octoprobe_detail_report.html, octoprobe_detail_report_include.html, octoprobe_detail_report.json.gz
             """
             filename_stems = (
+                "octoprobe_pr_compact",
                 util_constants.FILENAME_OCTOPROBE_SUMMARY_REPORT_STEM,
                 util_constants.FILENAME_OCTOPROBE_PR_REPORT_STEM,
                 util_constants.FILENAME_OCTOPROBE_DETAIL_REPORT_STEM,
@@ -152,13 +153,14 @@ class ReportRenderer:
             filename_html = self.directory_results / f"{filename_stem}.html"
             filename_html.write_text(doc.render(), encoding="utf-8")
 
-        write(
-            filename_stem=util_constants.FILENAME_OCTOPROBE_SUMMARY_REPORT_STEM,
-            doc=self._render_summary_report(
-                title="Octoprobe summary report",
-                action_url=action_url,
-            ),
-        )
+        if False:
+            write(
+                filename_stem=util_constants.FILENAME_OCTOPROBE_SUMMARY_REPORT_STEM,
+                doc=self._render_summary_report(
+                    title="Octoprobe summary report",
+                    action_url=action_url,
+                ),
+            )
         write(
             filename_stem=util_constants.FILENAME_OCTOPROBE_PR_REPORT_STEM,
             doc=self._render_pr_report(title="Octoprobe PR report"),
