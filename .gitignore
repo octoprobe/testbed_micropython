@@ -9,6 +9,7 @@ results_*/**
 git_cache/**
 downloads/**
 *.log
+*.shtm
 testbed.lock
 **/*\ copy.py
 **/*\ copy\ [0-9]*.py

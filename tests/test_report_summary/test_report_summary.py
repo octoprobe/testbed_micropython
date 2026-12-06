@@ -19,10 +19,8 @@ import logging
 import pathlib
 
 import pytest
-from bs4 import BeautifulSoup
-from bs4.formatter import HTMLFormatter
 
-from testbed_micropython.report_test import util_constants
+from testbed_micropython.report_test import util_constants, util_html_prettify
 from testbed_micropython.report_test.renderer import ReportRenderer
 from testbed_micropython.util_pytest_git import assert_git_unchanged
 
@@ -37,39 +35,6 @@ _DIRECTORIES_TESTCASE = sorted(
 
 def init_logging() -> None:
     logging.basicConfig()
-
-
-def prettify(filename_html: pathlib.Path, remove_styles: bool) -> None:
-    """
-    defined, stable formatting (one tag per line, indented)
-    """
-    assert isinstance(filename_html, pathlib.Path)
-    soup = BeautifulSoup(filename_html.read_text(), "html.parser")
-    if remove_styles:
-        for tag in soup.find_all("style"):
-            tag.decompose()
-        for tag in soup.find_all(style=True):
-            del tag["style"]
-        for link in soup.find_all("a"):
-            # target="_blank"
-            link.attrs.pop("target", None)
-            # rel="noopener"
-            link.attrs.pop("rel", None)
-        for tag in soup.find_all("strong"):
-            # <strong>
-            #   <a href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@1133-TEENSY40,c/logger_20_info.log">
-            #     FAIL
-            #   </a>
-            # </strong>
-            tag.unwrap()
-        for tag in soup.find_all("em"):
-            # <em>
-            #   <a href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@3c2a-ARDUINO_NANO_33,a/logger_20_info.log">
-            #     skip
-            #   </a>
-            # </em>
-            tag.unwrap()
-    filename_html.write_text(soup.prettify(formatter=HTMLFormatter(indent=2)))
 
 
 def _test_report_summary(directory_testcase: pathlib.Path) -> None:
@@ -98,7 +63,7 @@ def _test_report_summary(directory_testcase: pathlib.Path) -> None:
     renderer.render(action_url=None)
 
     for filename in filenames:
-        prettify(filename_html=filename, remove_styles=False)
+        util_html_prettify.prettify(filename_html=filename, remove_styles=False)
     for filename in filenames:
         assert_git_unchanged(filename)
 

@@ -169,6 +169,16 @@ class ReportRenderer:
             doc=self._render_pr_report(title="Octoprobe PR report"),
         )
 
+        from testbed_micropython.report_test import util_html_prettify
+
+        # Create the PR-Issue version of the PR report by removing all styles.
+        util_html_prettify.prettify(
+            filename_html=self.directory_results
+            / f"{util_constants.FILENAME_OCTOPROBE_PR_REPORT_STEM}.html",
+            remove_styles=True,
+            suffix=".shtm",
+        )
+
         filename_header = (
             self.directory_results
             / util_constants.FILENAME_OCTOPROBE_DETAIL_REPORT_INCLUDE

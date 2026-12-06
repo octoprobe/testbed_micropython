@@ -37,6 +37,7 @@ dependencies = [
     "markdown2~=2.5.5",
     "PyYAML~=6.0",
     "dominate~=3.1.0",
+    "beautifulsoup4~=4.15.0",
 ]
 
 [project.urls]
@@ -62,7 +63,6 @@ dev = [
     # "-e .",
     "types-PyYAML",
     "debugpy",
-    "bs4",
     "httpx2", # Nice to have for agents
     "playwright", # Nice to have for agents
 ]
