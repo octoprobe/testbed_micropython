@@ -16,14 +16,22 @@ def prettify(
 ) -> None:
     """
     defined, stable formatting (one tag per line, indented)
+
+    remove_styles:
+    The report attached to the github issue should not contain any styles.
+    Also the title has to be removed.
     """
     assert isinstance(filename_html, pathlib.Path)
     soup = BeautifulSoup(filename_html.read_text(), "html.parser")
     if remove_styles:
+        for tag in soup.find_all("title"):
+            tag.decompose()
         for tag in soup.find_all("style"):
             tag.decompose()
         for tag in soup.find_all(style=True):
             del tag["style"]
+        for tag in soup.find_all():
+            tag.attrs.pop("class", None)
         for link in soup.find_all("a"):
             # target="_blank"
             link.attrs.pop("target", None)

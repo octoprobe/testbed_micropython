@@ -160,6 +160,6 @@ jobs:
         username: ${{ secrets.SMTP_USERNAME }}
         password: ${{ secrets.SMTP_PASSWORD }}
         subject: "[octoprobe/testbed_micropython] Testrun ${{ github.run_number }} done"
-        html_body: file://testresults/octoprobe_summary_report.html
+        html_body: file://testresults/octoprobe_pr_report.html
         to: "${{ inputs.email_testreport }},buhtig.hans.maerki@ergoinfo.ch"
         from: 'Hans Märki<buhtig.hans.maerki@ergoinfo.ch>'
