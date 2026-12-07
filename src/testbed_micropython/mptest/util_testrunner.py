@@ -21,7 +21,10 @@ from octoprobe.util_baseclasses import (
     OctoprobeTestException,
     OctoprobeTestSkipException,
 )
-from octoprobe.util_constants import DIRECTORY_OCTOPROBE_SRC_GIT, DirectoryTag
+from octoprobe.util_constants import (
+    DIRECTORY_OCTOPROBE_SRC_GIT,
+    DirectoryTag,
+)
 from octoprobe.util_firmware_spec import FirmwareBuildSpec
 from octoprobe.util_journalctl import JournalctlObserver
 from octoprobe.util_micropython_boards import BoardVariant
@@ -32,10 +35,11 @@ from octoprobe.util_serialnumber import assert_serialdelimted_valid
 from octoprobe.util_subprocess import SubprocessExitCodeException
 from octoprobe.util_testbed_lock import TestbedLock
 
+from testbed_micropython import constants
 from testbed_micropython.report_task import util_report_task_constants
 from testbed_micropython.report_test import util_constants
 
-from .. import constants, util_multiprocessing
+from .. import util_multiprocessing
 from ..mptest.util_common import ArgsMpTest
 from ..report_task import util_report_renderer, util_report_tasks
 from ..report_test.util_testreport import (
@@ -279,7 +283,6 @@ def instantiate_tentacles(usb_tentacles: UsbTentacles) -> ConnectedTentacles:
         assert_serialdelimted_valid(serial_delimited=serial_delimited)
         try:
             tentacle_instance = TENTACLES_INVENTORY[serial_delimited]
-
         except KeyError:
             logger.warning(
                 f"Tentacle with serial {serial_delimited} is not specified in TENTACLES_INVENTORY."

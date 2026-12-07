@@ -10,6 +10,9 @@ import typing
 from collections.abc import Iterator
 
 from octoprobe.util_baseclasses import OctoprobeTestSkipException
+from octoprobe.util_constants_uart_flakiness import (
+    PICO_INFRA_CONNECT_DURING_TEST,
+)
 from octoprobe.util_micropython_boards import VARIANT_SEPARATOR
 from octoprobe.util_pytest.util_resultdir import ResultsDir
 
@@ -77,6 +80,14 @@ class TestRun:
     def mark_as_done(self) -> None:
         self.testrun_spec.mark_as_done(testrun=self)
 
+    def connect_mpremote(self, connect: bool) -> None:
+        if not PICO_INFRA_CONNECT_DURING_TEST:
+            for tentacle in self.tentacles:
+                if connect:
+                    tentacle.infra.load_base_code_if_needed()
+                else:
+                    tentacle.infra.mp_remote_close()
+
     @property
     def requires_reference_tentacle(self) -> bool:
         return self.testrun_spec.requires_reference_tentacle
@@ -100,6 +111,7 @@ class TestRun:
         if debug_fast_fake_tests:
             self._fast_fake_test(testargs=testargs)
             return
+
         self.test(testargs=testargs)
 
     def testid_idx0(self, idx0: int) -> str:
@@ -154,10 +166,14 @@ class TestRun:
         try:
             for t in self.tentacles:
                 t.infra.switches.led_active = True
+
+            self.connect_mpremote(connect=False)
             yield
         finally:
+            self.connect_mpremote(connect=True)
             for t in self.tentacles:
                 t.infra.switches.led_active = False
+            self.connect_mpremote(connect=False)
 
     @property
     def tentacle_variant_text(self) -> str:
