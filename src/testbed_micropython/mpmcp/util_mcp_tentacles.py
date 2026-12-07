@@ -20,7 +20,7 @@ import pathlib
 import time
 import typing
 
-from octoprobe import octoprobe
+from octoprobe import octoprobe, util_constants_uart_flakiness
 from octoprobe.usb_tentacle.usb_tentacle import UsbTentacles
 from octoprobe.util_mcu import FILENAME_FLASHING
 from octoprobe.util_micropython_boards import BoardVariant
@@ -191,7 +191,8 @@ def mcp_powercycle_dut(serial: str) -> McpPowercycleResult:
         )
         connected_tentacle = get_usb_tentacle(result=result, serial=serial)
         try:
-            connected_tentacle.infra.load_base_code_if_needed()
+            if not util_constants_uart_flakiness.PICO_INFRA_CONNECT_DURING_TEST:
+                connected_tentacle.infra.load_base_code_if_needed()
             # Power off
             connected_tentacle.infra.switches.dut = False
             time.sleep(1.0)

@@ -9,10 +9,8 @@ import sys
 import typing
 from collections.abc import Iterator
 
+from octoprobe import util_constants_uart_flakiness
 from octoprobe.util_baseclasses import OctoprobeTestSkipException
-from octoprobe.util_constants_uart_flakiness import (
-    PICO_INFRA_CONNECT_DURING_TEST,
-)
 from octoprobe.util_micropython_boards import VARIANT_SEPARATOR
 from octoprobe.util_pytest.util_resultdir import ResultsDir
 
@@ -81,7 +79,7 @@ class TestRun:
         self.testrun_spec.mark_as_done(testrun=self)
 
     def connect_mpremote(self, connect: bool) -> None:
-        if not PICO_INFRA_CONNECT_DURING_TEST:
+        if not util_constants_uart_flakiness.PICO_INFRA_CONNECT_DURING_TEST:
             for tentacle in self.tentacles:
                 if connect:
                     tentacle.infra.load_base_code_if_needed()
