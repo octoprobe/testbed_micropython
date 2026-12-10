@@ -21,7 +21,7 @@ from testbed_micropython.tentacle_spec import (
     TentacleSpecMicropython,
 )
 from testbed_micropython.tentacle_specs import (
-    ESP32_C3_DEVKIT,
+    ESP32_C3_DEVKIT1,
     LOLIN_D1_MINI,
     RPI_PICO,
     RPI_PICO2,
@@ -135,7 +135,7 @@ def _test_collection2(testparam: Ttestparam, file: typing.TextIO) -> None:
 
     firmwares_built: set[str] = {
         constants.DEFAULT_REFERENCE_BOARD,
-        "ESP32_C3_DEVKIT",
+        "ESP32_C3_DEVKIT1",
         "ESP32_GENERIC_C3",
         "ESP8266_GENERIC-FLASH_512K",
         "ESP8266_GENERIC",
@@ -267,7 +267,7 @@ _TESTPARAM_2VARIANTS = Ttestparam(
 )
 _TESTPARAM_POTPOURRY = Ttestparam(
     label="potpourry",
-    specs=[RPI_PICO, RPI_PICO, LOLIN_D1_MINI, ESP32_C3_DEVKIT, RPI_PICO_W],
+    specs=[RPI_PICO, RPI_PICO, LOLIN_D1_MINI, ESP32_C3_DEVKIT1, RPI_PICO_W],
     testrun_specs=baseclasses_run.TestRunSpecs(
         [_TESTRUNSPEC_WLAN, _TESTRUNSPEC_PERFBENCH]
     ),
@@ -275,25 +275,25 @@ _TESTPARAM_POTPOURRY = Ttestparam(
 )
 _TESTPARAM_WLAN_ASYMMETRICAL = Ttestparam(
     label="wlan_asymmetrical",
-    specs=[LOLIN_D1_MINI, ESP32_C3_DEVKIT, RPI_PICO_W],
+    specs=[LOLIN_D1_MINI, ESP32_C3_DEVKIT1, RPI_PICO_W],
     testrun_specs=baseclasses_run.TestRunSpecs([_TESTRUNSPEC_WLAN]),
     jobs_done=4,
 )
 _TESTPARAM_WLAN_SYMMETRICAL2 = Ttestparam(
     label="wlan_symmetrical2",
-    specs=[ESP32_C3_DEVKIT, ESP32_C3_DEVKIT, RPI_PICO_W],
+    specs=[ESP32_C3_DEVKIT1, ESP32_C3_DEVKIT1, RPI_PICO_W],
     testrun_specs=baseclasses_run.TestRunSpecs([_TESTRUNSPEC_WLAN]),
     jobs_done=2,
 )
 _TESTPARAM_WLAN_SYMMETRICAL3_NOREFERENCE = Ttestparam(
     label="wlan_symmetrical3_noreference",
-    specs=[ESP32_C3_DEVKIT, ESP32_C3_DEVKIT, ESP32_C3_DEVKIT],
+    specs=[ESP32_C3_DEVKIT1, ESP32_C3_DEVKIT1, ESP32_C3_DEVKIT1],
     testrun_specs=baseclasses_run.TestRunSpecs([_TESTRUNSPEC_WLAN]),
     jobs_done=0,
 )
 _TESTPARAM_WLAN_SYMMETRICAL3 = Ttestparam(
     label="wlan_symmetrical3",
-    specs=[ESP32_C3_DEVKIT, ESP32_C3_DEVKIT, ESP32_C3_DEVKIT, RPI_PICO_W],
+    specs=[ESP32_C3_DEVKIT1, ESP32_C3_DEVKIT1, ESP32_C3_DEVKIT1, RPI_PICO_W],
     testrun_specs=baseclasses_run.TestRunSpecs([_TESTRUNSPEC_WLAN]),
     jobs_done=2,
 )
