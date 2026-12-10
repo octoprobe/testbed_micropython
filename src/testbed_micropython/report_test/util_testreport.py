@@ -224,7 +224,7 @@ class ReportTests:
         )  # Hack: "/" is required for later path replacement!
 
         def get_trigger() -> str:
-            if os.environ.get("CI", False):
+            if os.environ.get("CI"):
                 # See: https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/store-information-in-variables#default-environment-variables
                 return "github ci pipeline"
             return f"manually started from {platform.node()}"

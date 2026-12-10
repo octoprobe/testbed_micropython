@@ -28,7 +28,7 @@ jobs:
   
       - name: Install the project
         run: |
-          uv sync --python ${{ matrix.python-version }} --all-extras
+          uv sync --python ${{ matrix.python-version }} --extra dev --extra mcp
       
       - name: Ruff
         run: |
@@ -37,6 +37,12 @@ jobs:
       - name: Mypy
         run: |
           uv run mypy --config-file pyproject.toml src tests
+
+      - name: Pylint
+        run: |
+          uv run pylint src tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}
 
       - name: Test with pytest
         run: |
