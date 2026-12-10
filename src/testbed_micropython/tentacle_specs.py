@@ -129,7 +129,7 @@ See: https://content.arduino.cc/assets/Nano_BLE_MCU-nRF52840_PS_v1.1.pdf
 See: https://content.arduino.cc/assets/Pinout-NANOble_latest.png
 
 * Bootmode
-  * Board RESET  <=> Tentacle Relay 1b
+  * Board RESET <=> Tentacle Relay 1b
   * Tentacle Relay 1a <=> Tentacle GND
 
 * GND
@@ -211,7 +211,7 @@ Connections
   * Board GND <=> Tentacle GND
 
 * Bootmode
-  * Board GPIO0  <=> Tentacle Relay 1b
+  * Board GPIO0 <=> Tentacle Relay 1b
   * Tentacle Relay 1a <=> Tentacle GND
 
 * FUT_EXTMOD_HARDWARE
@@ -264,7 +264,7 @@ Connections
   * Board GND <=> Tentacle GND
 
 * Bootmode
-  * Board GPIO8  <=> Tentacle Relay 1b
+  * Board GPIO8 <=> Tentacle Relay 1b
   * Tentacle Relay 1a <=> Tentacle GND
 
 * FUT_EXTMOD_HARDWARE
@@ -299,11 +299,11 @@ v1.0: initial
     mcu_config=McuConfig(),
 )
 
-ESP32_C3_DEVKIT = TentacleSpecMicropython(
+ESP32_C3_DEVKIT1 = TentacleSpecMicropython(
     doc="""
-See: ESP32-C3-DevKitC-02
-See: https://docs.espressif.com/projects/esp-idf/en/v5.2/esp32c3/hw-reference/esp32c3/user-guide-devkitc-02.html
-See: https://docs.espressif.com/projects/esp-idf/en/v5.2/esp32c3/_images/esp32-c3-devkitc-02-v1-pinout.png
+See: ESP32-C3-DevKitC-01
+See: https://docs.espressif.com/projects/esp-idf/en/v5.2/esp32c3/hw-reference/esp32c3/user-guide-devkitm-1.html
+See: https://docs.espressif.com/projects/esp-idf/en/v5.2/esp32c3/_images/esp32-c3-devkitm-1-v1-pinout.png
 
 Connections
 
@@ -312,7 +312,7 @@ Connections
   * Tentacle v0.6 C217/1uF: unsolder
 
 * Bootmode
-  * Board GPIO0  <=> Tentacle Relay 1b
+  * Board GPIO0 <=> Tentacle Relay 1b
   * Tentacle Relay 1a <=> Tentacle GND
 
 * FUT_EXTMOD_HARDWARE
@@ -323,10 +323,11 @@ v1.0: initial
 v1.1: Use GPIO0 to allow octoprobe to select bootloader mode
 v1.2: Tentacle v0.6 or newer: Ramp of 5V/150ms is too slow - Unsolder C217/1uF on Tentaclce!
 v1.3: New: FUT_EXTMOD_HARDWARE 4-5, 6-7
+v1.4: Bootmode: GPIO9
 """,
-    solder_version_latest="v1.3",
+    solder_version_latest="v1.4",
     tentacle_type=EnumTentacleType.TENTACLE_MCU,
-    tentacle_tag="ESP32_C3_DEVKIT",
+    tentacle_tag="ESP32_C3_DEVKIT1",
     futs=[
         EnumFut.FUT_MCU_ONLY,
         EnumFut.FUT_EXTMOD_HARDWARE,
@@ -350,6 +351,52 @@ v1.3: New: FUT_EXTMOD_HARDWARE 4-5, 6-7
 )
 
 
+ESP32_C3_DEVKIT2 = TentacleSpecMicropython(
+    doc="""
+See: ESP32-C3-DevKitC-02
+See: https://docs.espressif.com/projects/esp-idf/en/v5.2/esp32c3/hw-reference/esp32c3/user-guide-devkitc-02.html
+See: https://docs.espressif.com/projects/esp-idf/en/v5.2/esp32c3/_images/esp32-c3-devkitc-02-v1-pinout.png
+
+Connections
+
+* GND
+  * Board GND <=> Tentacle GND
+
+* Bootmode
+  * Board GPIO9 <=> Tentacle Relay 1b
+  * Tentacle Relay 1a <=> Tentacle GND
+
+* FUT_EXTMOD_HARDWARE
+  * Board 4 <=> Board 5
+  * Board 6 <=> Board 7
+
+v1.0: initial
+""",
+    solder_version_latest="v1.0",
+    tentacle_type=EnumTentacleType.TENTACLE_MCU,
+    tentacle_tag="ESP32_C3_DEVKIT2",
+    futs=[
+        EnumFut.FUT_MCU_ONLY,
+        EnumFut.FUT_EXTMOD_HARDWARE,
+        EnumFut.FUT_WLAN,
+        EnumFut.FUT_BLE,
+    ],
+    mcu_usb_id=util_mcu_esp.ESP32_C3_USB_ID,
+    tags="board=ESP32_GENERIC_C3,mcu=esp32,programmer=esptool" + TAG_TIER1,
+    programmer_args=[
+        "--chip=esp32c3",
+        "--baud=921600",
+        "--before=default-reset",
+        "--after=hard-reset",
+        "write-flash",
+        "0x0",
+        "--no-progress",
+        "--compress",
+    ],
+    power_on_delay_s=1.0,
+    mcu_config=McuConfig(),
+)
+
 ESP32_C5_DEVKIT = TentacleSpecMicropython(
     doc="""
 See: ESP32-C5-DevKitC-1-N8R8
@@ -368,7 +415,7 @@ Connections
   * Tentacle v0.8+: USB DUT is connected to 'USB'
 
 * Bootmode
-  * Board GPIO28  <=> Tentacle Relay 1b
+  * Board GPIO28 <=> Tentacle Relay 1b
   * Tentacle Relay 1a <=> Tentacle GND
 
 * FUT_EXTMOD_HARDWARE
@@ -422,7 +469,7 @@ Connections
   * Tentacle v0.8+: USB DUT is connected to 'USB'
 
 * Bootmode
-  * Board GPIO9  <=> Tentacle Relay 1b
+  * Board GPIO9 <=> Tentacle Relay 1b
   * Tentacle Relay 1a <=> Tentacle GND
 
 * FUT_EXTMOD_HARDWARE
@@ -468,7 +515,7 @@ Connections
   * Board GND <=> Tentacle GND
 
 * Bootmode
-  * Board GPIO0  <=> Tentacle Relay 1b
+  * Board GPIO0 <=> Tentacle Relay 1b
   * Tentacle Relay 1a <=> Tentacle GND
 
 * USB DUT is connected to 'USB'
@@ -518,7 +565,7 @@ Connections
   * Board GND <=> Tentacle GND
 
 * Bootmode
-  * Board GPIO0  <=> Tentacle Relay 1b
+  * Board GPIO0 <=> Tentacle Relay 1b
   * Tentacle Relay 1a <=> Tentacle GND
 
 * FUT_EXTMOD_HARDWARE
@@ -576,7 +623,7 @@ Connections
   * Tentacle v0.6 C217/1uF: unsolder
 
 * Bootmode
-  * Board GPIO9  <=> Tentacle Relay 1b
+  * Board GPIO9 <=> Tentacle Relay 1b
   * Tentacle Relay 1a <=> Tentacle GND
 
 * FUT_EXTMOD_HARDWARE
@@ -626,7 +673,7 @@ Connections
   * Board GND <=> Tentacle GND
 
 * Bootmode
-  * Board BOOT button  <=> Tentacle Relay 1a
+  * Board BOOT button <=> Tentacle Relay 1a
   * Tentacle Relay 1b <=> Tentacle GND
 
 * FUT_EXTMOD_HARDWARE
@@ -672,7 +719,7 @@ Connections
   * Board GND <=> Tentacle GND
 
 * Bootmode
-  * Board Button 9 close to edge  <=> Tentacle Relay 1a
+  * Board Button 9 close to edge <=> Tentacle Relay 1a
   * Board Button 9 close to VBUS <=> Tentacle Relay 1b
 
 * FUT_EXTMOD_HARDWARE

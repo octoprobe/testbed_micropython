@@ -77,7 +77,7 @@ TENTACLES_INVENTORY = (
                 "e46414481346-0c30",
                 HwVersion.V03,
                 "v1.3",
-                tentacle_specs.ESP32_C3_DEVKIT,
+                tentacle_specs.ESP32_C3_DEVKIT2,
             ),
             (
                 "de655035875e-6621",
@@ -163,10 +163,11 @@ TENTACLES_INVENTORY = (
                 True,
             ),
             (
+                # Is this really a C3 DEVKIT 1?
                 "e46414481355-442b",
                 HwVersion.V03,
                 "v1.3",
-                tentacle_specs.ESP32_C3_DEVKIT,
+                tentacle_specs.ESP32_C3_DEVKIT1,
             ),
             (
                 "e4641448133b-4721",
@@ -271,10 +272,11 @@ TENTACLES_INVENTORY = (
                 True,
             ),
             (
+                # Is this really a C3 DEVKIT 1?
                 "e4641448132c-352c",
                 HwVersion.V03,
                 "v1.1",
-                tentacle_specs.ESP32_C3_DEVKIT,
+                tentacle_specs.ESP32_C3_DEVKIT1,
             ),
             (
                 "de6528b3cb98-6536",
@@ -328,11 +330,11 @@ TENTACLES_INVENTORY = (
                 True,
             ),
             (
-                # 2026-11-09: Broken
                 "de6528b3cb15-5c34",
                 HwVersion.V06,
-                "v1.3",
-                tentacle_specs.ESP32_C3_DEVKIT,
+                "v1.4",
+                tentacle_specs.ESP32_C3_DEVKIT1,
+                True,
             ),
         ],
     )
