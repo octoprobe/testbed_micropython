@@ -19,6 +19,7 @@ from __future__ import annotations
 
 from octoprobe import (
     util_mcu_alif,
+    util_mcu_dabao,
     util_mcu_esp,
     util_mcu_mimxrt,
     util_mcu_nrf,
@@ -42,6 +43,44 @@ AA_UNASSEMBLED = TentacleSpecMicropython(
     tentacle_tag="",
     futs=[],
     tags="mcu=rp2,programmer=picotool",
+)
+
+
+DABAO_BAOCHIP = TentacleSpecMicropython(
+    doc="""
+See: https://github.com/baochip/dabao.git
+See: https://github.com/baochip/dabao/blob/main/dabao_v3c.pdf
+
+Connections
+
+* Board USB <=> Tentacle USB
+
+* GND
+  * Board GND <=> Tentacle GND
+
+* Bootmode
+  * Tentacle Relay 1a <=> Tentacle GND
+  * Board Button BOOT (pin close to R of R11)  <=> Tentacle Relay 1b
+
+* FUT_EXTMOD_HARDWARE
+  * ... tests are not implemented yet
+
+v1.0: initial
+""",
+    solder_version_latest="v1.0",
+    tentacle_type=EnumTentacleType.TENTACLE_MCU,
+    tentacle_tag="BAOCHIP_DABAO",
+    futs=[
+        EnumFut.FUT_MCU_ONLY,
+        # EnumFut.FUT_EXTMOD_HARDWARE,
+        # EnumFut.FUT_WLAN,
+        # EnumFut.FUT_BLE,
+    ],
+    mcu_usb_id=util_mcu_dabao.DABAO_USB_ID,
+    tags="board=DABAO,mcu=dabao,programmer=dabao-serial-flash" + TAG_TIER1,
+    programmer_args=["--persistent"],
+    power_on_delay_s=1.0,
+    mcu_config=McuConfig(),
 )
 
 ADA_ITSYBITSY_M0 = TentacleSpecMicropython(

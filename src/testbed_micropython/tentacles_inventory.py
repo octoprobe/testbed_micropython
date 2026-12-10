@@ -9,13 +9,18 @@ TENTACLES_INVENTORY = (
     .add_testbed_instance(
         testbed_instance="ch_hans_1",
         tentacles=[
-            # testbed showcase
             (
-                # PICO_INFRA broken. Replaced by e46340474b4b-5a31
-                "e46340474b4c-2731",
+                # Old board, probably trash
+                "e46414481338-2921",
                 HwVersion.V03,
-                "v1.1",
-                tentacle_specs.RPI_PICO2,
+                "v1.0",
+                tentacle_specs.DABAO_BAOCHIP,
+            ),
+            (
+                "de6530b5cb1a-712e",
+                HwVersion.V10,
+                "v1.0",
+                tentacle_specs.DABAO_BAOCHIP,
             ),
             (
                 "de6528b3cb57-8738",
@@ -24,6 +29,13 @@ TENTACLES_INVENTORY = (
                 tentacle_specs.ALIF_ENSEMBLE_E7,
                 True,
             ),
+            (
+                "e46414481353-502b",
+                HwVersion.V03,
+                "v1.0",
+                tentacle_specs.DABAO_BAOCHIP,
+            ),
+            # testbed showcase
             (
                 # PICO_INFRA broken. Replaced e46340474b4c-2731
                 # "e46340474b4b-5a31",

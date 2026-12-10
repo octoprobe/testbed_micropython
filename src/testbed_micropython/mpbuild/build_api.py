@@ -167,6 +167,7 @@ _FIRMWARE_FILENAMES = {
     "unix": "micropython",
     "nrf": "firmware.bin",
     "mimxrt": "firmware.hex",
+    "baochip": "firmware.uf2",
 }
 
 
