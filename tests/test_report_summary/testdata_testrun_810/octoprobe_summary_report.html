@@ -173,7 +173,7 @@ ed25ebe170 tests: Migrate complex skip logic to new &quot;requires:&quot; syntax
       </thead>
       <tbody>
         <tr>
-          <td class="left" rowspan="4">Testing the mcu only (FUT_MCU_ONLY)</td>
+          <td class="left" rowspan="5">Testing the mcu only (FUT_MCU_ONLY)</td>
           <td class="left"><a href="https://github.com/micropython/micropython/pull/19824/tests/format_flash" rel="noopener" target="_blank" title="RUN-FLASH_FORMAT">format flash</a></td>
           <td><span title="passed: One or more tests passed.">✅</span></td>
           <td>5</td>
@@ -209,18 +209,6 @@ ed25ebe170 tests: Migrate complex skip logic to new &quot;requires:&quot; syntax
           <td></td>
         </tr>
         <tr>
-          <td class="left"><a href="https://github.com/micropython/micropython/pull/19824/tests/run-natmodtests.py" rel="noopener" target="_blank" title="RUN-NATMODTESTS">run-natmodtests.py</a></td>
-          <td><span title="passed: One or more tests passed.">✅</span></td>
-          <td>5</td>
-          <td></td>
-          <td></td>
-          <td>182</td>
-          <td>23</td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td class="left" rowspan="2">Testing external hardware as timer, i2c, uart. (FUT_EXTMOD_HARDWARE)</td>
           <td class="left"><a href="https://github.com/micropython/micropython/pull/19824/tests/run-perfbench.py" rel="noopener" target="_blank" title="RUN-PERFBENCH">run-perfbench.py</a></td>
           <td><span title="passed: One or more tests passed.">✅</span></td>
           <td>5</td>
@@ -232,6 +220,18 @@ ed25ebe170 tests: Migrate complex skip logic to new &quot;requires:&quot; syntax
           <td></td>
         </tr>
         <tr>
+          <td class="left"><a href="https://github.com/micropython/micropython/pull/19824/tests/run-natmodtests.py" rel="noopener" target="_blank" title="RUN-NATMODTESTS">run-natmodtests.py</a></td>
+          <td><span title="passed: One or more tests passed.">✅</span></td>
+          <td>5</td>
+          <td></td>
+          <td></td>
+          <td>182</td>
+          <td>23</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td class="left">Testing external hardware as timer, i2c, uart. (FUT_EXTMOD_HARDWARE)</td>
           <td class="left"><a href="https://github.com/micropython/micropython/pull/19824/tests/run-tests.py" rel="noopener" target="_blank" title="RUN-TESTS_EXTMOD_HARDWARE">run-tests.py --test-dirs=extmod_hardware</a></td>
           <td><span title="failed: All tests failed.">❌</span></td>
           <td>15</td>
