@@ -23,6 +23,8 @@ Use this skill when:
 
 ## Instructions
 
+- To flash the same firmware again without building it: Use 'mediumlevel_flash' with the same `log_folder` and `board_variant`.
+
 - One Tentacle at a time: Often you have to build to be able to run tests. When running tests on multiple tentacles please maintain this order: Build, flash and test the first tentacle. Now move to the second tentacle.
 
 - Create first the folder where the logs have to be stored. Then pass the folder to the 'mpmcp' parameter 'log_folder'.
@@ -36,4 +38,4 @@ Use this skill when:
 
 You must stop processing if `"outcome_success": false`!
 
-- Important: Never cache `dut_serial_port`, it may change! Call always `highlevel_build_flash`, `highlevel_list_tentacles` or `lowlevel_powercycle_dut` and use the fresh value of `dut_serial_port`@
+- Important: Never cache `dut_serial_port`, it may change! Call always `highlevel_build_flash`, `mediumlevel_flash`, `highlevel_list_tentacles` or `lowlevel_powercycle_dut` and use the fresh value of `dut_serial_port`@
