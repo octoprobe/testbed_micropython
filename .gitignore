@@ -22,3 +22,5 @@ src/testbed/experiments/*
 testresults*/**
 uv.lock
 mpmcp_log.txt
+mpmcp_results/
+mpmcp_results_*.tgz
