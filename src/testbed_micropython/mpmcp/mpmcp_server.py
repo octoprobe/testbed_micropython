@@ -88,6 +88,31 @@ def lowlevel_powercycle_dut(serial: str) -> util_mcp_tentacles.McpPowercycleResu
 
 
 @mcp.tool()
+def mediumlevel_flash(
+    serial: str,
+    log_folder: pathlib.Path = util_mcp_constants.DIRECTORY_MPMCP_LOGS
+    / util_mcp_constants.FILENAME_MPMCP_LOG,
+    board_variant: str = "",
+) -> util_mcp_tentacles.McpFlashResult:
+    """
+    Flash a firmware to a tentacle. No firmware is built.
+    The firmware must have been built before by 'highlevel_build_flash' using the same 'log_folder'.
+
+    This corresponds to 'mpmcp mediumlevel-flash'.
+
+    serial: The serial number of the tentacle. Might be short or long form ('4721' or 'e4641448133b-4721')."
+    log_folder: The directory where 'highlevel_build_flash' stored the firmware. The flash logfiles are stored here too.
+    board_variant: The board variant to flash. Must match the 'board_variant' used by 'highlevel_build_flash'.
+    """
+    with _tool_errors():
+        return util_mcp_tentacles.mcp_flash(
+            serial=serial,
+            log_folder=log_folder,
+            board_variant=board_variant,
+        )
+
+
+@mcp.tool()
 def highlevel_build_flash(
     serial: str,
     firmware_build: str,

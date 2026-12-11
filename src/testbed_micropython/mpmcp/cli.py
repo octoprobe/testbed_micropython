@@ -51,6 +51,40 @@ def lowlevel_powercycle_dut(
     print(json_text)
 
 
+@app.command(
+    help="Flash the firmware built by 'highlevel-build-flash' into LOG_FOLDER to a tentacle. No firmware is built."
+)
+def mediumlevel_flash(
+    serial: typing.Annotated[
+        str,
+        typer.Option(
+            help="The serial number of the tentacle. Might be short or long form ('4721' or 'e4641448133b-4721').",
+        ),
+    ],
+    log_folder: typing.Annotated[
+        pathlib.Path,
+        typer.Option(
+            help="The directory to store the build and flash logfiles",
+        ),
+    ] = util_mcp_constants.DIRECTORY_MPMCP_LOGS,
+    board_variant: typing.Annotated[
+        str,
+        typer.Option(
+            help="The board variant to flash. Must match the board variant used by 'highlevel-build-flash'.",
+        ),
+    ] = "",
+) -> None:
+    util_mcp_logging.mcp_init_logging(directory_logs=log_folder)
+
+    mscp_result = util_mcp_tentacles.mcp_flash(
+        serial=serial,
+        log_folder=log_folder,
+        board_variant=board_variant,
+    )
+    json_text = util_mcp_tentacles.dataclasses_to_json(mscp_result)
+    print(json_text)
+
+
 @app.command(help="Build a firmware and flash it to a tentacle")
 def highlevel_build_flash(
     serial: typing.Annotated[

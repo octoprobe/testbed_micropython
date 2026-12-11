@@ -22,6 +22,7 @@ import typing
 
 from octoprobe import octoprobe, util_constants_uart_flakiness
 from octoprobe.usb_tentacle.usb_tentacle import UsbTentacles
+from octoprobe.util_firmware_spec import FirmwareBuildSpec
 from octoprobe.util_mcu import FILENAME_FLASHING
 from octoprobe.util_micropython_boards import BoardVariant
 from octoprobe.util_pyudev import UDEV_POLLER_LAZY
@@ -154,14 +155,18 @@ class McpPowercycleResult(BaseModel):
         self.outcome_success = True
 
 
-class McpBuildFlashResult(McpPowercycleResult):
-    filename_output_build: str = ""
+class McpFlashResult(McpPowercycleResult):
     filename_output_flash: str = ""
     filename_firmware: str = ""
 
 
+class McpBuildFlashResult(McpFlashResult):
+    filename_output_build: str = ""
+
+
 LOG_FOLDER_MPBUILD = "mpbuild"
 LOG_FOLDER_FLASH = "flash"
+FILENAME_FIRMWARE_SPEC = "firmware.spec"
 
 
 def get_usb_tentacle(
@@ -255,21 +260,130 @@ def mcp_build_and_flash(
                 repo_micropython_firmware=repo_micropython_firmware
             )
             result.filename_firmware = str(firmware_build_spec.filename)
-            connected_tentacle.tentacle_state.firmware_spec = firmware_build_spec
-            connected_tentacle.tentacle_state.flash_force = True
-
-            ctx = octoprobe.CtxTestRun(connected_tentacles=[connected_tentacle])
-            directories_log = log_folder / LOG_FOLDER_FLASH
-            result.filename_output_flash = str(directories_log / FILENAME_FLASHING)
-            ctx.function_setup_infa_and_dut(
-                udev_poller=UDEV_POLLER_LAZY.udev_poller,
-                tentacle=connected_tentacle,
-                directory_logs=directories_log,
+            _flash(
+                result=result,
+                connected_tentacle=connected_tentacle,
+                firmware_build_spec=firmware_build_spec,
+                log_folder=log_folder,
             )
-            connected_tentacle.dut.mp_remote_close()
-            if result.tentacle is not None:
-                result.dut_serial_port = result.tentacle.dut_usb_serial_port
-            result.set_success()
+            return result
+        finally:
+            connected_tentacle.free_resources()
+
+    except McpResultException as e:
+        assert result is e.mcp_result
+        return result
+
+    except Exception as e:
+        logger.error(f"Terminating test due to: {e!r}", exc_info=e)
+        result.outcome_error = repr(e)
+        return result
+
+
+def _flash(
+    result: McpFlashResult,
+    connected_tentacle: tentacle_spec.TentacleMicropython,
+    firmware_build_spec: FirmwareBuildSpec,
+    log_folder: pathlib.Path,
+) -> None:
+    """
+    Flash 'firmware_build_spec' to the DUT of 'connected_tentacle'.
+    """
+    connected_tentacle.tentacle_state.firmware_spec = firmware_build_spec
+    connected_tentacle.tentacle_state.flash_force = True
+
+    ctx = octoprobe.CtxTestRun(connected_tentacles=[connected_tentacle])
+    directories_log = log_folder / LOG_FOLDER_FLASH
+    result.filename_output_flash = str(directories_log / FILENAME_FLASHING)
+    ctx.function_setup_infa_and_dut(
+        udev_poller=UDEV_POLLER_LAZY.udev_poller,
+        tentacle=connected_tentacle,
+        directory_logs=directories_log,
+    )
+    connected_tentacle.dut.mp_remote_close()
+    if result.tentacle is not None:
+        result.dut_serial_port = result.tentacle.dut_usb_serial_port
+    result.set_success()
+
+
+def _read_firmware_spec(filename_spec: pathlib.Path) -> FirmwareBuildSpec:
+    """
+    Read a 'firmware.spec' as written by 'util_firmware_mpbuild.Builder.build()'.
+    """
+    values: dict[str, str] = {}
+    for line in filename_spec.read_text().splitlines():
+        key, sep, value = line.partition("=")
+        if sep:
+            values[key.strip()] = value.strip()
+    return FirmwareBuildSpec(
+        board_variant=BoardVariant.factory(values["board_variant"]),
+        micropython_full_version_text=values["micropython_full_version_text"],
+        _filename=pathlib.Path(values["filename"]),
+    )
+
+
+def _find_firmware_spec(
+    result: McpFlashResult,
+    connected_tentacle: tentacle_spec.TentacleMicropython,
+    log_folder: pathlib.Path,
+    board_variant: str,
+) -> FirmwareBuildSpec:
+    """
+    Find the firmware built by 'mcp_build_and_flash()' into 'log_folder'
+    for the board of 'connected_tentacle' and 'board_variant'.
+    """
+    spec = connected_tentacle.tentacle_spec
+    if board_variant not in spec.build_variants:
+        msg = f"Tentacle '{spec.board}' supports {spec.build_variants} but you provided '{board_variant}'!"
+        logger.warning(msg)
+        result.outcome_error = msg
+        raise McpResultException(mcp_result=result)
+
+    filename_spec = (
+        log_folder
+        / LOG_FOLDER_MPBUILD
+        / BoardVariant.build_name_normalized(board=spec.board, variant=board_variant)
+        / FILENAME_FIRMWARE_SPEC
+    )
+    if not filename_spec.is_file():
+        msg = f"No firmware found: '{filename_spec}' does not exist. Use 'highlevel_build_flash' with the same 'log_folder' and 'board_variant' first!"
+        logger.warning(msg)
+        result.outcome_error = msg
+        raise McpResultException(mcp_result=result)
+
+    firmware_build_spec = _read_firmware_spec(filename_spec)
+    result.filename_firmware = str(firmware_build_spec.filename)
+    return firmware_build_spec
+
+
+def mcp_flash(
+    serial: str,
+    log_folder: pathlib.Path,
+    board_variant: str,
+) -> McpFlashResult:
+    """
+    Flash the firmware which has been built by 'mcp_build_and_flash()' into 'log_folder'.
+    'board_variant' must match the one used by 'mcp_build_and_flash()'.
+    No firmware is built.
+    """
+    try:
+        result = McpFlashResult(
+            filename_python_log=str(util_mcp_logging.get_filename_log())
+        )
+        connected_tentacle = get_usb_tentacle(result=result, serial=serial)
+        try:
+            firmware_build_spec = _find_firmware_spec(
+                result=result,
+                connected_tentacle=connected_tentacle,
+                log_folder=log_folder,
+                board_variant=board_variant,
+            )
+            _flash(
+                result=result,
+                connected_tentacle=connected_tentacle,
+                firmware_build_spec=firmware_build_spec,
+                log_folder=log_folder,
+            )
             return result
         finally:
             connected_tentacle.free_resources()
