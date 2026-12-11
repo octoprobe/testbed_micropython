@@ -117,6 +117,7 @@ See: https://github.com/micropython/alif-security-toolkit/
     mcu_usb_id=util_mcu_alif.ALIF_USB_ID,
     tags="board=ALIF_ENSEMBLE,mcu=alif,programmer=alif-security-toolkit" + TAG_TIER2,
     programmer_args=[""],
+    power_on_delay_s=1.0,
     mcu_config=McuConfig(),
 )
 

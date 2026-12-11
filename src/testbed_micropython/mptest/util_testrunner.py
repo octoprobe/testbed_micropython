@@ -710,11 +710,17 @@ def _target_run_one_test_async_b(
             udev_poller=UDEV_POLLER_LAZY.udev_poller,
             tentacle=tentacle,
         )
+
+    for tentacle in testrun.tentacles:
         ctxtestrun.function_prepare_dut(tentacle=tentacle)
         ctxtestrun.function_setup_dut_flash(
             udev_poller=UDEV_POLLER_LAZY.udev_poller,
             tentacle=tentacle,
             directory_logs=testresults_directory.directory_test,
+        )
+        ctxtestrun.function_setup_dut_on_and_mpremote(
+            udev_poller=UDEV_POLLER_LAZY.udev_poller,
+            tentacle=tentacle,
         )
 
     ctxtestrun.setup_relays(
@@ -855,7 +861,7 @@ def target_run_one_test_async(
                 msg = f"Run {counter_success + 1}({args.count}), retry {counter_error}({constants.TEST_MAX_RETRIES}) failed!"
                 last_retry = counter_error >= constants.TEST_MAX_RETRIES
                 if last_retry:
-                    msg += " Last_retry: Giving up!"
+                    msg += " last_retry: Giving up!"
                 logger.info(msg)
                 if last_retry:
                     break
