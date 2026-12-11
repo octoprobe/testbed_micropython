@@ -26,7 +26,7 @@ from octoprobe.usb_tentacle.usb_tentacle import UsbTentacles
 from octoprobe.util_firmware_spec import FirmwareBuildSpec
 from octoprobe.util_mcu import FILENAME_FLASHING
 from octoprobe.util_micropython_boards import BoardVariant
-from octoprobe.util_pyudev import UDEV_POLLER_LAZY
+from octoprobe.util_pyudev import UDEV_POLLER_LAZY, get_tty
 from pydantic import BaseModel, ConfigDict, field_validator
 
 from testbed_micropython import tentacle_spec, util_firmware_mpbuild
@@ -54,6 +54,13 @@ class McpSystemExit(BaseException):
     """
     If the function was called by 'mptest ...', the this will trigger a SystemExit(1) exception.
     If the function was called by the mcp server, then this will become the 'outcome' property of the McpXyResult.
+    """
+
+
+class McpUserError(Exception):
+    """
+    An error caused by the arguments or the state of the testbed.
+    The message is returned to the agent as 'outcome_error', no traceback is logged.
     """
 
 
@@ -170,6 +177,20 @@ class McpPowerResult(BaseModel):
         self.outcome_success = True
 
 
+class McpCtxResult(BaseModel):
+    filename_python_log: str = ""
+    outcome_error: str = "early failure"
+    outcome_success: bool = False
+    tentacles: list[str] = []
+    """
+    The labels of the tentacles the CtxTestRun method has been applied to.
+    """
+
+    def set_success(self) -> None:
+        self.outcome_error = ""
+        self.outcome_success = True
+
+
 class McpFlashResult(McpPowercycleResult):
     filename_output_flash: str = ""
     filename_firmware: str = ""
@@ -238,6 +259,18 @@ def mcp_powercycle_dut(serial: str) -> McpPowercycleResult:
         return result
 
 
+def _select_usb_tentacles(serials: list[str] | None) -> UsbTentacles:
+    """
+    serials: Select only these tentacles. None: Select ALL tentacles.
+    """
+    usb_tentacles = UsbTentacles.query(poweron=False)
+    if serials is not None:
+        for serial in serials:
+            if len(usb_tentacles.select(serials=[serial])) == 0:
+                raise McpUserError(f"Tentacle with serial '{serial}' is not connected!")
+    return usb_tentacles.select(serials=serials)
+
+
 def mcp_power(
     on: list[Switch] | None,
     off: list[Switch] | None,
@@ -254,17 +287,8 @@ def mcp_power(
         _on: list[Switch] = [] if on is None else on
         _off: list[Switch] = [] if off is None else off
 
-        usb_tentacles = UsbTentacles.query(poweron=False)
-        if serials is not None:
-            for serial in serials:
-                if len(usb_tentacles.select(serials=[serial])) == 0:
-                    msg = f"Tentacle with serial '{serial}' is not connected!"
-                    logger.warning(msg)
-                    result.outcome_error = msg
-                    return result
-        usb_tentacles_selected = usb_tentacles.select(serials=serials)
         connected_tentacles = util_testrunner.instantiate_tentacles(
-            usb_tentacles=usb_tentacles_selected
+            usb_tentacles=_select_usb_tentacles(serials=serials)
         )
         try:
             for connected_tentacle in connected_tentacles:
@@ -279,6 +303,11 @@ def mcp_power(
             connected_tentacles.free_resources()
 
         result.set_success()
+        return result
+
+    except McpUserError as e:
+        logger.warning(str(e))
+        result.outcome_error = str(e)
         return result
 
     except Exception as e:
@@ -365,8 +394,9 @@ def _flash(
         directory_logs=directories_log,
     )
     connected_tentacle.dut.mp_remote_close()
-    if result.tentacle is not None:
-        result.dut_serial_port = result.tentacle.dut_usb_serial_port
+    # The serial port of the DUT has changed by flashing: Query it again
+    tty = get_tty(usb_location=connected_tentacle.infra.usb_location_dut)
+    result.dut_serial_port = "" if tty is None else tty
     result.set_success()
 
 
@@ -387,7 +417,6 @@ def _read_firmware_spec(filename_spec: pathlib.Path) -> FirmwareBuildSpec:
 
 
 def _find_firmware_spec(
-    result: McpFlashResult,
     connected_tentacle: tentacle_spec.TentacleMicropython,
     log_folder: pathlib.Path,
     board_variant: str,
@@ -398,10 +427,9 @@ def _find_firmware_spec(
     """
     spec = connected_tentacle.tentacle_spec
     if board_variant not in spec.build_variants:
-        msg = f"Tentacle '{spec.board}' supports {spec.build_variants} but you provided '{board_variant}'!"
-        logger.warning(msg)
-        result.outcome_error = msg
-        raise McpResultException(mcp_result=result)
+        raise McpUserError(
+            f"Tentacle '{connected_tentacle.label_short}' supports {spec.build_variants} but you provided '{board_variant}'!"
+        )
 
     filename_spec = (
         log_folder
@@ -410,14 +438,11 @@ def _find_firmware_spec(
         / FILENAME_FIRMWARE_SPEC
     )
     if not filename_spec.is_file():
-        msg = f"No firmware found: '{filename_spec}' does not exist. Use 'highlevel_build_flash' with the same 'log_folder' and 'board_variant' first!"
-        logger.warning(msg)
-        result.outcome_error = msg
-        raise McpResultException(mcp_result=result)
+        raise McpUserError(
+            f"No firmware found: '{filename_spec}' does not exist. Use 'highlevel_build_flash' with the same 'log_folder' and 'board_variant' first!"
+        )
 
-    firmware_build_spec = _read_firmware_spec(filename_spec)
-    result.filename_firmware = str(firmware_build_spec.filename)
-    return firmware_build_spec
+    return _read_firmware_spec(filename_spec)
 
 
 def mcp_flash(
@@ -437,11 +462,11 @@ def mcp_flash(
         connected_tentacle = get_usb_tentacle(result=result, serial=serial)
         try:
             firmware_build_spec = _find_firmware_spec(
-                result=result,
                 connected_tentacle=connected_tentacle,
                 log_folder=log_folder,
                 board_variant=board_variant,
             )
+            result.filename_firmware = str(firmware_build_spec.filename)
             _flash(
                 result=result,
                 connected_tentacle=connected_tentacle,
@@ -456,10 +481,174 @@ def mcp_flash(
         assert result is e.mcp_result
         return result
 
+    except McpUserError as e:
+        logger.warning(str(e))
+        result.outcome_error = str(e)
+        return result
+
     except Exception as e:
         logger.error(f"Terminating test due to: {e!r}", exc_info=e)
         result.outcome_error = repr(e)
         return result
+
+
+#
+# Wrappers around 'octoprobe.CtxTestRun'
+#
+CtxAction = typing.Callable[
+    [octoprobe.CtxTestRun, list[tentacle_spec.TentacleMicropython]], None
+]
+
+
+def _mcp_ctx(
+    serials: list[str] | None,
+    action: CtxAction,
+    board_variant: str | None = None,
+    log_folder: pathlib.Path | None = None,
+) -> McpCtxResult:
+    """
+    Instantiate the tentacles given by 'serials' (None: ALL tentacles)
+    and call 'action' with a 'CtxTestRun'.
+
+    board_variant: If not None: Before calling 'action', assign the firmware built by
+      'mcp_build_and_flash()' into 'log_folder' to all MCU tentacles.
+    """
+    result = McpCtxResult(filename_python_log=str(util_mcp_logging.get_filename_log()))
+    try:
+        connected_tentacles = util_testrunner.instantiate_tentacles(
+            usb_tentacles=_select_usb_tentacles(serials=serials)
+        )
+        try:
+            tentacles = list(connected_tentacles)
+            result.tentacles = [t.label_short for t in tentacles]
+            if board_variant is not None:
+                assert log_folder is not None
+                # Find ALL firmwares before flashing the first tentacle
+                for tentacle in tentacles:
+                    if not tentacle.is_mcu:
+                        continue
+                    tentacle.tentacle_state.firmware_spec = _find_firmware_spec(
+                        connected_tentacle=tentacle,
+                        log_folder=log_folder,
+                        board_variant=board_variant,
+                    )
+                    tentacle.tentacle_state.flash_force = True
+            # Every mpmcp call is a fresh process/instance: Connect to PICO_INFRA
+            for tentacle in tentacles:
+                tentacle.infra.load_base_code_if_needed()
+            action(octoprobe.CtxTestRun(connected_tentacles=tentacles), tentacles)
+        finally:
+            connected_tentacles.free_resources()
+
+        result.set_success()
+        return result
+
+    except McpUserError as e:
+        logger.warning(str(e))
+        result.outcome_error = str(e)
+        return result
+
+    except Exception as e:
+        logger.error(f"Terminating test due to: {e!r}", exc_info=e)
+        result.outcome_error = repr(e)
+        return result
+
+
+def _directory_logs_flash(
+    log_folder: pathlib.Path, tentacle: tentacle_spec.TentacleMicropython
+) -> pathlib.Path:
+    return log_folder / LOG_FOLDER_FLASH / tentacle.label_short
+
+
+def mcp_ctx_function_setup_infra(serials: list[str] | None) -> McpCtxResult:
+    def action(
+        ctx: octoprobe.CtxTestRun, tentacles: list[tentacle_spec.TentacleMicropython]
+    ) -> None:
+        for tentacle in tentacles:
+            ctx.function_setup_infra(
+                udev_poller=UDEV_POLLER_LAZY.udev_poller, tentacle=tentacle
+            )
+
+    return _mcp_ctx(serials=serials, action=action)
+
+
+def mcp_ctx_function_prepare_dut(serials: list[str] | None) -> McpCtxResult:
+    def action(
+        ctx: octoprobe.CtxTestRun, tentacles: list[tentacle_spec.TentacleMicropython]
+    ) -> None:
+        for tentacle in tentacles:
+            ctx.function_prepare_dut(tentacle=tentacle)
+
+    return _mcp_ctx(serials=serials, action=action)
+
+
+def mcp_ctx_function_setup_infa_and_dut(
+    serials: list[str] | None,
+    log_folder: pathlib.Path,
+    board_variant: str,
+) -> McpCtxResult:
+    def action(
+        ctx: octoprobe.CtxTestRun, tentacles: list[tentacle_spec.TentacleMicropython]
+    ) -> None:
+        for tentacle in tentacles:
+            ctx.function_setup_infa_and_dut(
+                udev_poller=UDEV_POLLER_LAZY.udev_poller,
+                tentacle=tentacle,
+                directory_logs=_directory_logs_flash(log_folder, tentacle),
+            )
+
+    return _mcp_ctx(
+        serials=serials,
+        action=action,
+        board_variant=board_variant,
+        log_folder=log_folder,
+    )
+
+
+def mcp_ctx_function_setup_dut_flash(
+    serials: list[str] | None,
+    log_folder: pathlib.Path,
+    board_variant: str,
+) -> McpCtxResult:
+    def action(
+        ctx: octoprobe.CtxTestRun, tentacles: list[tentacle_spec.TentacleMicropython]
+    ) -> None:
+        for tentacle in tentacles:
+            ctx.function_setup_dut_flash(
+                udev_poller=UDEV_POLLER_LAZY.udev_poller,
+                tentacle=tentacle,
+                directory_logs=_directory_logs_flash(log_folder, tentacle),
+            )
+
+    return _mcp_ctx(
+        serials=serials,
+        action=action,
+        board_variant=board_variant,
+        log_folder=log_folder,
+    )
+
+
+def mcp_ctx_function_setup_dut_on_and_mpremote(
+    serials: list[str] | None,
+) -> McpCtxResult:
+    def action(
+        ctx: octoprobe.CtxTestRun, tentacles: list[tentacle_spec.TentacleMicropython]
+    ) -> None:
+        for tentacle in tentacles:
+            ctx.function_setup_dut_on_and_mpremote(
+                udev_poller=UDEV_POLLER_LAZY.udev_poller, tentacle=tentacle
+            )
+
+    return _mcp_ctx(serials=serials, action=action)
+
+
+def mcp_ctx_function_teardown(serials: list[str] | None) -> McpCtxResult:
+    def action(
+        ctx: octoprobe.CtxTestRun, tentacles: list[tentacle_spec.TentacleMicropython]
+    ) -> None:
+        ctx.function_teardown(active_tentacles=tentacles)
+
+    return _mcp_ctx(serials=serials, action=action)
 
 
 def dataclasses_to_dict(o: object) -> dict[str, typing.Any] | str:

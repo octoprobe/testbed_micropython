@@ -13,6 +13,23 @@ logger = logging.getLogger(__name__)
 
 app = typer.Typer(pretty_exceptions_enable=False)
 
+SerialsOption = typing.Annotated[
+    list[str] | None,
+    typer.Option(
+        help="Apply only to the selected tentacles. Might be short or long form ('4721' or 'e4641448133b-4721'). If not given: ALL tentacles."
+    ),
+]
+LogFolderOption = typing.Annotated[
+    pathlib.Path,
+    typer.Option(help="The directory to store the logfiles"),
+]
+BoardVariantOption = typing.Annotated[
+    str,
+    typer.Option(
+        help="The board variant to flash. Must match the board variant used by 'highlevel-build-flash'."
+    ),
+]
+
 
 @app.command(help="List connected tentacles")
 def highlevel_list_tentacles(
@@ -152,6 +169,98 @@ def highlevel_build_flash(
         log_folder=log_folder,
         board_variant=board_variant,
     )
+    json_text = util_mcp_tentacles.dataclasses_to_json(mscp_result)
+    print(json_text)
+
+
+@app.command(
+    help="octoprobe 'CtxTestRun.function_setup_infra()': Power on PICO_INFRA, verify the hardware version, power off the DUT and open all relays."
+)
+def ctx_function_setup_infra(
+    serials: SerialsOption = None,
+    log_folder: LogFolderOption = util_mcp_constants.DIRECTORY_MPMCP_LOGS,
+) -> None:
+    util_mcp_logging.mcp_init_logging(directory_logs=log_folder)
+
+    mscp_result = util_mcp_tentacles.mcp_ctx_function_setup_infra(serials=serials)
+    json_text = util_mcp_tentacles.dataclasses_to_json(mscp_result)
+    print(json_text)
+
+
+@app.command(
+    help="octoprobe 'CtxTestRun.function_prepare_dut()': Close the mpremote connection to the DUT and power off the DUT."
+)
+def ctx_function_prepare_dut(
+    serials: SerialsOption = None,
+    log_folder: LogFolderOption = util_mcp_constants.DIRECTORY_MPMCP_LOGS,
+) -> None:
+    util_mcp_logging.mcp_init_logging(directory_logs=log_folder)
+
+    mscp_result = util_mcp_tentacles.mcp_ctx_function_prepare_dut(serials=serials)
+    json_text = util_mcp_tentacles.dataclasses_to_json(mscp_result)
+    print(json_text)
+
+
+@app.command(
+    help="octoprobe 'CtxTestRun.function_setup_infa_and_dut()': Same as 'ctx_function_setup_infra', 'ctx_function_prepare_dut' and 'ctx_function_setup_dut_flash'."
+)
+def ctx_function_setup_infa_and_dut(
+    serials: SerialsOption = None,
+    log_folder: LogFolderOption = util_mcp_constants.DIRECTORY_MPMCP_LOGS,
+    board_variant: BoardVariantOption = "",
+) -> None:
+    util_mcp_logging.mcp_init_logging(directory_logs=log_folder)
+
+    mscp_result = util_mcp_tentacles.mcp_ctx_function_setup_infa_and_dut(
+        serials=serials, log_folder=log_folder, board_variant=board_variant
+    )
+    json_text = util_mcp_tentacles.dataclasses_to_json(mscp_result)
+    print(json_text)
+
+
+@app.command(
+    help="octoprobe 'CtxTestRun.function_setup_dut_flash()': Flash the firmware to the DUT."
+)
+def ctx_function_setup_dut_flash(
+    serials: SerialsOption = None,
+    log_folder: LogFolderOption = util_mcp_constants.DIRECTORY_MPMCP_LOGS,
+    board_variant: BoardVariantOption = "",
+) -> None:
+    util_mcp_logging.mcp_init_logging(directory_logs=log_folder)
+
+    mscp_result = util_mcp_tentacles.mcp_ctx_function_setup_dut_flash(
+        serials=serials, log_folder=log_folder, board_variant=board_variant
+    )
+    json_text = util_mcp_tentacles.dataclasses_to_json(mscp_result)
+    print(json_text)
+
+
+@app.command(
+    help="octoprobe 'CtxTestRun.function_setup_dut_on_and_mpremote()': Power on the DUT (if no serial port is visible) and connect mpremote to it."
+)
+def ctx_function_setup_dut_on_and_mpremote(
+    serials: SerialsOption = None,
+    log_folder: LogFolderOption = util_mcp_constants.DIRECTORY_MPMCP_LOGS,
+) -> None:
+    util_mcp_logging.mcp_init_logging(directory_logs=log_folder)
+
+    mscp_result = util_mcp_tentacles.mcp_ctx_function_setup_dut_on_and_mpremote(
+        serials=serials
+    )
+    json_text = util_mcp_tentacles.dataclasses_to_json(mscp_result)
+    print(json_text)
+
+
+@app.command(
+    help="octoprobe 'CtxTestRun.function_teardown()': Power off the DUT, switch off the error LED and open all relays."
+)
+def ctx_function_teardown(
+    serials: SerialsOption = None,
+    log_folder: LogFolderOption = util_mcp_constants.DIRECTORY_MPMCP_LOGS,
+) -> None:
+    util_mcp_logging.mcp_init_logging(directory_logs=log_folder)
+
+    mscp_result = util_mcp_tentacles.mcp_ctx_function_teardown(serials=serials)
     json_text = util_mcp_tentacles.dataclasses_to_json(mscp_result)
     print(json_text)
 
