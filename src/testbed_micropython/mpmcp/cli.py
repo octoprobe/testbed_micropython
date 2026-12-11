@@ -14,7 +14,7 @@ app = typer.Typer(pretty_exceptions_enable=False)
 
 
 @app.command(help="List connected tentacles")
-def list_tentacles(
+def highlevel_list_tentacles(
     log_folder: typing.Annotated[
         pathlib.Path,
         typer.Option(
@@ -30,7 +30,7 @@ def list_tentacles(
 
 
 @app.command(help="Powercycle the DUT of the given tentacle")
-def powercycle_dut(
+def lowlevel_powercycle_dut(
     serial: typing.Annotated[
         str,
         typer.Option(
@@ -51,8 +51,8 @@ def powercycle_dut(
     print(json_text)
 
 
-@app.command(help="Flashes all tentacles without running any tests")
-def flash_tentacle(
+@app.command(help="Build a firmware and flash it to a tentacle")
+def highlevel_build_flash(
     serial: typing.Annotated[
         str,
         typer.Option(

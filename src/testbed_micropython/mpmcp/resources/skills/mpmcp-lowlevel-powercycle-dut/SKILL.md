@@ -1,5 +1,5 @@
 ---
-name: mpmcp-powercycle-dut
+name: mpmcp-lowlevel-powercycle-dut
 description: >-
   Powercycles the DUT on the tentacle given by serial.
 ---

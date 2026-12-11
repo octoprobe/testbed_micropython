@@ -1,14 +1,14 @@
 ---
-name: mpmcp-build-flash
+name: mpmcp-highlevel-build-flash
 description: >-
-  How to use the mpmcp 'build_and_flash' tool to build MicroPython firmware and flash it onto a tentacle DUT.
+  How to use the mpmcp 'highlevel_build_flash' tool to build MicroPython firmware and flash it onto a tentacle DUT.
 ---
 
 # Build and Flash MicroPython
 
 ## Overview
 
-You should not build the firmware on your on. Always use the mpmcp 'build_and_flash' tool to handle the build and flashing process.
+You should not build the firmware on your on. Always use the mpmcp 'highlevel_build_flash' tool to handle the build and flashing process.
 
 ## When to use this skill
 
@@ -36,4 +36,4 @@ Use this skill when:
 
 You must stop processing if `"outcome_success": false`!
 
-- Important: Never cache `dut_serial_port`, it may change! Call always `build-flash`, `list-tentacles` or `powercycle-dut` and use the fresh value of `dut_serial_port`@
+- Important: Never cache `dut_serial_port`, it may change! Call always `highlevel_build_flash`, `highlevel_list_tentacles` or `lowlevel_powercycle_dut` and use the fresh value of `dut_serial_port`@

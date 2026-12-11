@@ -30,7 +30,7 @@ npx @modelcontextprotocol/inspector python -m testbed_micropython.mpmcp.server
 
 I added the configuration to [launch.json](.vscode/launch.json). I haven't run it yet.
 
-- **Two entries**, after "mcp list_tentacles":
+- **Two entries**, after "mpmcp highlevel-list-tentacles":
   - **"mcp debug: listen"**: VS Code waits on port 5678 for the server to connect to it.
   - **"mcp debug: inspector"**: starts the Inspector with the server running under `debugpy --connect`. It uses `.venv/bin/python`, which already has debugpy.
 - **A compound**, at the end of the file: **"mcp debug: inspector + debugger"** starts both together.

@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "mpmcp_server": {
+            "command": ".venv/bin/python",
+            "args": [
+                "-m",
+                "testbed_micropython.mpmcp.mpmcp_server"
+            ]
+        }
+    }
+}

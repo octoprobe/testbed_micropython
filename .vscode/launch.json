@@ -27,39 +27,39 @@
             }
         },
         {
-            "name": "mpmcp list_tentacles",
+            "name": "mpmcp highlevel-list-tentacles",
             "type": "debugpy",
             "request": "launch",
             "module": "testbed_micropython.mpmcp.cli",
             "cwd": "${workspaceFolder}",
             "args": [
-                "list-tentacles"
+                "highlevel-list-tentacles"
             ],
             "console": "integratedTerminal",
             "justMyCode": false,
         },
         {
-            "name": "mpmcp powercycle_dut",
+            "name": "mpmcp lowlevel-powercycle-dut",
             "type": "debugpy",
             "request": "launch",
             "module": "testbed_micropython.mpmcp.cli",
             "cwd": "${workspaceFolder}",
             "args": [
-                "powercycle-dut",
+                "lowlevel-powercycle-dut",
                 "--serial=5334", // RPI_PICO2
             ],
             "console": "integratedTerminal",
             "justMyCode": false,
         },
         {
-            "name": "mpmcp flash-tentacle",
+            "name": "mpmcp highlevel-build-flash",
             "type": "debugpy",
             "request": "launch",
             "module": "testbed_micropython.mpmcp.cli",
             "cwd": "${workspaceFolder}",
             // "cwd": "${userHome}/octoprobe_downloads/git-cache/worktree/firmware_github-com-micropython-micropython",
             "args": [
-                "flash-tentacle",
+                "highlevel-build-flash",
                 "--serial=5334", // RPI_PICO2
                 "--firmware-build=~/gits/micropython",
                 "--board-variant=RISCV"
@@ -211,10 +211,10 @@
             "cwd": "${workspaceFolder}",
             "args": [
                 "test",
-                "--micropython-tests=https://github.com/micropython/micropython.git@master",
+                "--micropython-tests=/home/octoprobe/gits/micropython",
                 // "--micropython-tests=https://github.com/dpgeorge/micropython.git@tests-run-tests-results-combined-list",
                 // "--micropython-tests=https://github.com/dpgeorge/micropython.git@master",
-                "--firmware-build=https://github.com/micropython/micropython.git~17782",
+                "--firmware-build=/home/octoprobe/gits/micropython",
                 // "--firmware-build=https://github.com/micropython/micropython.git@v1.25.0",
                 // "--firmware-build=/home/octoprobe/gits/micropython",
                 // "--firmware-build=/home/octoprobe/octoprobe_downloads/git-cache/worktree/tests_github-com-micropython-micropython",
@@ -228,6 +228,7 @@
                 // "--only-board=ESP32_DEVKIT",
                 // "--only-board=RPI_PICO2",
                 // "--only-board=PYBV11",
+                "--only-board=ALIF_ENSEMBLE_E7",
                 // "--only-board=LOLIN_D1_MINI", // ESP8266_GENERIC
                 // "--only-test=RUN-MULTITESTS_MULTIBLUETOOTH",
                 // "--only-test=RUN-MULTITESTS_MULTINET",
@@ -260,7 +261,7 @@
                 // "--jobs=5",
                 // "--flash-force",
                 // "--flash-skip",
-                // "--count=24",
+                "--count=1",
                 // "--no-git-clean",
                 // "--debug-skip-tests",
                 // "--debug-skip-usb-error",

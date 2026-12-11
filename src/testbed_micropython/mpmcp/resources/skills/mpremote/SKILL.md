@@ -10,4 +10,4 @@ description: >-
 
 `mpremote connect <dut_usb_serial_port>`. Example `mpremote connect /dev/ttyUSB0`.
 
-Use `mpmcp:list_tentacles` to make sure the serial port is visible.
+Use `mpmcp:highlevel_list_tentacles` to make sure the serial port is visible.

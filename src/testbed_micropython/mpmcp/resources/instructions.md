@@ -12,7 +12,7 @@ The infrastructure side of the tentacle (PICO_INFRA, a RP2040) controls the swit
 * 'relay1'..'relay7': Relays connecting the DUT to the octobus/gadgets.
 
 A tentacle is identified by its serial, for example 'de6528b3cb38-5f33'. A unique suffix like '5f33' is accepted too.
-Use 'list_tentacles' to find the connected tentacles and the serial port of their DUT.
+Use 'highlevel_list_tentacles' to find the connected tentacles and the serial port of their DUT.
 
 ## Parallelims NOT supported
 
@@ -30,13 +30,13 @@ The directories created by the mpmcp tools MUST follow this layout:
     ├── PROTOCOL.md                  # append prompts and mpmcp calls here
     ├── TESTRESULTS_SUMMARY.md
     └── <tentacle_label>_<hhmmss>_<commit_tag>/
-        ├── log_folder/              # mpmcp.build_and_flash log_folder parameter
+        ├── log_folder/              # mpmcp.highlevel_build_flash log_folder parameter
         ├── agent_results/           # agent test results
         └── mpmcp/
-            ├── list_tentacles_in.json           # data sent to mpmcp
-            ├── list_tentacles_return.json       # data returned from mpmcp
-            ├── build_and_flash_in.json          # data sent to mpmcp
-            └── build_and_flash_return.json      # data returned from mpmcp
+            ├── highlevel_list_tentacles_in.json           # data sent to mpmcp
+            ├── highlevel_list_tentacles_return.json       # data returned from mpmcp
+            ├── highlevel_build_flash_in.json          # data sent to mpmcp
+            └── highlevel_build_flash_return.json      # data returned from mpmcp
 ```
 
 Rules:
@@ -47,12 +47,12 @@ Rules:
 * <hhmmss>: The timestamp at the time the directory was created
 * '*_in.json', '*_out.json': Save it 1:1, but do some indent formatting using jq.
 
-## mpmcp build_and_flash
+## mpmcp highlevel_build_flash
 
 ### Sequence
 
 * Create the folder '<tentacle_label>_<hhmmss>_<commit_tag>/log_folder'.
-* Now run 'mpmcp build_and_flash logfile=...' and pass given folder.
+* Now run 'mpmcp highlevel_build_flash log_folder=...' and pass given folder.
 * This ensures that the user can see the logfiles growing.
 
 ## Git commits and tags
