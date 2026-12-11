@@ -5,6 +5,7 @@ import pathlib
 import typing
 
 import typer
+from octoprobe.usb_tentacle.usb_constants import Switch
 
 from . import util_mcp_constants, util_mcp_logging, util_mcp_tentacles
 
@@ -25,6 +26,36 @@ def highlevel_list_tentacles(
     util_mcp_logging.mcp_init_logging(directory_logs=log_folder)
 
     mscp_result = util_mcp_tentacles.mcp_list_tentacles(poweron=False)
+    json_text = util_mcp_tentacles.dataclasses_to_json(mscp_result)
+    print(json_text)
+
+
+@app.command(help="Power on/off usb ports and switches of the tentacles")
+def lowlevel_power(
+    on: typing.Annotated[
+        list[Switch] | None,
+        typer.Option(help="Power ON given switch"),
+    ] = None,
+    off: typing.Annotated[
+        list[Switch] | None,
+        typer.Option(help="Power OFF given switch"),
+    ] = None,
+    serials: typing.Annotated[
+        list[str] | None,
+        typer.Option(
+            help="Apply only to the selected tentacles. Might be short or long form ('4721' or 'e4641448133b-4721'). If not given: ALL tentacles."
+        ),
+    ] = None,
+    log_folder: typing.Annotated[
+        pathlib.Path,
+        typer.Option(
+            help="The directory to store the logfiles",
+        ),
+    ] = util_mcp_constants.DIRECTORY_MPMCP_LOGS,
+) -> None:
+    util_mcp_logging.mcp_init_logging(directory_logs=log_folder)
+
+    mscp_result = util_mcp_tentacles.mcp_power(on=on, off=off, serials=serials)
     json_text = util_mcp_tentacles.dataclasses_to_json(mscp_result)
     print(json_text)
 

@@ -21,6 +21,7 @@ import time
 import typing
 
 from octoprobe import octoprobe, util_constants_uart_flakiness
+from octoprobe.usb_tentacle.usb_constants import Switch
 from octoprobe.usb_tentacle.usb_tentacle import UsbTentacles
 from octoprobe.util_firmware_spec import FirmwareBuildSpec
 from octoprobe.util_mcu import FILENAME_FLASHING
@@ -155,6 +156,20 @@ class McpPowercycleResult(BaseModel):
         self.outcome_success = True
 
 
+class McpPowerResult(BaseModel):
+    filename_python_log: str = ""
+    outcome_error: str = "early failure"
+    outcome_success: bool = False
+    tentacles_switched: list[str] = []
+    """
+    The labels of the tentacles which have been switched.
+    """
+
+    def set_success(self) -> None:
+        self.outcome_error = ""
+        self.outcome_success = True
+
+
 class McpFlashResult(McpPowercycleResult):
     filename_output_flash: str = ""
     filename_firmware: str = ""
@@ -215,6 +230,55 @@ def mcp_powercycle_dut(serial: str) -> McpPowercycleResult:
 
     except McpResultException as e:
         assert result is e.mcp_result
+        return result
+
+    except Exception as e:
+        logger.error(f"Terminating test due to: {e!r}", exc_info=e)
+        result.outcome_error = repr(e)
+        return result
+
+
+def mcp_power(
+    on: list[Switch] | None,
+    off: list[Switch] | None,
+    serials: list[str] | None,
+) -> McpPowerResult:
+    """
+    Power on/off the given switches.
+    serials: Apply only to the selected tentacles. None: Apply to ALL tentacles.
+    """
+    result = McpPowerResult(
+        filename_python_log=str(util_mcp_logging.get_filename_log())
+    )
+    try:
+        _on: list[Switch] = [] if on is None else on
+        _off: list[Switch] = [] if off is None else off
+
+        usb_tentacles = UsbTentacles.query(poweron=False)
+        if serials is not None:
+            for serial in serials:
+                if len(usb_tentacles.select(serials=[serial])) == 0:
+                    msg = f"Tentacle with serial '{serial}' is not connected!"
+                    logger.warning(msg)
+                    result.outcome_error = msg
+                    return result
+        usb_tentacles_selected = usb_tentacles.select(serials=serials)
+        connected_tentacles = util_testrunner.instantiate_tentacles(
+            usb_tentacles=usb_tentacles_selected
+        )
+        try:
+            for connected_tentacle in connected_tentacles:
+                infra = connected_tentacle.infra
+                infra.load_base_code_if_needed()
+                for switch in _on:
+                    infra.switches[switch].set(on=True)
+                for switch in _off:
+                    infra.switches[switch].set(on=False)
+                result.tentacles_switched.append(connected_tentacle.label_short)
+        finally:
+            connected_tentacles.free_resources()
+
+        result.set_success()
         return result
 
     except Exception as e:

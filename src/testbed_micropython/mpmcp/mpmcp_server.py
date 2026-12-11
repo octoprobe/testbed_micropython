@@ -13,6 +13,7 @@ import typing
 
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
+from octoprobe.usb_tentacle.usb_constants import Switch
 
 from testbed_micropython import __version__
 
@@ -72,6 +73,28 @@ def highlevel_list_tentacles(
     """
     with _tool_errors():
         return util_mcp_tentacles.mcp_list_tentacles(poweron=poweron)
+
+
+@mcp.tool()
+def lowlevel_power(
+    on: list[Switch] | None = None,
+    off: list[Switch] | None = None,
+    serials: list[str] | None = None,
+    log_folder: pathlib.Path = util_mcp_constants.DIRECTORY_MPMCP_LOGS,
+) -> util_mcp_tentacles.McpPowerResult:
+    """
+    Power on/off switches of tentacles.
+
+    This corresponds to 'mpmcp lowlevel-power'.
+
+    on: The switches to power ON.
+    off: The switches to power OFF.
+    serials: Apply only to these tentacles. Might be short or long form ('4721' or 'e4641448133b-4721').
+      None: Apply to ALL connected tentacles!
+    log_folder: The directory to store the logfile.
+    """
+    with _tool_errors(), util_mcp_logging.mcp_log_folder(log_folder=log_folder):
+        return util_mcp_tentacles.mcp_power(on=on, off=off, serials=serials)
 
 
 @mcp.tool()
