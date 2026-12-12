@@ -10,6 +10,8 @@ description: >-
 
 Powercycles the DUT on the tentacle given by serial.
 
+Example: `mpmcp lowlevel-powercycle-dut --serial 4721`
+
 ## When to use this skill
 
 Use this skill when:

@@ -12,11 +12,34 @@ The infrastructure side of the tentacle (PICO_INFRA, a RP2040) controls the swit
 * 'relay1'..'relay7': Relays connecting the DUT to the octobus/gadgets.
 
 A tentacle is identified by its serial, for example 'de6528b3cb38-5f33'. A unique suffix like '5f33' is accepted too.
-Use 'highlevel_list_tentacles' to find the connected tentacles and the serial port of their DUT.
+Use 'mpmcp highlevel-list-tentacles' to find the connected tentacles and the serial port of their DUT.
+
+## The 'mpmcp' command line tool
+
+This MCP server does NOT provide tools. All actions are done by calling the command line tool 'mpmcp' using Bash.
+
+* 'mpmcp' is: `{{MPMCP}}` (version {{VERSION}}). Always call it with this absolute path, it is not on the PATH.
+  In these instructions and in the skills, 'mpmcp' stands for this absolute path.
+* `mpmcp --help`: Lists the commands.
+* `mpmcp schema`: The parameters of all commands as JSON Schema. `mpmcp schema <command>`: Only one command.
+  The property 'cli' gives the command line syntax. Example: `"cli": "--log-folder VALUE"`.
+* Command names use dashes: `mpmcp highlevel-build-flash --serial 4721 --firmware-build ./micropython --log-folder ...`
+* Every command prints exactly one JSON envelope to stdout. Logging goes to stderr.
+
+```json
+{"ok": true, "result": {...}, "error": null}
+{"ok": false, "result": {...} or null, "error": "TransportError('failed to access /dev/ttyACM15')"}
+```
+
+* The exit code is 0 if `ok` is true, else 1.
+* `ok` is false if the command failed, including `"outcome_success": false` in `result`. You must stop processing if `"ok": false`!
+* Usage errors (unknown command, missing or invalid option) are returned as envelope too: Check the parameters using `mpmcp schema <command>`.
+* 'mpmcp highlevel-build-flash' may take several minutes: Run it in the foreground with the maximum Bash timeout of 10 minutes.
 
 ## Parallelims NOT supported
 
-* Never run mpmcp_server actions in parallel! Wait till one is finished and then start the new one.
+* Never run mpmcp commands in parallel! Wait till one is finished and then start the new one.
+* A lock enforces this: A second command returns `"ok": false` with the error 'Another mpmcp command is running'. Wait and retry, do not delete the lock.
 
 ## Directory structure
 
@@ -30,13 +53,13 @@ The directories created by the mpmcp tools MUST follow this layout:
     ├── PROTOCOL.md                  # append prompts and mpmcp calls here
     ├── TESTRESULTS_SUMMARY.md
     └── <tentacle_label>_<hhmmss>_<commit_tag>/
-        ├── log_folder/              # mpmcp.highlevel_build_flash log_folder parameter
+        ├── log_folder/              # 'mpmcp highlevel-build-flash --log-folder' parameter
         ├── agent_results/           # agent test results
         └── mpmcp/
-            ├── highlevel_list_tentacles_in.json           # data sent to mpmcp
-            ├── highlevel_list_tentacles_return.json       # data returned from mpmcp
-            ├── highlevel_build_flash_in.json          # data sent to mpmcp
-            └── highlevel_build_flash_return.json      # data returned from mpmcp
+            ├── highlevel-list-tentacles_in.json       # the mpmcp command line
+            ├── highlevel-list-tentacles_return.json   # the JSON envelope returned from mpmcp
+            ├── highlevel-build-flash_in.json          # the mpmcp command line
+            └── highlevel-build-flash_return.json      # the JSON envelope returned from mpmcp
 ```
 
 Rules:
@@ -45,14 +68,16 @@ Rules:
 * Do not store files outside this directory structure
 * Store all test results
 * <hhmmss>: The timestamp at the time the directory was created
-* '*_in.json', '*_out.json': Save it 1:1, but do some indent formatting using jq.
+* '<command>_in.json': The mpmcp command line as `{"argv": ["mpmcp", "highlevel-build-flash", "--serial", "4721", ...]}`.
+* '<command>_return.json': The JSON envelope printed by mpmcp, saved 1:1. Example: `mpmcp highlevel-list-tentacles | tee .../mpmcp/highlevel-list-tentacles_return.json`.
+* If a command is called several times in the same directory: Append a counter, for example 'mediumlevel-flash_2_return.json'.
 
-## mpmcp highlevel_build_flash
+## mpmcp highlevel-build-flash
 
 ### Sequence
 
 * Create the folder '<tentacle_label>_<hhmmss>_<commit_tag>/log_folder'.
-* Now run 'mpmcp highlevel_build_flash log_folder=...' and pass given folder.
+* Now run 'mpmcp highlevel-build-flash --log-folder ...' and pass given folder.
 * This ensures that the user can see the logfiles growing.
 
 ## Git commits and tags

@@ -67,7 +67,7 @@ class McpUserError(Exception):
 class McpConnectedTentacle(BaseModel):
     model_config = ConfigDict(frozen=True)
 
-    tenatcle_label: str
+    tentacle_label: str
     tentacle_serial_number: str
     tentacle_spec_board: str
     tentacle_spec_build_variants: list[str]
@@ -121,7 +121,7 @@ class McpConnectedTentacle(BaseModel):
             dut_usb_serial_port = usb.usb_port_dut.device_sysfs.device
 
         return McpConnectedTentacle(
-            tenatcle_label=tentacle.label_short,
+            tentacle_label=tentacle.label_short,
             tentacle_serial_number=tentacle.tentacle_serial_number,
             tentacle_spec_board=spec.board,
             tentacle_spec_build_variants=spec.build_variants,
@@ -431,7 +431,7 @@ def _find_firmware_spec(
     )
     if not filename_spec.is_file():
         raise McpUserError(
-            f"No firmware found: '{filename_spec}' does not exist. Use 'highlevel_build_flash' with the same 'log_folder' and 'board_variant' first!"
+            f"No firmware found: '{filename_spec}' does not exist. Use 'mpmcp highlevel-build-flash' with the same '--log-folder' and '--board-variant' first!"
         )
 
     return _read_firmware_spec(filename_spec)

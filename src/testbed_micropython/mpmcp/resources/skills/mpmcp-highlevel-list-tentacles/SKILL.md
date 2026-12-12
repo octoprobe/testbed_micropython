@@ -1,7 +1,7 @@
 ---
 name: mpmcp-highlevel-list-tentacles
 description: >-
-  Queries the octoprobe testbed via the mpmcp MCP server to discover connected tentacles and their status.
+  Queries the octoprobe testbed via 'mpmcp highlevel-list-tentacles' to discover connected tentacles and their status.
 ---
 
 # List Connected Tentacles
@@ -27,9 +27,11 @@ Use this skill when:
 
 # JSON-Response Structure
 
-## mpmcp: highlevel_list_tentacles
+## mpmcp highlevel-list-tentacles
 
-Example of a tentacle:
+Example: `mpmcp highlevel-list-tentacles`
+
+`result` is a list of tentacles. Example of a tentacle:
 
 ```json
 {
