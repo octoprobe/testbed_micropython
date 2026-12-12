@@ -72,6 +72,17 @@ Technical features
   
   Some usb errors might pop up in `dmesg` or `Journalctl`. For example limited USB bandwidth.
   `testbed_micropython` starts `journalctl` in the background and terminates loudly when a critical message is detected.
+  For details see `util_journalctl.py
+  <https://github.com/octoprobe/octoprobe/blob/main/src/octoprobe/util_journalctl.py>`_.
+
+* Modem Manager
+
+  Many Linux distributions run `ModemManager` by default. Every time a USB serial device appears, ModemManager opens the port for about 20 seconds to check whether it is a cellular modem.
+  A test opening the port in that window fails with `[Errno 16] Device or resource busy`. As DUTs are powercycled and reflashed all the time, this results in random test failures.
+  `testbed_micropython` checks at startup that ModemManager is not running and terminates otherwise.
+  Fix: `sudo systemctl disable --now ModemManager`.
+  For details see `util_modem_manager.py
+  <https://github.com/octoprobe/octoprobe/blob/main/src/octoprobe/util_modem_manager.py>`_.
 
 * multiprocessing
   

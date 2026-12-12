@@ -14,6 +14,7 @@ from git_cached_repo.git_cached_repo import (
     GitMetadata,
     log_git_describe,
 )
+from octoprobe import util_modem_manager
 from octoprobe.octoprobe import CtxTestRun
 from octoprobe.usb_tentacle.usb_tentacle import UsbTentacles
 from octoprobe.util_baseclasses import (
@@ -368,6 +369,7 @@ class TestRunner:
         self.report_testgroup.result_context.set_git_ref(tag=tag, git_ref=git_ref)
 
     def init(self) -> None:
+        util_modem_manager.assert_not_running()
         journalctl = JournalctlObserver(
             logfile=self.args.directory_results / "journalctl.txt",
             debug_skip_usb_error=self.args.debug_skip_usb_error,
