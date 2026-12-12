@@ -1,5 +1,14 @@
 # MCP (Model Context Protocol) server for testbed_micropython.
 
+The MCP server does NOT expose tools. It only provides the instructions and the skills.
+All actions are done by the agent calling the `mpmcp` cli (see [cli.py](cli.py)):
+
+* Every call runs the current python code. A long running MCP server would still run the old code after the code has been changed.
+* Every command prints one JSON envelope `{"ok": ..., "result": ..., "error": ...}` to stdout.
+* `mpmcp schema` prints the parameters of all commands as JSON Schema.
+* `~/mpmcp_results/mpmcp.lock` prevents mpmcp commands from running in parallel.
+* The server inserts the absolute path of `mpmcp` (same venv as the server) into the instructions.
+
 Filename: `.mcp.json`
 
 ```json

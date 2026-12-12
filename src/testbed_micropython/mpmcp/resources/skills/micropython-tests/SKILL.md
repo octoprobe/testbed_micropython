@@ -22,7 +22,7 @@ Use this skill when:
 
 ## Instructions
 
-1. mpmcp highlevel_build_flash. In the response you will get <dut_usb_serial_port>. Example: `/dev/ttyACM2`.
+1. mpmcp highlevel-build-flash. In the response you will get <dut_usb_serial_port>. Example: `/dev/ttyACM2`.
 2. `cd micropython/tests`
 3. Run the tests using `run-tests.py --jobs=1 --trace-output --test-dirs=extmod_hardware --result-dir=... --test-instance=port:<dut_usb_serial_port>`
 

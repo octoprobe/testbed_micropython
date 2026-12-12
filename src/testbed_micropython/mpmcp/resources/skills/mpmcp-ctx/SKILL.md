@@ -1,24 +1,24 @@
 ---
 name: mpmcp-ctx
 description: >-
-  How to use the mpmcp 'ctx_*' tools which call the steps of octoprobe 'CtxTestRun' (setup infra, prepare DUT, flash, power on, teardown) on a tentacle.
+  How to use the 'mpmcp ctx-*' commands which call the steps of octoprobe 'CtxTestRun' (setup infra, prepare DUT, flash, power on, teardown) on a tentacle.
 ---
 
-# Step through a test run: The 'ctx_*' tools
+# Step through a test run: The 'mpmcp ctx-*' commands
 
 ## Overview
 
 When `mptest` runs a test, it calls the methods of octoprobe `CtxTestRun` for every tentacle.
-The 'ctx_*' tools call these methods one by one. This allows to reproduce and debug every step of a test run.
+The 'mpmcp ctx-*' commands call these methods one by one. This allows to reproduce and debug every step of a test run.
 
-| Tool | What it does |
+| Command | What it does |
 |---|---|
-| `ctx_function_setup_infra` | Power on PICO_INFRA, verify the hardware version, power off the DUT and open all relays. |
-| `ctx_function_prepare_dut` | Close the mpremote connection to the DUT and power off the DUT. |
-| `ctx_function_setup_dut_flash` | Flash the firmware to the DUT. |
-| `ctx_function_setup_infa_and_dut` | Same as `ctx_function_setup_infra`, `ctx_function_prepare_dut` and `ctx_function_setup_dut_flash`. |
-| `ctx_function_setup_dut_on_and_mpremote` | Power on the DUT (if no serial port is visible) and connect mpremote to it. |
-| `ctx_function_teardown` | Power off the DUT, switch off the error LED and open all relays. |
+| `mpmcp ctx-function-setup-infra` | Power on PICO_INFRA, verify the hardware version, power off the DUT and open all relays. |
+| `mpmcp ctx-function-prepare-dut` | Close the mpremote connection to the DUT and power off the DUT. |
+| `mpmcp ctx-function-setup-dut-flash` | Flash the firmware to the DUT. |
+| `mpmcp ctx-function-setup-infa-and-dut` | Same as `mpmcp ctx-function-setup-infra`, `mpmcp ctx-function-prepare-dut` and `mpmcp ctx-function-setup-dut-flash`. |
+| `mpmcp ctx-function-setup-dut-on-and-mpremote` | Power on the DUT (if no serial port is visible) and connect mpremote to it. |
+| `mpmcp ctx-function-teardown` | Power off the DUT, switch off the error LED and open all relays. |
 
 ## When to use this skill
 
@@ -27,39 +27,41 @@ Use this skill when:
 - The user wants to debug the steps of a test run, for example because flashing or powering up a DUT fails in `mptest`.
 - The user explicitly asks for one of these steps.
 
-To simply build and flash a firmware: Use 'highlevel_build_flash' or 'mediumlevel_flash' instead.
+To simply build and flash a firmware: Use 'mpmcp highlevel-build-flash' or 'mpmcp mediumlevel-flash' instead.
 
 ## Sequence
 
 `mptest` calls the steps in this order:
 
-1. `ctx_function_setup_infra`
-2. `ctx_function_prepare_dut`
-3. `ctx_function_setup_dut_flash`
-4. `ctx_function_setup_dut_on_and_mpremote`
+1. `mpmcp ctx-function-setup-infra`
+2. `mpmcp ctx-function-prepare-dut`
+3. `mpmcp ctx-function-setup-dut-flash`
+4. `mpmcp ctx-function-setup-dut-on-and-mpremote`
 5. ... the test is run ...
-6. `ctx_function_teardown`
+6. `mpmcp ctx-function-teardown`
 
 ## Parameters
 
-All tools have these parameters:
+All commands have these parameters:
 
-- `serial`: The tentacle to apply to. Short or long form ('4721' or 'e4641448133b-4721').
-- `log_folder`: The directory to store the logfile.
+- `--serial`: The tentacle to apply to. Short or long form ('4721' or 'e4641448133b-4721').
+- `--log-folder`: The directory to store the logfile.
 
-`ctx_function_setup_dut_flash` and `ctx_function_setup_infa_and_dut` flash a firmware and have an additional parameter:
+`mpmcp ctx-function-setup-dut-flash` and `mpmcp ctx-function-setup-infa-and-dut` flash a firmware and have additional parameters:
 
-- `board_variant`: The firmware is the one which has been built by 'highlevel_build_flash'.
-  `log_folder` and `board_variant` MUST be the same as used by 'highlevel_build_flash'.
+- `--board-variant`: The firmware is the one which has been built by 'mpmcp highlevel-build-flash'.
+  `--log-folder` and `--board-variant` MUST be the same as used by 'mpmcp highlevel-build-flash'.
   The flash logfiles are stored in `<log_folder>/flash/<tentacle_label>/`.
-- `force_flash` (default true): Always flash.
-  `force_flash=false`: Flash only if the installed firmware differs. This is the path `mptest` takes in the test subprocess after the firmware has been flashed once.
+- `--force-flash` (default): Always flash.
+  `--no-force-flash`: Flash only if the installed firmware differs. This is the path `mptest` takes in the test subprocess after the firmware has been flashed once.
 
-`ctx_function_setup_dut_on_and_mpremote` reads the firmware version via mpremote to verify REPL access (see the logfile).
+`mpmcp ctx-function-setup-dut-on-and-mpremote` reads the firmware version via mpremote to verify REPL access (see the logfile).
 
 ## Instructions
 
-- Every call is independent: The tentacles are instantiated and PICO_INFRA is connected on every call. The mpremote connection to the DUT is closed at the end of every call. So `ctx_function_setup_dut_on_and_mpremote` leaves the DUT powered on.
-- The response contains `tentacle`: The label of the tentacle the step has been applied to.
-- You must stop processing if `"outcome_success": false`!
-- These tools do not return `dut_serial_port`: Call 'highlevel_list_tentacles' to get the fresh value.
+- Example: `mpmcp ctx-function-setup-dut-flash --serial 4721 --log-folder <log_folder> --no-force-flash`
+
+- Every call is independent: The tentacles are instantiated and PICO_INFRA is connected on every call. The mpremote connection to the DUT is closed at the end of every call. So `mpmcp ctx-function-setup-dut-on-and-mpremote` leaves the DUT powered on.
+- The `result` contains `tentacle`: The label of the tentacle the step has been applied to.
+- You must stop processing if `"ok": false`!
+- These commands do not return `dut_serial_port`: Call 'mpmcp highlevel-list-tentacles' to get the fresh value.
