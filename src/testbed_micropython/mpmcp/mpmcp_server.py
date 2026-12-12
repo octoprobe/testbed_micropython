@@ -164,7 +164,7 @@ def highlevel_build_flash(
 
 @mcp.tool()
 def ctx_function_setup_infra(
-    serials: list[str] | None = None,
+    serial: str,
     log_folder: pathlib.Path = util_mcp_constants.DIRECTORY_MPMCP_LOGS,
 ) -> util_mcp_tentacles.McpCtxResult:
     """
@@ -172,17 +172,16 @@ def ctx_function_setup_infra(
 
     This corresponds to 'mpmcp ctx-function-setup-infra'.
 
-    serials: Apply only to these tentacles. Might be short or long form ('4721' or 'e4641448133b-4721').
-      None: Apply to ALL connected tentacles!
+    serial: The serial number of the tentacle. Might be short or long form ('4721' or 'e4641448133b-4721').
     log_folder: The directory to store the logfile.
     """
     with _tool_errors(), util_mcp_logging.mcp_log_folder(log_folder=log_folder):
-        return util_mcp_tentacles.mcp_ctx_function_setup_infra(serials=serials)
+        return util_mcp_tentacles.mcp_ctx_function_setup_infra(serial=serial)
 
 
 @mcp.tool()
 def ctx_function_prepare_dut(
-    serials: list[str] | None = None,
+    serial: str,
     log_folder: pathlib.Path = util_mcp_constants.DIRECTORY_MPMCP_LOGS,
 ) -> util_mcp_tentacles.McpCtxResult:
     """
@@ -190,19 +189,19 @@ def ctx_function_prepare_dut(
 
     This corresponds to 'mpmcp ctx-function-prepare-dut'.
 
-    serials: Apply only to these tentacles. Might be short or long form ('4721' or 'e4641448133b-4721').
-      None: Apply to ALL connected tentacles!
+    serial: The serial number of the tentacle. Might be short or long form ('4721' or 'e4641448133b-4721').
     log_folder: The directory to store the logfile.
     """
     with _tool_errors(), util_mcp_logging.mcp_log_folder(log_folder=log_folder):
-        return util_mcp_tentacles.mcp_ctx_function_prepare_dut(serials=serials)
+        return util_mcp_tentacles.mcp_ctx_function_prepare_dut(serial=serial)
 
 
 @mcp.tool()
 def ctx_function_setup_infa_and_dut(
-    serials: list[str] | None = None,
+    serial: str,
     log_folder: pathlib.Path = util_mcp_constants.DIRECTORY_MPMCP_LOGS,
     board_variant: str = "",
+    force_flash: bool = True,
 ) -> util_mcp_tentacles.McpCtxResult:
     """
     octoprobe 'CtxTestRun.function_setup_infa_and_dut()': Same as 'ctx_function_setup_infra', 'ctx_function_prepare_dut' and 'ctx_function_setup_dut_flash'.
@@ -210,24 +209,26 @@ def ctx_function_setup_infa_and_dut(
 
     This corresponds to 'mpmcp ctx-function-setup-infa-and-dut'.
 
-    serials: Apply only to these tentacles. Might be short or long form ('4721' or 'e4641448133b-4721').
-      None: Apply to ALL connected tentacles!
+    serial: The serial number of the tentacle. Might be short or long form ('4721' or 'e4641448133b-4721').
     log_folder: The directory where 'highlevel_build_flash' stored the firmware. The logfiles are stored here too.
     board_variant: Must match the 'board_variant' used by 'highlevel_build_flash'.
+    force_flash: True: Always flash. False: Flash only if the installed firmware differs (as 'mptest' does).
     """
     with _tool_errors(), util_mcp_logging.mcp_log_folder(log_folder=log_folder):
         return util_mcp_tentacles.mcp_ctx_function_setup_infa_and_dut(
-            serials=serials,
+            serial=serial,
             log_folder=log_folder,
             board_variant=board_variant,
+            force_flash=force_flash,
         )
 
 
 @mcp.tool()
 def ctx_function_setup_dut_flash(
-    serials: list[str] | None = None,
+    serial: str,
     log_folder: pathlib.Path = util_mcp_constants.DIRECTORY_MPMCP_LOGS,
     board_variant: str = "",
+    force_flash: bool = True,
 ) -> util_mcp_tentacles.McpCtxResult:
     """
     octoprobe 'CtxTestRun.function_setup_dut_flash()': Flash the firmware to the DUT.
@@ -235,42 +236,43 @@ def ctx_function_setup_dut_flash(
 
     This corresponds to 'mpmcp ctx-function-setup-dut-flash'.
 
-    serials: Apply only to these tentacles. Might be short or long form ('4721' or 'e4641448133b-4721').
-      None: Apply to ALL connected tentacles!
+    serial: The serial number of the tentacle. Might be short or long form ('4721' or 'e4641448133b-4721').
     log_folder: The directory where 'highlevel_build_flash' stored the firmware. The logfiles are stored here too.
     board_variant: Must match the 'board_variant' used by 'highlevel_build_flash'.
+    force_flash: True: Always flash. False: Flash only if the installed firmware differs (as 'mptest' does).
     """
     with _tool_errors(), util_mcp_logging.mcp_log_folder(log_folder=log_folder):
         return util_mcp_tentacles.mcp_ctx_function_setup_dut_flash(
-            serials=serials,
+            serial=serial,
             log_folder=log_folder,
             board_variant=board_variant,
+            force_flash=force_flash,
         )
 
 
 @mcp.tool()
 def ctx_function_setup_dut_on_and_mpremote(
-    serials: list[str] | None = None,
+    serial: str,
     log_folder: pathlib.Path = util_mcp_constants.DIRECTORY_MPMCP_LOGS,
 ) -> util_mcp_tentacles.McpCtxResult:
     """
     octoprobe 'CtxTestRun.function_setup_dut_on_and_mpremote()': Power on the DUT (if no serial port is visible) and connect mpremote to it.
+    Then the firmware version is read via mpremote to verify REPL access.
 
     This corresponds to 'mpmcp ctx-function-setup-dut-on-and-mpremote'.
 
-    serials: Apply only to these tentacles. Might be short or long form ('4721' or 'e4641448133b-4721').
-      None: Apply to ALL connected tentacles!
+    serial: The serial number of the tentacle. Might be short or long form ('4721' or 'e4641448133b-4721').
     log_folder: The directory to store the logfile.
     """
     with _tool_errors(), util_mcp_logging.mcp_log_folder(log_folder=log_folder):
         return util_mcp_tentacles.mcp_ctx_function_setup_dut_on_and_mpremote(
-            serials=serials
+            serial=serial
         )
 
 
 @mcp.tool()
 def ctx_function_teardown(
-    serials: list[str] | None = None,
+    serial: str,
     log_folder: pathlib.Path = util_mcp_constants.DIRECTORY_MPMCP_LOGS,
 ) -> util_mcp_tentacles.McpCtxResult:
     """
@@ -278,12 +280,11 @@ def ctx_function_teardown(
 
     This corresponds to 'mpmcp ctx-function-teardown'.
 
-    serials: Apply only to these tentacles. Might be short or long form ('4721' or 'e4641448133b-4721').
-      None: Apply to ALL connected tentacles!
+    serial: The serial number of the tentacle. Might be short or long form ('4721' or 'e4641448133b-4721').
     log_folder: The directory to store the logfile.
     """
     with _tool_errors(), util_mcp_logging.mcp_log_folder(log_folder=log_folder):
-        return util_mcp_tentacles.mcp_ctx_function_teardown(serials=serials)
+        return util_mcp_tentacles.mcp_ctx_function_teardown(serial=serial)
 
 
 def main() -> None:
