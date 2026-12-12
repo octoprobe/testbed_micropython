@@ -666,6 +666,9 @@ See: https://docs.waveshare.com/ESP32-P4-WIFI6-DB
 See: https://docs.waveshare.com/assets/images/ESP32-P4-WIFI6-DB-details-inter-bf65f5316f0b173d1344f9ab9da78ec3.webp
 See: https://github.com/waveshareteam/ESP32-P4-WIFI6-DB/raw/main/hardware/ESP32-P4-WIFI6-DB.pdf
 
+C5 wireless coprocessor:
+  * https://github.com/waveshareteam/ESP32-P4-WIFI6-DB/blob/main/firmware/ESP32-C5/esp32-c5-slave-260623.bin
+
 Connections
 
 * Board ESP32-P4 USB <=> Tentacle USB
