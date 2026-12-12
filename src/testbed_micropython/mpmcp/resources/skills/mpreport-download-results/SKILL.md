@@ -54,13 +54,10 @@ A published testrun does not change, so there is no need to download it again.
 TESTRUN=github_selfhosted_testrun_860
 TARGET=./mpmcp_results/reports/${TESTRUN}
 mkdir -p ${TARGET}
-curl --insecure -fL -o ${TARGET}/${TESTRUN}.tgz https://reports.octoprobe.org/${TESTRUN}/${TESTRUN}.tgz
+curl -fL -o ${TARGET}/${TESTRUN}.tgz https://reports.octoprobe.org/${TESTRUN}/${TESTRUN}.tgz
 tar -xzf ${TARGET}/${TESTRUN}.tgz -C ${TARGET}
 rm ${TARGET}/${TESTRUN}.tgz
 ```
-
-* Ignore the TLS certificate: always pass `--insecure` (short `-k`) to `curl`.
-  reports.octoprobe.org does not send the intermediate certificate, so without `--insecure` `curl` fails with `curl: (60) SSL certificate ... unable to get local issuer certificate`.
 
 * Quote paths: directory names contain characters like `@` and `,`.
 * If `curl` fails (for example HTTP 404), report the failing URL to the user and stop. Do not guess other URLs.
