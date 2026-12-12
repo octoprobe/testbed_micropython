@@ -870,6 +870,10 @@ See: https://docs.micropython.org/en/latest/pyboard/quickref.html
 
 Connections
 
+* Fast Power slew rate to make repl connections unstable
+  * Tentacle v0.6, v0.7: unsolder C217/1uF, R150 between 5V and GND
+    * Still unstable!
+
 * Bootmode
   * Board BOOT0 <=> Tentacle Relay 1b
   * Tentacle Relay 1a <=> Board +3V3

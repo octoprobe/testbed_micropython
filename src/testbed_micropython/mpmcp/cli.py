@@ -402,7 +402,7 @@ def _type_schema(annotation: typing.Any) -> dict[str, typing.Any]:
     origin = typing.get_origin(annotation)
     args = typing.get_args(annotation)
     if origin in (typing.Union, types.UnionType):
-        not_none = [a for a in args if a is not type(None)]
+        not_none = [a for a in args if not isinstance(a, type(None))]
         assert len(not_none) == 1, annotation
         return _type_schema(not_none[0])
     if origin is list:
@@ -433,28 +433,28 @@ def _param_schema(
         infos = [e for e in extras if isinstance(e, typer.models.ParameterInfo)]
         info = infos[0] if infos else None
 
-    schema = _type_schema(annotation)
+    _schema = _type_schema(annotation)
     if info is not None and info.help:
-        schema["description"] = info.help
+        _schema["description"] = info.help
 
     flag = "--" + name.replace("_", "-")
     if isinstance(info, typer.models.ArgumentInfo):
-        schema["cli"] = f"[{name.upper()}]"
-    elif schema["type"] == "boolean":
-        schema["cli"] = f"{flag}/--no-{flag[2:]}"
-    elif schema["type"] == "array":
-        schema["cli"] = f"{flag} VALUE [{flag} VALUE ...]"
+        _schema["cli"] = f"[{name.upper()}]"
+    elif _schema["type"] == "boolean":
+        _schema["cli"] = f"{flag}/--no-{flag[2:]}"
+    elif _schema["type"] == "array":
+        _schema["cli"] = f"{flag} VALUE [{flag} VALUE ...]"
     else:
-        schema["cli"] = f"{flag} VALUE"
+        _schema["cli"] = f"{flag} VALUE"
     if info is not None and isinstance(info.envvar, str):
-        schema["envvar"] = info.envvar
+        _schema["envvar"] = info.envvar
 
     required = default is inspect.Parameter.empty
     if not required and default is not None:
-        schema["default"] = (
+        _schema["default"] = (
             str(default) if isinstance(default, pathlib.Path) else default
         )
-    return schema, required
+    return _schema, required
 
 
 def _command_schema(
