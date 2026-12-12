@@ -1,7 +1,7 @@
 ---
 name: mpmcp-ctx
 description: >-
-  How to use the mpmcp 'ctx_*' tools which call the steps of octoprobe 'CtxTestRun' (setup infra, prepare DUT, flash, power on, teardown) on one, several or all tentacles.
+  How to use the mpmcp 'ctx_*' tools which call the steps of octoprobe 'CtxTestRun' (setup infra, prepare DUT, flash, power on, teardown) on a tentacle.
 ---
 
 # Step through a test run: The 'ctx_*' tools
@@ -44,8 +44,7 @@ To simply build and flash a firmware: Use 'highlevel_build_flash' or 'mediumleve
 
 All tools have these parameters:
 
-- `serials`: The tentacles to apply to. Short or long form ('4721' or 'e4641448133b-4721').
-  If not given: ALL connected tentacles!
+- `serial`: The tentacle to apply to. Short or long form ('4721' or 'e4641448133b-4721').
 - `log_folder`: The directory to store the logfile.
 
 `ctx_function_setup_dut_flash` and `ctx_function_setup_infa_and_dut` flash a firmware and have an additional parameter:
@@ -53,11 +52,14 @@ All tools have these parameters:
 - `board_variant`: The firmware is the one which has been built by 'highlevel_build_flash'.
   `log_folder` and `board_variant` MUST be the same as used by 'highlevel_build_flash'.
   The flash logfiles are stored in `<log_folder>/flash/<tentacle_label>/`.
+- `force_flash` (default true): Always flash.
+  `force_flash=false`: Flash only if the installed firmware differs. This is the path `mptest` takes in the test subprocess after the firmware has been flashed once.
+
+`ctx_function_setup_dut_on_and_mpremote` reads the firmware version via mpremote to verify REPL access (see the logfile).
 
 ## Instructions
 
-- Always pass `serials` unless the user explicitly wants ALL tentacles.
 - Every call is independent: The tentacles are instantiated and PICO_INFRA is connected on every call. The mpremote connection to the DUT is closed at the end of every call. So `ctx_function_setup_dut_on_and_mpremote` leaves the DUT powered on.
-- The response contains `tentacles`: The labels of the tentacles the step has been applied to.
+- The response contains `tentacle`: The label of the tentacle the step has been applied to.
 - You must stop processing if `"outcome_success": false`!
 - These tools do not return `dut_serial_port`: Call 'highlevel_list_tentacles' to get the fresh value.

@@ -155,3 +155,7 @@ class TentacleMicropython(TentacleBase):
 
     def free_resources(self) -> None:
         self.infra.mp_remote_close()
+        # mpremote opens the serial port 'exclusive': If not closed, the DUT
+        # tty may not be opened again by another process (or mpmcp call).
+        if self._dut is not None:
+            self._dut.mp_remote_close()
