@@ -195,18 +195,20 @@ class ReportRenderer:
         """
         fragment = tags.div(cls="octoprobe-detail-report-include")
         with fragment:
-            # 'id="details"': styled by 'octoprobe_detail_report.html'.
-            with tags.details(id="details"):
-                tags.summary("Details")
-                self._render_header(action_url=action_url)
-                # The tentacles used as a reference, for example in multitests.
-                # Example: ['5f2c-RPI_PICO_W']
-                references = sorted(
-                    {g.tentacle_reference for g in self.data.testgroups} - {""}
-                )
-                if len(references) > 0:
-                    tags.p(f"Reference: {', '.join(references)}")
-            # On the same level as 'Details'.
+            # The 'id's: styled by 'octoprobe_detail_report.html'.
+            with tags.details(id="links"):
+                tags.summary("Links")
+                with tags.ul():
+                    self._render_links(action_url=action_url)
+            with tags.details(id="testrun"):
+                tags.summary("Testrun")
+                with tags.ul():
+                    self._render_testrun()
+            with tags.details(id="git_repo"):
+                tags.summary("Git repo")
+                with tags.ul():
+                    self._render_git_repo()
+            # On the same level as 'Links', 'Testrun' and 'Git repo'.
             self._render_testgroups_error()
         return fragment
 
@@ -367,42 +369,57 @@ class ReportRenderer:
                             )
 
     def _render_header(self, action_url: str | None) -> None:
+        with tags.ul():
+            self._render_links(action_url=action_url)
+            self._render_testrun()
+            self._render_git_repo()
+
+    def _render_links(self, action_url: str | None) -> None:
+        children: list[tags.html_tag | str] = [
+            link(
+                label="PR Report",
+                href=f"./{util_constants.FILENAME_OCTOPROBE_PR_REPORT_STEM}.html",
+            ),
+            ", ",
+            link(label="Logdirectory", href="."),
+            ", ",
+            link(label="Logoutput", href=f"./{util_logging.LOGFILENAME_HACK}"),
+        ]
+        if action_url:
+            children += [", ", link(label="Github Action", href=action_url)]
+        _li(*children)
+
+    def _render_testrun(self) -> None:
         data = self.data
         rc = data.result_context
-        with tags.ul():
-            if rc.error:
-                _li(tags.strong(f"Error: {rc.error}"))
-            with _li(f"Trigger: {rc.trigger}"):
-                if action_url:
-                    text(" ")
-                    link(label="Github Action", href=action_url)
-            _li(f"Testbed: {rc.testbed_instance} {rc.testbed_name}")
-            _li(f"Start - End: {rc.time_start} - {rc.time_end}")
-            _li(f"Duration: {rc.time_duration_text} {data.duration_per_test_text}")
-            if data.xfail_file:
-                _li(f"XFail: {data.xfail_file.filename.name}")
-            _li(
-                link(
-                    label="PR Report",
-                    href=f"./{util_constants.FILENAME_OCTOPROBE_PR_REPORT_STEM}.html",
-                ),
-                ", ",
-                link(label="Logdirectory", href="."),
-                ", ",
-                link(label="Logoutput", href=f"./{util_logging.LOGFILENAME_HACK}"),
-            )
-            if rc.pr_link:
-                _li("PR: ", self._link_fixed(rc.pr_link))
-            self._render_repo(
-                label="Repo Firmware",
-                ref=rc.ref_firmware2,
-                metadata=rc.ref_firmware_metadata,
-            )
-            self._render_repo(
-                label="Repo Tests",
-                ref=rc.ref_tests2,
-                metadata=rc.ref_tests_metadata,
-            )
+        if rc.error:
+            _li(tags.strong(f"Error: {rc.error}"))
+        _li(f"Trigger: {rc.trigger}")
+        _li(f"Testbed: {rc.testbed_instance} {rc.testbed_name}")
+        _li(f"Start - End: {rc.time_start} - {rc.time_end}")
+        _li(f"Duration: {rc.time_duration_text} {data.duration_per_test_text}")
+        if data.xfail_file:
+            _li(f"XFail: {data.xfail_file.filename.name}")
+        # The tentacles used as a reference, for example in multitests.
+        # Example: ['5f2c-RPI_PICO_W']
+        references = sorted({g.tentacle_reference for g in data.testgroups} - {""})
+        if len(references) > 0:
+            _li(f"Reference: {', '.join(references)}")
+
+    def _render_git_repo(self) -> None:
+        rc = self.data.result_context
+        if rc.pr_link:
+            _li("PR: ", self._link_fixed(rc.pr_link))
+        self._render_repo(
+            label="Repo Firmware",
+            ref=rc.ref_firmware2,
+            metadata=rc.ref_firmware_metadata,
+        )
+        self._render_repo(
+            label="Repo Tests",
+            ref=rc.ref_tests2,
+            metadata=rc.ref_tests_metadata,
+        )
 
     def _render_repo(
         self,
