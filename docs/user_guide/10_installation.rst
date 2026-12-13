@@ -127,8 +127,8 @@ Now `op install` will instruct you to:
 
     echo 'PATH=$HOME/octoprobe_downloads/binaries/x86_64:$PATH' >> ~/.profile
     sudo cp /home/maerki/work_octoprobe_octoprobe/src/octoprobe/udev/*.rules /etc/udev/rules.d
-    sudo sudo udevadm control --reload-rules
-    sudo sudo udevadm trigger
+    sudo udevadm control --reload-rules
+    sudo udevadm trigger
 
 These commands may help for debugging udev rules:
 
