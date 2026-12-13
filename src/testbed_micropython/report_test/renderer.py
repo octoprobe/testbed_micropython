@@ -206,6 +206,9 @@ class ReportRenderer:
                     columns=_COLUMNS_GROUPS + _COLUMNS_TESTS,
                     link_detail_filter=True,
                 )
+            with tags.details(id="pr_report", cls="section"):
+                tags.summary("PR Report")
+                self._render_pr_report_section()
             with tags.details(id="testrun", cls="section"):
                 tags.summary("Testrun")
                 with tags.ul():
@@ -214,7 +217,7 @@ class ReportRenderer:
                 tags.summary("Git repo")
                 with tags.ul():
                     self._render_git_repo()
-            # On the same level as 'Links', 'Summary', 'Testrun' and 'Git repo'.
+            # On the same level as the sections above.
             self._render_testgroups_error()
         return fragment
 
@@ -308,8 +311,27 @@ class ReportRenderer:
             )
         return doc
 
-    def _render_pr_table(self, *, pr_table: PrTable, url_details_report: str) -> None:
+    def _render_pr_report_section(self) -> None:
         """
+        The section 'PR Report' in 'octoprobe_detail_report.html'.
+        Only what is not already in the other sections.
+        """
+        data = self.data
+        self._render_pr_table(
+            pr_table=PrTable.factory(testgroups=data.testgroups),
+            url_details_report=None,
+        )
+
+    def _render_pr_table(
+        self,
+        *,
+        pr_table: PrTable,
+        url_details_report: str | None,
+    ) -> None:
+        """
+        url_details_report: None if rendered in the detail report itself:
+          The links then filter this page.
+
         Rows: mcu and tentacle
         Columns: FUT
         Cell: The icon over all runs of all testgroups of this FUT,
@@ -367,11 +389,20 @@ class ReportRenderer:
                                     "outcome": icon.term,
                                 }
                             )
-                            href = f"{url_details_report}?{params}"
+                            if url_details_report is None:
+                                tags.td(
+                                    tags.a(
+                                        icon.icon,
+                                        href=f"?{params}",
+                                        title=cell.text,
+                                        cls="icon-link",
+                                    )
+                                )
+                                continue
                             tags.td(
                                 link(
                                     label=icon.icon,
-                                    href=href,
+                                    href=f"{url_details_report}?{params}",
                                     title=cell.text,
                                     cls="icon-link",
                                 )
