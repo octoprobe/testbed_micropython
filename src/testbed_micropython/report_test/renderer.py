@@ -195,14 +195,18 @@ class ReportRenderer:
         """
         fragment = tags.div(cls="octoprobe-detail-report-include")
         with fragment:
-            self._render_header(action_url=action_url)
-            # The tentacles used as a reference, for example in multitests.
-            # Example: ['5f2c-RPI_PICO_W']
-            references = sorted(
-                {g.tentacle_reference for g in self.data.testgroups} - {""}
-            )
-            if len(references) > 0:
-                tags.p(f"Reference: {', '.join(references)}")
+            # 'id="details"': styled by 'octoprobe_detail_report.html'.
+            with tags.details(id="details"):
+                tags.summary("Details")
+                self._render_header(action_url=action_url)
+                # The tentacles used as a reference, for example in multitests.
+                # Example: ['5f2c-RPI_PICO_W']
+                references = sorted(
+                    {g.tentacle_reference for g in self.data.testgroups} - {""}
+                )
+                if len(references) > 0:
+                    tags.p(f"Reference: {', '.join(references)}")
+            # On the same level as 'Details'.
             self._render_testgroups_error()
         return fragment
 
@@ -564,7 +568,8 @@ class ReportRenderer:
 
     def _render_testgroups_error(self) -> None:
         self._render_testgroups(
-            title="Testgroups errors - ignored and retried",
+            title="Testgroup errors - ignored and retried",
+            details_id="testgroup_errors",
             column_msg="Error",
             icon=Outcome.RUN_ERROR,
             testgroups=[(g, g.msg_error) for g in self.data.testgroups_error_ordered],
@@ -577,15 +582,17 @@ class ReportRenderer:
         column_msg: str,
         icon: Outcome | None,
         testgroups: list[tuple[ResultTestGroup, str]],
+        details_id: str | None = None,
     ) -> None:
         """
         icon: If not None, every line starts with this icon.
+        details_id: If not None, the id of the <details>, for example to be styled.
         """
         rc = self.data.result_context
 
         rows = [(testgroup, msg) for testgroup, msg in testgroups if msg]
 
-        with tags.details():
+        with tags.details(**({"id": details_id} if details_id is not None else {})):
             tags.summary(title)
             with tags.table():
                 with tags.thead(), tags.tr():
