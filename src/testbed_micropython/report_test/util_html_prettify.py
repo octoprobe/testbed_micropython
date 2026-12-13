@@ -39,14 +39,14 @@ def prettify(
             link.attrs.pop("rel", None)
         for tag in soup.find_all("strong"):
             # <strong>
-            #   <a href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@1133-TEENSY40,c/logger_20_info.log">
+            #   <a href="http://localhost:8000/Label selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@1133-TEENSY40,c/logger_20_info.log">
             #     FAIL
             #   </a>
             # </strong>
             tag.unwrap()
         for tag in soup.find_all("em"):
             # <em>
-            #   <a href="http://localhost:8000/Label testdata_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@3c2a-ARDUINO_NANO_33,a/logger_20_info.log">
+            #   <a href="http://localhost:8000/Label selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@3c2a-ARDUINO_NANO_33,a/logger_20_info.log">
             #     skip
             #   </a>
             # </em>

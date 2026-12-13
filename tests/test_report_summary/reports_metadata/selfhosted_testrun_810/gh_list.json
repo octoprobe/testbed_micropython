@@ -1,0 +1,12 @@
+{
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-11-04T03:52:28Z",
+    "event": "workflow_dispatch",
+    "name": "selfhosted_testrun",
+    "number": 810,
+    "startedAt": "2026-11-04T03:52:28Z",
+    "status": "completed",
+    "updatedAt": "2026-11-04T07:40:19Z",
+    "url": "https://github.com/octoprobe/testbed_micropython/actions/runs/41769760932"
+}
