@@ -195,22 +195,22 @@ class ReportRenderer:
         """
         fragment = tags.div(cls="octoprobe-detail-report-include")
         with fragment:
-            # The 'id's: styled by 'octoprobe_detail_report.html'.
-            with tags.details(id="links"):
+            # 'cls="section"': styled by 'octoprobe_detail_report.html'.
+            with tags.details(id="links", cls="section"):
                 tags.summary("Links")
                 with tags.ul():
                     self._render_links(action_url=action_url)
-            with tags.details(id="summary"):
+            with tags.details(id="summary", cls="section"):
                 tags.summary("Summary")
                 self._render_summary(
                     columns=_COLUMNS_GROUPS + _COLUMNS_TESTS,
                     link_detail_filter=True,
                 )
-            with tags.details(id="testrun"):
+            with tags.details(id="testrun", cls="section"):
                 tags.summary("Testrun")
                 with tags.ul():
                     self._render_testrun()
-            with tags.details(id="git_repo"):
+            with tags.details(id="git_repo", cls="section"):
                 tags.summary("Git repo")
                 with tags.ul():
                     self._render_git_repo()
@@ -543,7 +543,7 @@ class ReportRenderer:
             groups_fut = list(groups_fut_iter)
             outcomes_fut = [o for group in groups_fut for o in group.outcomes]
             with tags.details(id=util_constants.anchor_fut(fut=fut)):
-                with tags.summary(cls="fut"):
+                with tags.summary():
                     tags.strong(
                         icon_test_outcome(outcomes=outcomes_fut).html,
                         f" FUT: {fut or 'unknown'}",
@@ -559,7 +559,7 @@ class ReportRenderer:
         rc = data.result_context
 
         with tags.details(id=group.group_anchor):
-            with tags.summary(cls="testrunspec"):
+            with tags.summary():
                 tags.strong(
                     group.icon.html,
                     " Testrunspec: ",
@@ -631,13 +631,14 @@ class ReportRenderer:
     ) -> None:
         """
         icon: If not None, every line starts with this icon.
-        details_id: If not None, the id of the <details>, for example to be styled.
+        details_id: If not None, the id of the <details>: a section of 'octoprobe_detail_report.html'.
         """
         rc = self.data.result_context
 
         rows = [(testgroup, msg) for testgroup, msg in testgroups if msg]
 
-        with tags.details(**({"id": details_id} if details_id is not None else {})):
+        attrs = {} if details_id is None else {"id": details_id, "cls": "section"}
+        with tags.details(**attrs):
             tags.summary(title)
             with tags.table():
                 with tags.thead(), tags.tr():

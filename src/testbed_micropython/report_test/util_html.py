@@ -44,16 +44,6 @@ a.icon-link {
 th.rot90-cell {
   vertical-align: bottom;
 }
-summary {
-  cursor: pointer;
-}
-summary.fut {
-  font-size: 1.17em;
-  margin: 1em 0;
-}
-summary.testrunspec {
-  margin: 0.5em 0;
-}
 """
 
 HTML_SCRIPT_OPEN_DETAILS = """
