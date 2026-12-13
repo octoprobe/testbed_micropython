@@ -502,7 +502,7 @@ class ReportRenderer:
                 with tags.tr():
                     tags.th("FUT", rowspan=2)
                     tags.th("Testrunspec", rowspan=2)
-                    tags.th("Icon", rowspan=2)
+                    tags.th("Outcome", rowspan=2)
                     for column, colspan in util_dominate_table.iter_colums(
                         columns=header_columns, key=lambda c: c.line1
                     ):
