@@ -58,7 +58,6 @@ from ..testcollection.testrun_specs import (
     TestRunSpec,
 )
 from ..testrunspecs import (
-    run_flash_format,
     run_mpremote_tests,
     run_multinet,
     run_natmodtests,
@@ -106,7 +105,7 @@ _TESTRUN_SPECS = [
     # We probably had corrupt filesystems due to powerdrops
     # Now these problems have gone and we can uncommet flash format
     # 2026-04-29: Again, the filesystem of a rpi2 was corrupt.
-    run_flash_format.TESTRUNSPEC_RUN_FLASH_FORMAT,
+    # run_flash_format.TESTRUNSPEC_RUN_FLASH_FORMAT,
 ]
 DICT_TESTRUN_SPECS = DictTestRunSpecs.factory(testrun_specs=_TESTRUN_SPECS)
 
