@@ -7,6 +7,132 @@
       </li>
     </ul>
   </details>
+  <details id="summary">
+    <summary>Summary</summary>
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2">FUT</th>
+          <th rowspan="2">Testrunspec</th>
+          <th rowspan="2">Icon</th>
+          <th colspan="3">Groups</th>
+          <th colspan="4">Tests</th>
+        </tr>
+        <tr>
+          <th>run</th>
+          <th>skipped</th>
+          <th>retried</th>
+          <th>passed</th>
+          <th>skipped</th>
+          <th>xfailed</th>
+          <th>failed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="left" rowspan="4">Testing the mcu only (FUT_MCU_ONLY)</td>
+          <td class="left"><a href="https://github.com/micropython/micropython/pull/19824/tests/run-tests.py" rel="noopener" target="_blank" title="RUN-TESTS_STANDARD">run-tests.py</a></td>
+          <td><span title="failed: All tests failed.">❌</span></td>
+          <td>8</td>
+          <td></td>
+          <td></td>
+          <td>7463</td>
+          <td>1000</td>
+          <td></td>
+          <td>
+            <strong><a href="?testgroup=RUN-TESTS_STANDARD&amp;outcome=failed,flaky">6</a></strong>
+          </td>
+        </tr>
+        <tr>
+          <td class="left"><a href="https://github.com/micropython/micropython/pull/19824/tests/run-tests.py" rel="noopener" target="_blank" title="RUN-TESTS_STANDARD_VIA_MPY">run-tests.py --via-mpy</a></td>
+          <td><span title="error: Test test could not be executed. For example the flashing failed. There is NO test outcome.">🔴</span></td>
+          <td></td>
+          <td></td>
+          <td>1</td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td class="left"><a href="https://github.com/micropython/micropython/pull/19824/tests/run-perfbench.py" rel="noopener" target="_blank" title="RUN-PERFBENCH">run-perfbench.py</a></td>
+          <td><span title="passed: One or more tests passed.">✅</span></td>
+          <td>5</td>
+          <td></td>
+          <td></td>
+          <td>120</td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td class="left"><a href="https://github.com/micropython/micropython/pull/19824/tests/run-natmodtests.py" rel="noopener" target="_blank" title="RUN-NATMODTESTS">run-natmodtests.py</a></td>
+          <td><span title="passed: One or more tests passed.">✅</span></td>
+          <td>5</td>
+          <td></td>
+          <td></td>
+          <td>182</td>
+          <td>23</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td class="left">Testing external hardware as timer, i2c, uart. (FUT_EXTMOD_HARDWARE)</td>
+          <td class="left"><a href="https://github.com/micropython/micropython/pull/19824/tests/run-tests.py" rel="noopener" target="_blank" title="RUN-TESTS_EXTMOD_HARDWARE">run-tests.py --test-dirs=extmod_hardware</a></td>
+          <td><span title="failed: All tests failed.">❌</span></td>
+          <td>15</td>
+          <td></td>
+          <td></td>
+          <td>36</td>
+          <td>125</td>
+          <td></td>
+          <td>
+            <strong><a href="?testgroup=RUN-TESTS_EXTMOD_HARDWARE&amp;outcome=failed,flaky">34</a></strong>
+          </td>
+        </tr>
+        <tr>
+          <td class="left">Testing WLAN accesspoint and client (FUT_WLAN)</td>
+          <td class="left"><a href="https://github.com/micropython/micropython/pull/19824/tests/run-multitests.py" rel="noopener" target="_blank" title="RUN-MULTITESTS_MULTINET">run-multitests.py multi_net/*.py</a></td>
+          <td><span title="flaky: Some tests passed, others failed.">〜</span></td>
+          <td>6</td>
+          <td></td>
+          <td></td>
+          <td>231</td>
+          <td>14</td>
+          <td></td>
+          <td>
+            <strong><a href="?testgroup=RUN-MULTITESTS_MULTINET&amp;outcome=failed,flaky">1</a></strong>
+          </td>
+        </tr>
+        <tr>
+          <td class="left"></td>
+          <td class="left">RUN-FLASH_FORMAT</td>
+          <td><span title="passed: One or more tests passed.">✅</span></td>
+          <td>5</td>
+          <td></td>
+          <td></td>
+          <td>3</td>
+          <td>2</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td class="left"></td>
+          <td class="left">Total</td>
+          <td><span title="error: Test test could not be executed. For example the flashing failed. There is NO test outcome.">🔴</span></td>
+          <td>44</td>
+          <td></td>
+          <td>1</td>
+          <td>8035</td>
+          <td>1164</td>
+          <td></td>
+          <td>
+            <strong><a href="?outcome=failed,flaky">41</a></strong>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </details>
   <details id="testrun">
     <summary>Testrun</summary>
     <ul>
