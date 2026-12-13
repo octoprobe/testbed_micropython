@@ -45,16 +45,6 @@ a.icon-link {
 th.rot90-cell {
   vertical-align: bottom;
 }
-summary {
-  cursor: pointer;
-}
-summary.fut {
-  font-size: 1.17em;
-  margin: 1em 0;
-}
-summary.testrunspec {
-  margin: 0.5em 0;
-}
 </style>
     <script>
 // Open all <details> containing the anchor - the anchor would not be visible otherwise.
@@ -280,13 +270,13 @@ ed25ebe170 tests: Migrate complex skip logic to new &quot;requires:&quot; syntax
     </table>
     <h2>Failures</h2>
     <details id="anchor_fut_FUT_MCU_ONLY">
-      <summary class="fut">
+      <summary>
         <strong><span title="failed: All tests failed.">❌</span> FUT: FUT_MCU_ONLY - 6 failed</strong>
       </summary>
       <dl>
         <dd>
           <details id="anchor_testrunspec_RUN-TESTS_STANDARD">
-            <summary class="testrunspec">
+            <summary>
               <strong><span title="failed: All tests failed.">❌</span> Testrunspec: <a href="https://github.com/micropython/micropython/pull/19824/tests/run-tests.py" rel="noopener" target="_blank" title="RUN-TESTS_STANDARD">run-tests.py</a> - 6 failed</strong>
             </summary>
             <table>
@@ -372,13 +362,13 @@ ed25ebe170 tests: Migrate complex skip logic to new &quot;requires:&quot; syntax
       </dl>
     </details>
     <details id="anchor_fut_FUT_EXTMOD_HARDWARE">
-      <summary class="fut">
+      <summary>
         <strong><span title="failed: All tests failed.">❌</span> FUT: FUT_EXTMOD_HARDWARE - 34 failed</strong>
       </summary>
       <dl>
         <dd>
           <details id="anchor_testrunspec_RUN-TESTS_EXTMOD_HARDWARE">
-            <summary class="testrunspec">
+            <summary>
               <strong><span title="failed: All tests failed.">❌</span> Testrunspec: <a href="https://github.com/micropython/micropython/pull/19824/tests/run-tests.py" rel="noopener" target="_blank" title="RUN-TESTS_EXTMOD_HARDWARE">run-tests.py --test-dirs=extmod_hardware</a> - 34 failed</strong>
             </summary>
             <table>
@@ -593,13 +583,13 @@ ed25ebe170 tests: Migrate complex skip logic to new &quot;requires:&quot; syntax
       </dl>
     </details>
     <details id="anchor_fut_FUT_WLAN">
-      <summary class="fut">
+      <summary>
         <strong><span title="flaky: Some tests passed, others failed.">〜</span> FUT: FUT_WLAN - 1 failed</strong>
       </summary>
       <dl>
         <dd>
           <details id="anchor_testrunspec_RUN-MULTITESTS_MULTINET">
-            <summary class="testrunspec">
+            <summary>
               <strong><span title="flaky: Some tests passed, others failed.">〜</span> Testrunspec: <a href="https://github.com/micropython/micropython/pull/19824/tests/run-multitests.py" rel="noopener" target="_blank" title="RUN-MULTITESTS_MULTINET">run-multitests.py multi_net/*.py</a> - 1 failed</strong>
             </summary>
             <p>Reference: 5f2c-RPI_PICO_W</p>
@@ -647,7 +637,7 @@ ed25ebe170 tests: Migrate complex skip logic to new &quot;requires:&quot; syntax
         </dd>
       </dl>
     </details>
-    <details id="testgroup_errors">
+    <details class="section" id="testgroup_errors">
       <summary>Testgroup errors - ignored and retried</summary>
       <table>
         <thead>
