@@ -60,7 +60,9 @@ def _test_report_summary(directory_testcase: pathlib.Path) -> None:
         xfail_file=None,
     )
     renderer.write_xfail_template()
-    renderer.render(action_url=None)
+    renderer.render(
+        action_url="https://github.com/octoprobe/testbed_micropython/actions/runs/14647476492"
+    )
 
     for filename in filenames:
         util_html_prettify.prettify(filename_html=filename, remove_styles=False)

@@ -26,4 +26,4 @@ mpmcp_results/
 mpmcp_results_*.tgz
 tests/test_report_summary/reports_metadata/
 tests/test_report_summary/reports_webhook/
-tests/test_report_summary/reports/
+tests/test_report_summary/reports/*/octoprobe_detail_report.json.gz
