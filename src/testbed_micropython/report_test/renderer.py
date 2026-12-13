@@ -200,6 +200,12 @@ class ReportRenderer:
                 tags.summary("Links")
                 with tags.ul():
                     self._render_links(action_url=action_url)
+            with tags.details(id="summary"):
+                tags.summary("Summary")
+                self._render_summary(
+                    columns=_COLUMNS_GROUPS + _COLUMNS_TESTS,
+                    link_detail_filter=True,
+                )
             with tags.details(id="testrun"):
                 tags.summary("Testrun")
                 with tags.ul():
@@ -208,7 +214,7 @@ class ReportRenderer:
                 tags.summary("Git repo")
                 with tags.ul():
                     self._render_git_repo()
-            # On the same level as 'Links', 'Testrun' and 'Git repo'.
+            # On the same level as 'Links', 'Summary', 'Testrun' and 'Git repo'.
             self._render_testgroups_error()
         return fragment
 
@@ -243,7 +249,10 @@ class ReportRenderer:
             tags.h1(title)
             self._render_header(action_url=action_url)
             tags.h2("Summary")
-            self._render_summary(columns=_COLUMNS_GROUPS + _COLUMNS_TESTS)
+            self._render_summary(
+                columns=_COLUMNS_GROUPS + _COLUMNS_TESTS,
+                link_detail_filter=False,
+            )
             tags.h2("Failures")
             self._render_failures(only_failures=True)
             self._render_testgroups_error()
@@ -437,7 +446,18 @@ class ReportRenderer:
                 tags.summary("git log")
                 tags.pre(metadata.command_log.stdout)
 
-    def _render_summary(self, columns: list[SummaryColumn]) -> None:
+    def _render_summary(
+        self,
+        *,
+        columns: list[SummaryColumn],
+        link_detail_filter: bool,
+    ) -> None:
+        """
+        link_detail_filter:
+          True: 'Tests failed' links to 'octoprobe_detail_report.html' with
+            the filter preset by url parameters: see 'applyUrlParams()'.
+          False: 'Tests failed' links to the anchor in the summary report.
+        """
         rc = self.data.result_context
 
         def label(line: DataSummaryLine) -> tags.a | str:
@@ -461,6 +481,14 @@ class ReportRenderer:
         def tests_failed(line: DataSummaryLine) -> tags.html_tag | str:
             if line.tests_failed == 0:
                 return ""
+            if link_detail_filter:
+                # 'tests_failed' counts failed runs: A test with a failed
+                # run has the outcome 'failed' or 'flaky'.
+                params = {"outcome": "failed,flaky"}
+                if line.group_label:
+                    params = {"testgroup": line.group_label, **params}
+                href = "?" + urllib.parse.urlencode(params, safe=",")
+                return tags.strong(tags.a(line.tests_failed, href=href))
             if line.group_label:
                 href = "#" + util_constants.anchor_testrunspec(label=line.group_label)
                 return tags.strong(tags.a(line.tests_failed, href=href))
