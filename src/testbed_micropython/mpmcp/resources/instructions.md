@@ -47,9 +47,9 @@ The directories created by the mpmcp tools MUST follow this layout:
 
 ```
 .
-├── micropython/                     # git clone of https://github.com/micropython/micropython.git
-├── micropython_tests/               # optional: modified testsuite clone
 └── mpmcp_results/
+    ├── micropython_tests/           # git clone of https://github.com/micropython/
+    ├── micropython_firmware/        # git clone of https://github.com/micropython/
     ├── PROTOCOL.md                  # append prompts and mpmcp calls here
     ├── TESTRESULTS_SUMMARY.md
     └── <tentacle_label>_<hhmmss>_<commit_tag>/
