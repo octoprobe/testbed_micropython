@@ -298,8 +298,9 @@ class ReportRenderer:
         Rows: mcu and tentacle
         Columns: FUT
         Cell: The icon over all runs of all testgroups of this FUT,
-          linked to the detail report, filtered by FUT, mcu and tentacle.
-          Example: .../octoprobe_detail_report.html?fut=FUT_MCU_ONLY&mcu=esp32&tentacle=0c30-ESP32_C3_DEVKIT
+          linked to the detail report, filtered by FUT, mcu, tentacle and outcome.
+          The outcome is the one of the icon: The detail report merges and aggregates the same way.
+          Example: .../octoprobe_detail_report.html?fut=FUT_MCU_ONLY&mcu=esp32&tentacle=0c30-ESP32_C3_DEVKIT&outcome=failed
         """
         tentacles = pr_table.tentacles
         futs = pr_table.futs
@@ -348,6 +349,7 @@ class ReportRenderer:
                                     "fut": fut.fut,
                                     "mcu": tentacle.mcu,
                                     "tentacle": tentacle.tentacle_variant,
+                                    "outcome": icon.term,
                                 }
                             )
                             href = f"{url_details_report}?{params}"
