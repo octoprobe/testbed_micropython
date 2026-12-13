@@ -191,7 +191,7 @@ class DetailReport:
         xfail_file: str | None = None,
     ) -> DetailReport:
         """
-        directory_testresults: Example: tests/test_report_summary/testdata_testrun_810
+        directory_testresults: Example: tests/test_report_summary/reports/selfhosted_testrun_810
         label: Example: github_selfhosted_testrun_810
         """
         assert isinstance(directory_testresults, pathlib.Path)

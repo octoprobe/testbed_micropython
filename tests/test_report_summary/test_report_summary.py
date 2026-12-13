@@ -10,7 +10,7 @@ Testgroups errors - ignored and retried
 Testsgroups errors
    No report found...
 
-testdata_testrun_810 has been take from a real report but
+selfhosted_testrun_810 has been take from a real report but
 * trimmed
 * edited to provide more special cases
 """
@@ -28,7 +28,7 @@ DIRECTORY_OF_THIS_FILE = pathlib.Path(__file__).parent
 
 _DIRECTORIES_TESTCASE = sorted(
     directory
-    for directory in DIRECTORY_OF_THIS_FILE.glob("testdata_*")
+    for directory in (DIRECTORY_OF_THIS_FILE / "reports").glob("*")
     if directory.is_dir()
 )
 
