@@ -58,6 +58,7 @@ This corresponds to
 
 URL_REPORTS = "https://reports.octoprobe.org"
 URL_REPORTS_UPLOAD = "https://reports.octoprobe.org/upload"
+URL_DOCS_PR_REPORT = "https://www.octoprobe.org/testbed_micropython/pr_report/"
 
 if True:
     GITHUB_WORKFLOW = "selfhosted_testrun"  # .yaml may be omitted

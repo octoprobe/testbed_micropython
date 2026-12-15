@@ -283,8 +283,14 @@ class ReportRenderer:
         doc = self._new_document(title=title)
         with doc:
             raw(rc.pr_marker)
-            tags.h1(title)
+            tags.h2(title)
             with tags.ul():
+                tags.li(
+                    link(
+                        label="How to use this report",
+                        href=util_constants.URL_DOCS_PR_REPORT,
+                    )
+                )
                 tags.li(
                     f"Duration: {rc.time_duration_text}, {data.tests_total} tests run, {data.duration_per_test_text}"
                 )
