@@ -22,7 +22,6 @@ TENTACLES_INVENTORY = (
                 HwVersion.V09,
                 "v1.0",
                 tentacle_specs.ALIF_ENSEMBLE_E7,
-                True,
             ),
             (
                 # PICO_INFRA broken. Replaced e46340474b4c-2731
@@ -53,7 +52,6 @@ TENTACLES_INVENTORY = (
                 HwVersion.V03,
                 "v1.1",
                 tentacle_specs.PYBV11,
-                True,
             ),
             # testbed micropython
             ("e46340474b59-2d2d", HwVersion.V03, "v1.0", tentacle_specs.LOLIN_D1_MINI),
@@ -84,7 +82,6 @@ TENTACLES_INVENTORY = (
                 HwVersion.V09,
                 "v1.0",
                 tentacle_specs.ESP32_C2_DEVKIT,
-                True,
             ),
             (
                 "e46414481346-0c30",
@@ -154,7 +151,6 @@ TENTACLES_INVENTORY = (
                 HwVersion.V06,
                 "v1.2",
                 tentacle_specs.NUCLEO_WB55,
-                True,
             ),
             (
                 # Replaced R1503 0R with 1K
@@ -282,7 +278,6 @@ TENTACLES_INVENTORY = (
                 HwVersion.V09,
                 "v1.0",
                 tentacle_specs.ESP32_C2_DEVKIT,
-                True,
             ),
             (
                 # Is this really a C3 DEVKIT 1?
@@ -340,14 +335,12 @@ TENTACLES_INVENTORY = (
                 HwVersion.V09,
                 "v1.0",
                 tentacle_specs.ESP32_C2_DEVKIT,
-                True,
             ),
             (
                 "de6528b3cb15-5c34",
                 HwVersion.V06,
                 "v1.4",
                 tentacle_specs.ESP32_C3_DEVKIT1,
-                True,
             ),
         ],
     )
