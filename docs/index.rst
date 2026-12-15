@@ -7,6 +7,7 @@ testbed_micropython
 
 .. toctree::
 
+    /pr_report/index
     /user_guide/index
     /developer_guide/index
     /fixes_for_known_problems/index

@@ -1,7 +1,7 @@
 Auxiliary
 ==========================
 
-* Labels `mptest labels`
+* Labels `mptest labels`,  `mptest labels-duo`
 
-* Current state `mptest list`
+* Current state `mptest list-tests`,  `mptest list-tentacles`
 
