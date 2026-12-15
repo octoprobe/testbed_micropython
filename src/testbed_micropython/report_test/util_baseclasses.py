@@ -358,7 +358,11 @@ class ResultContext:
         for key in ("ref_firmware_metadata", "ref_tests_metadata"):
             if json_dict[key] is None:
                 continue
-            metadata_dict = dict(json_dict[key])
+            # Ignore keys unknown to the installed version of 'git_cached_repo'
+            field_names = {f.name for f in dataclasses.fields(GitMetadata)}
+            metadata_dict = {
+                k: v for k, v in json_dict[key].items() if k in field_names
+            }
             for key_command in ("command_describe", "command_log"):
                 metadata_dict[key_command] = MetadataGitCommand(
                     **metadata_dict[key_command]
@@ -407,6 +411,26 @@ class ResultContext:
     def ref_tests2(self) -> GitRef:
         return GitRef.factory(self.ref_tests)
 
+    def url_tests_file(self, *, file: str) -> str | None:
+        """
+        The link to a file in the micropython tests repository.
+        file: Example: tests/run-tests.py
+        Example return:
+          https://github.com/micropython/micropython/tree/master/tests/run-tests.py
+          For a PR, the head branch:
+          https://github.com/hmaerki/fork_micropython/tree/alif-txidle-test-timing/tests/run-tests.py
+          For a PR, if the head branch is not known:
+          https://github.com/micropython/micropython/tree/f658fad39ed318b33f28353f6af1541996af007a/tests/run-tests.py
+        Return None: The tests repository is not known.
+        """
+        if self.ref_tests_metadata is not None:
+            return self.ref_tests_metadata.url_file(file=file)
+        ref_tests = self.git_ref.get(DirectoryTag.T, None)
+        if ref_tests is None:
+            return None
+        ref = GitRef.factory(ref=ref_tests)
+        return ref.link(file=file)
+
     def url_test(self, *, python_test: str) -> str | None:
         """
         The link to a test in the micropython tests repository.
@@ -415,11 +439,7 @@ class ResultContext:
         Example return: https://github.com/micropython/micropython/tree/master/tests/basics/builtin_pow3_intbig.py
         Return None: The tests repository is not known.
         """
-        ref_tests = self.git_ref.get(DirectoryTag.T, None)
-        if ref_tests is None:
-            return None
-        ref = GitRef.factory(ref=ref_tests)
-        return ref.link(file=f"/{MICROPYTHON_DIRECTORY_TESTS}/{python_test}")
+        return self.url_tests_file(file=f"{MICROPYTHON_DIRECTORY_TESTS}/{python_test}")
 
     @property
     def time_start_datetime(self) -> datetime:
@@ -674,13 +694,7 @@ class ResultTestGroup:
         if testspec is None:
             return None
 
-        # Find the git_ref for the micropython tests repository
-        ref_tests = result_context.git_ref.get(DirectoryTag.T, None)
-        if ref_tests is None:
-            return None
-        ref = GitRef.factory(ref=ref_tests)
-
-        return ref.link(
+        return result_context.url_tests_file(
             file=MICROPYTHON_DIRECTORY_TESTS + "/" + testspec.command_executable
         )
 

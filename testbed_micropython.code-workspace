@@ -15,6 +15,10 @@
         {
             "name": "testbed_micropython_reports",
             "path": "../testbed_micropython_reports"
+        },
+        {
+            "name": "git_cached_repo",
+            "path": "../git_cached_repo"
         }
     ],
     "settings": {

@@ -473,6 +473,11 @@ class ReportRenderer:
                     return
                 text(" ")
                 link(label=metadata.commit_comment, href=metadata.url_commit_hash)
+                url_head_branch = metadata.url_head_branch
+                head_label = metadata.head_label
+                if url_head_branch is not None and head_label is not None:
+                    text(" ")
+                    link(label=head_label, href=url_head_branch)
             with tags.details():
                 tags.summary("git log")
                 tags.pre(metadata.command_log.stdout)

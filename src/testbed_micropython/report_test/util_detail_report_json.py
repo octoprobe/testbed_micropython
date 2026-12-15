@@ -7,7 +7,7 @@ Contains only what this page needs.
 Structure of the json:
 {
   "label": "github_selfhosted_testrun_810",
-  "url_tests": "https://github.com/micropython/micropython/pull/19824//tests/",
+  "url_tests": "https://github.com/hmaerki/fork_micropython/tree/alif-txidle-test-timing/tests/",
   "icons": {"passed": "✅", "failed": "❌", "flaky": "〜", ...},
   "futs": {"FUT_MCU_ONLY": "mcu", "FUT_EXTMOD_HARDWARE": "hardware", ...},
   "testgroups": [DetailTestgroup, ...],
@@ -22,7 +22,7 @@ Example DetailTestgroup:
     "tentacle_serial": "5334",
     "tentacle_tag_variant": "RPI_PICO2-RISCV",
     "tentacle_variant_role": "5334-RPI_PICO2-RISCV",
-    "url_testgroup": "https://github.com/micropython/micropython/pull/19824/tests/run-tests.py"
+    "url_testgroup": "https://github.com/hmaerki/fork_micropython/tree/alif-txidle-test-timing/tests/run-tests.py"
   }
 
 Example DetailTest:
@@ -31,7 +31,7 @@ Example DetailTest:
   * 'runs': the outcome of every testrun.
 
 The link to a test: {url_tests}{name}
-  Example: https://github.com/micropython/micropython/pull/19824//tests/test_recursive_cp.sh
+  Example: https://github.com/hmaerki/fork_micropython/tree/alif-txidle-test-timing/tests/test_recursive_cp.sh
 
 The link to the directory of a testrun, relative to the report:
   ./{testgroup}@{tentacle_variant_role},{run}/
@@ -83,7 +83,7 @@ class DetailTestgroup:
     url_testgroup: str
     """
     The link to the executable of the testrunspec.
-    Example: https://github.com/micropython/micropython/pull/19824/tests/run-natmodtests.py
+    Example: https://github.com/hmaerki/fork_micropython/tree/alif-txidle-test-timing/tests/run-natmodtests.py
     Empty if not known.
     """
 
@@ -164,7 +164,7 @@ class DetailReport:
     url_tests: str
     """
     The test name appended gives the link to the test.
-    Example: https://github.com/micropython/micropython/pull/19824//tests/
+    Example: https://github.com/hmaerki/fork_micropython/tree/alif-txidle-test-timing/tests/
     Empty if the tests repository is not known.
     """
     icons: dict[str, str]
