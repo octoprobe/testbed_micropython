@@ -280,16 +280,10 @@ class ReportRenderer:
             + f"/{util_constants.FILENAME_OCTOPROBE_DETAIL_REPORT_STEM}.html"
         )
 
-        pr_table = PrTable.factory(testgroups=data.testgroups)
-        icon = pr_table.icon
-
         doc = self._new_document(title=title)
         with doc:
             raw(rc.pr_marker)
-            tags.h1(
-                tags.span(icon.icon, cls="icon-big", title=icon.term),
-                f" {title}",
-            )
+            tags.h1(title)
             with tags.ul():
                 tags.li(
                     f"Duration: {rc.time_duration_text}, {data.tests_total} tests run, {data.duration_per_test_text}"
@@ -306,7 +300,7 @@ class ReportRenderer:
                 if rc.error:
                     tags.li(tags.strong(f"Error: {rc.error}"))
             self._render_pr_table(
-                pr_table=pr_table,
+                pr_table=PrTable.factory(testgroups=data.testgroups),
                 url_details_report=self._fix_links(url_details_report),
             )
         return doc

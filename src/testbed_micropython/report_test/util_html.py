@@ -25,11 +25,6 @@ th {
 a.icon-link {
   text-decoration: none;
 }
-/* Unicode symbol rendered bigger */
-.icon-big {
-  font-size: 1.3em;
-  line-height: 1;
-}
 /* Rotate text by 90 degrees.
    Applied to a <span> inside the cell: the cell keeps its normal
    writing-mode, so 'text-align: center' centers the span horizontally. */

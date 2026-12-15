@@ -164,20 +164,6 @@ class PrTable:
     The columns. Sorted by FUT.
     """
 
-    @property
-    def icon(self) -> Outcome:
-        """
-        The icon over all runs of all cells.
-        """
-        return _icon(
-            testgroups=[
-                g
-                for fut in self.futs
-                for cell in fut.cells.values()
-                for g in cell.testgroups
-            ]
-        )
-
     @staticmethod
     def factory(*, testgroups: list[ResultTestGroup]) -> PrTable:
         futs: dict[str, PrFut] = {}
