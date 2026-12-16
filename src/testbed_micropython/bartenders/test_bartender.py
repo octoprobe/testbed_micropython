@@ -68,8 +68,8 @@ class TestBartender:
         self.directory_results = directory_results
 
     @property
-    def tests_todo(self) -> int:
-        return self.testrun_specs.tests_todo
+    def tests_todo_count(self) -> int:
+        return self.testrun_specs.tests_todo_count
 
     def contains_test_with_label(self, label: str) -> bool:
         return self.testrun_specs.contains_test_with_label(label=label)

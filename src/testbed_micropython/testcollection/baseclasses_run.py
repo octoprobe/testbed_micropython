@@ -4,12 +4,42 @@ Classes required to describe the tests to be run.
 
 from __future__ import annotations
 
+import dataclasses
 import typing
 from collections.abc import Iterator
 
 from ..tentacle_spec import TentacleMicropython
 from .baseclasses_spec import ConnectedTentacles
 from .testrun_specs import TestRun, TestRunSpec
+
+
+@dataclasses.dataclass(frozen=True, slots=True)
+class Progress:
+    tests_total_count: int
+    tests_todo_count: int
+
+    @property
+    def text(self) -> str:
+        return f"{self.tests_todo_count + 1}({self.tests_total_count})"
+
+    def get_text_detailed(self, *, duration_s: float) -> str:
+        """
+        Example: '48(192), 12min remaining'
+          48: remaining tests
+          192: total tests
+          12min: estimated remaining time
+
+        duration_s: Time since the testrun was started.
+        """
+        assert isinstance(duration_s, float)
+        tests_todo_count = self.tests_todo_count
+        tests_done_count = self.tests_total_count - tests_todo_count
+        msg = f"{tests_todo_count}({self.tests_total_count})"
+        if tests_done_count > 0:
+            duration_per_test_s = duration_s / tests_done_count
+            duration_todo_s = tests_todo_count * duration_per_test_s
+            msg += f", {duration_todo_s / 60.0:0.0f}min remaining"
+        return msg
 
 
 class TestRunSpecs(list[TestRunSpec]):
@@ -36,38 +66,21 @@ class TestRunSpecs(list[TestRunSpec]):
             )
 
     @property
-    def tests_todo(self) -> int:
+    def tests_todo_count(self) -> int:
         return sum(testrun_spec.tests_todo for testrun_spec in self)
 
     @property
     def tests_total_count(self) -> int:
         return sum(testrun_spec.tsvs_total_count for testrun_spec in self)
 
-    @property
-    def tests_progress(self) -> str:
-        return f"{self.tests_todo + 1}({self.tests_total_count})"
-
-    def get_tests_progress_detailed(
-        self,
-        *,
-        duration_s: float,
-    ) -> str:
+    def get_progress(self) -> Progress:
         """
-        Example: '48(192) 12min'
-          48: remaining tests
-          192: total tests
-          12min: estimated remaining time
-
-        duration_s: Time since the testrun was started.
+        The method has the correct counters just after a test has finished.
         """
-        assert isinstance(duration_s, float)
-        tests_todo = self.tests_todo + 1
-        tests_started = self.tests_total_count - tests_todo
-        msg = f"{tests_todo}({self.tests_total_count})"
-        if tests_started > 0:
-            remaining_s = duration_s / tests_started * tests_todo
-            msg += f", {remaining_s / 60.0:0.0f}min remaining"
-        return msg
+        return Progress(
+            tests_total_count=self.tests_total_count,
+            tests_todo_count=self.tests_todo_count,
+        )
 
     def requires_reference_tentacle(self, tentacles: list[TentacleMicropython]) -> bool:
         """

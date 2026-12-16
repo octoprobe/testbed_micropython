@@ -557,17 +557,6 @@ class TestRunner:
                     #
                     # Run test
                     #
-                    progress = self.test_bartender.testrun_specs.get_tests_progress_detailed(
-                        duration_s=target_ctx.duration_s
-                    )
-                    logger.info(
-                        f"[COLOR_INFO]{async_target.target_unique_name}: Test started {progress}"
-                    )
-                    notif_status(
-                        url=self.args.url_status,
-                        label=self.args.label,
-                        progress=progress,
-                    )
                     self.run_one_test(
                         async_target=async_target,
                         target_ctx=target_ctx,
@@ -613,6 +602,17 @@ class TestRunner:
                             event=event
                         )
                         report_tasks.append(async_target_test.report_task)
+                        progress = self.test_bartender.testrun_specs.get_progress().get_text_detailed(
+                            duration_s=target_ctx.duration_s
+                        )
+                        logger.info(
+                            f"[COLOR_INFO]{async_target.target_unique_name}: Test finished {progress}"
+                        )
+                        notif_status(
+                            url=self.args.url_status,
+                            label=self.args.label,
+                            progress=progress,
+                        )
 
                     elif isinstance(event, firmware_bartender.EventFirmwareSpec):
                         logfile = DirectoryTag.R.render_relative_to(

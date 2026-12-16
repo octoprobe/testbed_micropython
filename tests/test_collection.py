@@ -131,7 +131,7 @@ def _test_collection2(testparam: Ttestparam, file: typing.TextIO) -> None:
         priority_sorter=testrun_specs.TestRun.priority_sorter,
         directory_results=DIRECTORY_TESTRESULTS,
     )
-    print(f"## START: test_todo={bartender.tests_todo}")
+    print(f"## START: test_todo={bartender.tests_todo_count}")
 
     firmwares_built: set[str] = {
         constants.DEFAULT_REFERENCE_BOARD,
@@ -200,7 +200,7 @@ def _test_collection2(testparam: Ttestparam, file: typing.TextIO) -> None:
             assert async_target is not None
             async_target.fake_start()
             print(
-                f"### {i}: fake_start:{bartender.tests_todo} testrun_next: {async_target.testrun.debug_text} / {async_target.testrun.testid}",
+                f"### {i}: fake_start:{bartender.tests_todo_count} testrun_next: {async_target.testrun.debug_text} / {async_target.testrun.testid}",
                 file=file,
             )
             bartender.pytest_print_actual_testruns(
@@ -212,7 +212,7 @@ def _test_collection2(testparam: Ttestparam, file: typing.TextIO) -> None:
             print(i, "CurrentlyNoTestsException")
             testrun_done(len_actual_testruns_at_least=0)
 
-        if bartender.tests_todo == 0:
+        if bartender.tests_todo_count == 0:
             print("Done")
             for testrun in bartender.actual_testruns:
                 print("   ", testrun)
