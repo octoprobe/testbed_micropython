@@ -25,7 +25,7 @@ Terminology
       - ✅ ``passed``
       - One or more tests passed
     * - Test outcome
-      - 〜 ``flaky``
+      - ✅† ``flaky``
       - Some tests passed and some failed
     * - Test outcome
       - ❌ ``failed``
@@ -56,7 +56,7 @@ Detail Report
     :scale: 70%
     :align: center
 
-Above we see that ``extmod_hardware/machine_pwm.py`` failed. The test ran 3 times ❌❌❌ and the outcome was ❌. The outcome of ❌✅❌ would be 〜``flaky``.
+Above we see that ``extmod_hardware/machine_pwm.py`` failed. The test ran 3 times ❌❌❌ and the outcome was ❌. The outcome of ❌✅❌ would be ✅†``flaky``.
 
 Filter
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

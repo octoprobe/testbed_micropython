@@ -21,7 +21,7 @@ Test Outcome: passed/failed/skipped
       - One or more tests passed.
     * - Test outcome
       - flaky
-      - 〜
+      - ✅†
       - Some tests passed, others failed.
     * - Test outcome
       - failed
@@ -29,7 +29,7 @@ Test Outcome: passed/failed/skipped
       - All tests failed.
     * - Test outcome
       - xfailed
-      - ❎
+      - ✅‡
       - Failed. But this is accepted.
     * - Test outcome
       - skipped
@@ -61,17 +61,17 @@ Examples:
     * - Outcomes
       - Merged Outcome
       - Comment
-    * - ✅✅✅
+    * - ✅,✅,✅
       - ✅
       - All Outcomes equal
-    * - ❌❌❌
+    * - ❌,❌,❌
       - ❌
       - All Outcomes equal
-    * - ✅❌✅
-      - 〜
+    * - ✅,❌,✅
+      - ✅†
       - Flaky
-    * - ✅❎✅
-      - ❎
+    * - ✅,✅‡,✅
+      - ✅‡
       - xfailed, never flaky
 
 Aggregate Outcome
@@ -89,22 +89,22 @@ Examples:
     * - Outcomes
       - Aggregate Outcome
       - Comment
-    * - ✅✅✅
+    * - ✅,✅,✅
       - ✅
       - Worst outcome
-    * - ✅〜✅
-      - 〜
+    * - ✅,✅†,✅
+      - ✅†
       - Worst outcome
-    * - ✅❌✅
+    * - ✅,❌,✅
       - ❌
       - Worst outcome
-    * - ❌❌❌
+    * - ❌,❌,❌
       - ❌
       - Worst outcome
-    * - ✅❌🔴
+    * - ✅,❌,🔴
       - 🔴
       - Worst outcome
-    * - 🔴🔴🔴
+    * - 🔴,🔴,🔴
       - 🔴
       - Worst outcome
 

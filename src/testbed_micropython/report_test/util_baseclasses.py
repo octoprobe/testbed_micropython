@@ -62,7 +62,7 @@ class Outcome(enum.StrEnum):
     XFAILED = OutcomeSpec(
         term="xfailed",
         topic=EnumTopic.TEST_OUTCOME,
-        icon="❎",
+        icon="✅‡",
         comment="The test failed, but this was expected (xfailed list).",
         severity=0,
         short="xfailed",
@@ -70,7 +70,7 @@ class Outcome(enum.StrEnum):
     FLAKY = OutcomeSpec(
         term="flaky",
         topic=EnumTopic.TEST_OUTCOME,
-        icon="〜",
+        icon="✅†",
         comment="Some tests passed, others failed.",
         severity=2,
         short="flaky",

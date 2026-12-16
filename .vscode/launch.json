@@ -99,7 +99,7 @@
                 "--testresults=${workspaceFolder}/testresults",
                 // "--action-url=..."
                 "--url=",
-                // "--xfail=xfail_hans_2026-05-16a.json"
+                // "--xfailed=xfail_hans_2026-05-16a.json"
             ],
             "console": "integratedTerminal",
             "env": {

@@ -8,7 +8,7 @@ Structure of the json:
 {
   "label": "github_selfhosted_testrun_810",
   "url_tests": "https://github.com/hmaerki/fork_micropython/tree/alif-txidle-test-timing/tests/",
-  "icons": {"passed": "✅", "failed": "❌", "flaky": "〜", ...},
+  "icons": {"passed": "✅", "failed": "❌", "flaky": "✅†", ...},
   "futs": {"FUT_MCU_ONLY": "mcu", "FUT_EXTMOD_HARDWARE": "hardware", ...},
   "testgroups": [DetailTestgroup, ...],
   "tests": [DetailTest, ...]
