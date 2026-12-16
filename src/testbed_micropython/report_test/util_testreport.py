@@ -108,14 +108,13 @@ class Data:
     def gather_json_files(
         directory_results: pathlib.Path,
         xfail_file: str | None,
-        apply_xfail_file: bool = True,
     ) -> Data:
         """
         Loop over all testresults and collect and read json files.
         Return the collected data.
 
         xfail_file: see util_xfail.filename_xfail().
-        apply_xfail_file: True: Replace FAILED with XFAILED for the tests in 'xfail_file'.
+          Replace FAILED with XFAILED for the tests in 'xfail_file'.
         """
 
         def collect_top() -> Data:
@@ -149,8 +148,6 @@ class Data:
             """
             Replace FAILED with XFAILED
             """
-            if not apply_xfail_file:
-                return
             if data.xfail_file is None:
                 return
 

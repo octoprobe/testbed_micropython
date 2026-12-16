@@ -48,6 +48,7 @@ import json
 import pathlib
 
 from testbed_micropython.constants import EnumFut
+from testbed_micropython.report_test import util_xfail
 from testbed_micropython.report_test.util_baseclasses import (
     MergedOutcome,
     Outcome,
@@ -213,12 +214,12 @@ class DetailReport:
           'runs' are not changed.
         """
         assert isinstance(directory_testresults, pathlib.Path)
+        # 'runs' stay unchanged: the xfail file is not applied, see DetailTest.factory().
         data = Data.gather_json_files(
             directory_results=directory_testresults,
-            xfail_file=xfail_file,
-            # 'runs' stay unchanged, see DetailTest.factory().
-            apply_xfail_file=False,
+            xfail_file=None,
         )
+        xfail = util_xfail.XFailFile.factory_template(xfail_file=xfail_file)
 
         # The testruns ('a', 'b', 'c', ...) of a testgroup on a tentacle.
         # Example testid: 'RUN-TESTS_STANDARD@3c2a-ARDUINO_NANO_33'
@@ -243,11 +244,12 @@ class DetailReport:
                     runs.setdefault(name, {})[run] = outcome
             testgroup = testgroups_of_testid[0]
             tests.extend(
+                # TODO(hans): Why this complexity?
                 DetailTest.factory(
                     tg=tg,
                     name=name,
-                    xfail=data.xfail_file is not None
-                    and data.xfail_file.match(
+                    xfail=xfail is not None
+                    and xfail.match(
                         testgroup=testgroup.testgroup,
                         test_name=name,
                         board_variant=testgroup.board_variant,
