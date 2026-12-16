@@ -256,7 +256,7 @@ class ReportRenderer:
                         label=f"Detail Report {rc.worflow_job_number}".strip(),
                     )
                     text(", ")
-                    self._link_fixed(rc.log_directory, label="Logdirectory")
+                    self._link_fixed(rc.log_directory, label="Log directory")
                 if rc.error:
                     tags.li(tags.strong(f"Error: {rc.error}"))
             self._render_pr_table(
@@ -369,7 +369,7 @@ class ReportRenderer:
                 href=f"./{util_constants.FILENAME_OCTOPROBE_PR_REPORT_STEM}.html",
             ),
             ", ",
-            link(label="Logdirectory", href="."),
+            link(label="Log directory", href="."),
             ", ",
             link(label="Logoutput", href=f"./{util_logging.LOGFILENAME_HACK}"),
         ]
