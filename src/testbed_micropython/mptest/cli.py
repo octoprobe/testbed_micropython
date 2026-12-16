@@ -521,10 +521,10 @@ def report(
             help="Email address. May be more than one.",
         ),
     ] = None,  # type: ignore
-    xfail: TyperAnnotated[
+    xfailed: TyperAnnotated[
         str,
         typer.Option(
-            help="xfail list filename, for example 'xfail_master_478.json'. This will mark FAIL as XFAIL.",
+            help="xfailed list filename, for example 'xfailed_master_478.json'. This will mark FAIL as XFAILED.",
         ),
     ] = None,  # type: ignore
 ) -> None:
@@ -543,9 +543,9 @@ def report(
         directory_results=directory_results,
         label=label,
         url_reports=url_reports,
-        xfail_file=xfail,
+        xfailed_file=xfailed,
     )
-    renderer.write_xfail_template()
+    renderer.write_xfailed_template()
     renderer.render(action_url=action_url)
     if url == "":
         logger.info("Skipped pushing of the reports: --url=''")
@@ -603,7 +603,7 @@ def reports(
             directory_results=directory_results,
             label=directory_results.name,
             url_reports=url_reports,
-            xfail_file=None,
+            xfailed_file=None,
         )
         renderer.render()
 

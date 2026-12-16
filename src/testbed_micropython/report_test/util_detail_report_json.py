@@ -28,8 +28,8 @@ Example DetailTestgroup:
 Example DetailTest:
   {"tg": 3, "name": "basics/int_big.py", "outcome": "xfailed", "runs": {"a": "failed", "b": "passed"}}
   * 'tg': the index into 'testgroups'.
-  * 'outcome': 'xfailed' instead of 'failed' or 'flaky' if the test is listed in the xfail file.
-  * 'runs': the outcome of every testrun, never changed by the xfail file.
+  * 'outcome': 'xfailed' instead of 'failed' or 'flaky' if the test is listed in the xfailed file.
+  * 'runs': the outcome of every testrun, never changed by the xfailed file.
 
 The link to a test: {url_tests}{name}
   Example: https://github.com/hmaerki/fork_micropython/tree/alif-txidle-test-timing/tests/test_recursive_cp.sh
@@ -48,7 +48,7 @@ import json
 import pathlib
 
 from testbed_micropython.constants import EnumFut
-from testbed_micropython.report_test import util_xfail
+from testbed_micropython.report_test import util_xfailed
 from testbed_micropython.report_test.util_baseclasses import (
     MergedOutcome,
     Outcome,
@@ -137,13 +137,13 @@ class DetailTest:
     outcome: Outcome
     """
     The outcome of all testruns, 'flaky' if they differ.
-    'xfailed' instead of 'failed' or 'flaky' if the test is listed in the xfail file.
+    'xfailed' instead of 'failed' or 'flaky' if the test is listed in the xfailed file.
     Example: passed, failed, xfailed, skipped, error, flaky
     """
     runs: dict[str, Outcome]
     """
     testrun -> outcome. Example: {'a': 'failed', 'b': 'passed'}
-    Never changed by the xfail file.
+    Never changed by the xfailed file.
     """
 
     @staticmethod
@@ -151,17 +151,17 @@ class DetailTest:
         *,
         tg: int,
         name: str,
-        xfail: bool,
+        xfailed: bool,
         runs: dict[str, Outcome],
     ) -> DetailTest:
         """
-        xfail: True if the test is listed in the xfail file.
+        xfailed: True if the test is listed in the xfailed file.
         """
         merged = MergedOutcome(list(runs.values()))
         assert merged.outcome is not None
         outcome = merged.outcome
-        if xfail and outcome in (Outcome.FAILED, Outcome.FLAKY):
-            # 'runs' stay unchanged: the detail report may show the outcome without xfail.
+        if xfailed and outcome in (Outcome.FAILED, Outcome.FLAKY):
+            # 'runs' stay unchanged: the detail report may show the outcome without xfailed.
             outcome = Outcome.XFAILED
         return DetailTest(
             tg=tg,
@@ -204,22 +204,22 @@ class DetailReport:
         *,
         directory_testresults: pathlib.Path,
         label: str,
-        xfail_file: str | None = None,
+        xfailed_file: str | None = None,
     ) -> DetailReport:
         """
         directory_testresults: Example: tests/test_report_summary/reports/selfhosted_testrun_810
         label: Example: github_selfhosted_testrun_810
-        xfail_file: see util_xfail.filename_xfail().
+        xfailed_file: see util_xfailed.filename_xfailed().
           The outcome 'failed' or 'flaky' of the tests listed becomes 'xfailed'.
           'runs' are not changed.
         """
         assert isinstance(directory_testresults, pathlib.Path)
-        # 'runs' stay unchanged: the xfail file is not applied, see DetailTest.factory().
+        # 'runs' stay unchanged: the xfailed file is not applied, see DetailTest.factory().
         data = Data.gather_json_files(
             directory_results=directory_testresults,
-            xfail_file=None,
+            xfailed_file=None,
         )
-        xfail = util_xfail.XFailFile.factory_template(xfail_file=xfail_file)
+        xfailed = util_xfailed.XFailedFile.factory_template(xfailed_file=xfailed_file)
 
         # The testruns ('a', 'b', 'c', ...) of a testgroup on a tentacle.
         # Example testid: 'RUN-TESTS_STANDARD@3c2a-ARDUINO_NANO_33'
@@ -248,8 +248,8 @@ class DetailReport:
                 DetailTest.factory(
                     tg=tg,
                     name=name,
-                    xfail=xfail is not None
-                    and xfail.match(
+                    xfailed=xfailed is not None
+                    and xfailed.match(
                         testgroup=testgroup.testgroup,
                         test_name=name,
                         board_variant=testgroup.board_variant,

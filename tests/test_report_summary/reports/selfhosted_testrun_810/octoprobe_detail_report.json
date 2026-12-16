@@ -4,11 +4,11 @@
  "icons": {
   "error": "🔴",
   "failed": "❌",
-  "flaky": "〜",
+  "flaky": "✅†",
   "passed": "✅",
   "skipped": "↷",
   "success": "🔵",
-  "xfailed": "❎"
+  "xfailed": "✅‡"
  },
  "futs": {
   "FUT_MCU_ONLY": "mcu",

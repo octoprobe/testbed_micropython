@@ -27,7 +27,7 @@ from testbed_micropython.util_pytest_git import assert_git_unchanged
 DIRECTORY_OF_THIS_FILE = pathlib.Path(__file__).parent
 
 # Marks some tests of the reference data as xfailed: same as test_report_detail.py.
-FILENAME_XFAIL = DIRECTORY_OF_THIS_FILE / "xfail_master_42.json"
+FILENAME_XFAILED = DIRECTORY_OF_THIS_FILE / "xfailed_master_42.json"
 
 _DIRECTORIES_TESTCASE = sorted(
     directory
@@ -55,9 +55,9 @@ def _test_reports(directory_testcase: pathlib.Path) -> None:
         directory_results=directory_testcase,
         label=directory_testcase.stem,
         url_reports="http://localhost:8000",
-        xfail_file=str(FILENAME_XFAIL),
+        xfailed_file=str(FILENAME_XFAILED),
     )
-    renderer.write_xfail_template()
+    renderer.write_xfailed_template()
     renderer.render(
         action_url="https://github.com/octoprobe/testbed_micropython/actions/runs/14647476492"
     )

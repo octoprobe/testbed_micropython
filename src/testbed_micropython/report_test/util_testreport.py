@@ -13,7 +13,7 @@ from octoprobe.util_pytest.util_resultdir import ResultsDir
 
 from testbed_micropython.testcollection.testrun_specs import TestRun
 
-from . import util_xfail
+from . import util_xfailed
 from .util_baseclasses import (
     Outcome,
     ResultContext,
@@ -27,7 +27,7 @@ from .util_constants import (
     patch_time_format,
 )
 from .util_testreport_summary import DataSummaryLine
-from .util_xfail import XFailList
+from .util_xfailed import XFailedList
 
 
 @dataclasses.dataclass(slots=True)
@@ -45,9 +45,9 @@ class Data:
     * 'mptest' command line parameters
     """
 
-    xfail_file: util_xfail.XFailFile | None
+    xfailed_file: util_xfailed.XFailedFile | None
     """
-    The xfail file which was applied to mark FAILED as XFAILED
+    The xfailed file which was applied to mark FAILED as XFAILED
     """
 
     testgroups: list[ResultTestGroup] = dataclasses.field(default_factory=list)
@@ -56,8 +56,8 @@ class Data:
         assert isinstance(self.result_context, ResultContext)
         assert isinstance(self.testgroups, list)
 
-    def get_xfail_list(self) -> XFailList:
-        r = XFailList()
+    def get_xfailed_list(self) -> XFailedList:
+        r = XFailedList()
         for g in self.testgroups:
             for outcome in g.outcomes:
                 if outcome.outcome in (Outcome.FAILED, Outcome.XFAILED):
@@ -107,14 +107,14 @@ class Data:
     @staticmethod
     def gather_json_files(
         directory_results: pathlib.Path,
-        xfail_file: str | None,
+        xfailed_file: str | None,
     ) -> Data:
         """
         Loop over all testresults and collect and read json files.
         Return the collected data.
 
-        xfail_file: see util_xfail.filename_xfail().
-          Replace FAILED with XFAILED for the tests in 'xfail_file'.
+        xfailed_file: see util_xfailed.filename_xfailed().
+          Replace FAILED with XFAILED for the tests in 'xfailed_file'.
         """
 
         def collect_top() -> Data:
@@ -123,7 +123,9 @@ class Data:
             )
             return Data(
                 result_context=result_context,
-                xfail_file=util_xfail.XFailFile.factory_template(xfail_file=xfail_file),
+                xfailed_file=util_xfailed.XFailedFile.factory_template(
+                    xfailed_file=xfailed_file
+                ),
             )
 
         data = collect_top()
@@ -148,13 +150,13 @@ class Data:
             """
             Replace FAILED with XFAILED
             """
-            if data.xfail_file is None:
+            if data.xfailed_file is None:
                 return
 
             for testgroup in data.testgroups:
                 for outcome in testgroup.outcomes:
                     if outcome.outcome == Outcome.FAILED:
-                        if data.xfail_file.match(
+                        if data.xfailed_file.match(
                             testgroup=testgroup.testgroup,
                             test_name=outcome.name,
                             board_variant=testgroup.board_variant,
@@ -239,7 +241,7 @@ class ReportTests:
             directory_results=self.testresults_directory,
             label=self.testresults_directory.name,
             url_reports=self.url_reports,
-            xfail_file=None,
+            xfailed_file=None,
         )
         renderer.render()
 

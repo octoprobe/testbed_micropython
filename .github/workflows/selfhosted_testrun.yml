@@ -40,7 +40,7 @@ on:
         type: string
 
       arguments_report:
-        description: 'Auxiliary arguments to mptest report. Example: --xfail=xfail_master_478.json'
+        description: 'Auxiliary arguments to mptest report. Example: --xfailed=xfailed_master_478.json'
         default: ''
         required: false
         type: string

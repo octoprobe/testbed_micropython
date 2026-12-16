@@ -63,9 +63,9 @@ class Outcome(enum.StrEnum):
         term="xfailed",
         topic=EnumTopic.TEST_OUTCOME,
         icon="❎",
-        comment="The test failed, but this was expected (xfail list).",
+        comment="The test failed, but this was expected (xfailed list).",
         severity=0,
-        short="XFAIL",
+        short="xfailed",
     )
     FLAKY = OutcomeSpec(
         term="flaky",

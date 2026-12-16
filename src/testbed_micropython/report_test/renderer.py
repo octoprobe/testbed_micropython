@@ -83,23 +83,23 @@ class ReportRenderer:
         directory_results: pathlib.Path,
         label: str,
         url_reports: str,
-        xfail_file: str | None,
+        xfailed_file: str | None,
     ) -> None:
         """
-        xfail_file: The xfail file which changes 'failed' to 'xfailed'.
-          See util_xfail.filename_xfail().
+        xfailed_file: The xfailed file which changes 'failed' to 'xfailed'.
+          See util_xfailed.filename_xfailed().
         """
         assert isinstance(directory_results, pathlib.Path)
         assert isinstance(label, str)
         assert isinstance(url_reports, str)
-        assert isinstance(xfail_file, str | None)
+        assert isinstance(xfailed_file, str | None)
 
         self.directory_results = directory_results
         self.label = label
         self.url_reports = url_reports
         self.data = Data.gather_json_files(
             directory_results=directory_results,
-            xfail_file=xfail_file,
+            xfailed_file=xfailed_file,
         )
         self.list_directory_expansion: list[tuple[str, str]] = []
         self._init()
@@ -121,10 +121,10 @@ class ReportRenderer:
         # Take the longest path first
         self.list_directory_expansion.sort(key=lambda e: len(e[0]), reverse=True)
 
-    def write_xfail_template(self) -> None:
-        filename_xfail = self.directory_results / "octoprobe_xfail_template.json"
-        r = self.data.get_xfail_list()
-        r.write(filename=filename_xfail)
+    def write_xfailed_template(self) -> None:
+        filename_xfailed = self.directory_results / "octoprobe_xfailed_template.json"
+        r = self.data.get_xfailed_list()
+        r.write(filename=filename_xfailed)
 
     def render(self, action_url: str | None = None) -> None:
         assert isinstance(action_url, str | None)
@@ -386,8 +386,8 @@ class ReportRenderer:
         _li(f"Testbed: {rc.testbed_instance} {rc.testbed_name}")
         _li(f"Start - End: {rc.time_start} - {rc.time_end}")
         _li(f"Duration: {rc.time_duration_text} {data.duration_per_test_text}")
-        if data.xfail_file:
-            _li(f"XFail: {data.xfail_file.filename.name}")
+        if data.xfailed_file:
+            _li(f"XFailed: {data.xfailed_file.filename.name}")
         # The tentacles used as a reference, for example in multitests.
         # Example: ['5f2c-RPI_PICO_W']
         references = sorted({g.tentacle_reference for g in data.testgroups} - {""})
