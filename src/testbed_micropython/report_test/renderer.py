@@ -245,6 +245,18 @@ class ReportRenderer:
                         href=util_constants.URL_DOCS_PR_REPORT,
                     )
                 )
+                with tags.li():
+                    self._render_repo_short(
+                        label="Firmware",
+                        ref=rc.ref_firmware2,
+                        metadata=rc.ref_firmware_metadata,
+                    )
+                    text(", ")
+                    self._render_repo_short(
+                        label="Tests",
+                        ref=rc.ref_tests2,
+                        metadata=rc.ref_tests_metadata,
+                    )
                 tags.li(
                     f"Duration: {rc.time_duration_text}, {data.tests_total} tests run, {data.duration_per_test_text}"
                 )
@@ -407,6 +419,25 @@ class ReportRenderer:
             label="Repo Tests",
             ref=rc.ref_tests2,
             metadata=rc.ref_tests_metadata,
+        )
+
+    @staticmethod
+    def _render_repo_short(
+        *,
+        label: str,
+        ref: GitRef,
+        metadata: GitMetadata | None,
+    ) -> None:
+        """
+        Example: 'Firmware df29703', links to the commit.
+        Without metadata: 'Firmware', links to the repo.
+        """
+        if metadata is None:
+            link(label=label, href=ref.url_link)
+            return
+        link(
+            label=f"{label} {metadata.commit_comment}",
+            href=metadata.url_commit_hash,
         )
 
     def _render_repo(
