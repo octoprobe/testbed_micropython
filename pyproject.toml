@@ -7,7 +7,7 @@ name = "testbed_micropython"
 dynamic = ["version"]
 description = "Octoprobe HIL Testenvironment for MicroPython release tesing"
 readme = "README.rst"
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 license = {text = "MIT"}
 authors = [
     { name = "Hans Märki", email = "buhtig.hans.maerki@ergoinfo.ch" },
@@ -16,7 +16,7 @@ classifiers = [
     "Intended Audience :: Information Technology",
     "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3.13",
-    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Programming Language :: Python",
     "Topic :: Software Development :: Libraries",
     "Topic :: Software Development",

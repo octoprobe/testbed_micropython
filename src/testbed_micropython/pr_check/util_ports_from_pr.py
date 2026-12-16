@@ -37,7 +37,9 @@ class YamlFile:
             # GitHub-style paths use forward slashes
             file_posix = pathlib.PurePosixPath(file_modified.lstrip("./"))
             pat = path.lstrip("./")
-            if file_posix.match(pat):
+            # 'full_match()' supports the recursive wildcard '**' (Python >= 3.13).
+            # 'match()' would treat '**' like '*' and match from the right.
+            if file_posix.full_match(pat):
                 logger.debug(
                     f"matched: file={file_modified} pattern={path} yaml_file={self.filename.name}"
                 )
