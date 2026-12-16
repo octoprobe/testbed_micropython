@@ -24,6 +24,6 @@ uv.lock
 mpmcp_log.txt
 mpmcp_results/
 mpmcp_results_*.tgz
-tests/test_report_summary/reports_metadata/
-tests/test_report_summary/reports_webhook/
-tests/test_report_summary/reports/*/octoprobe_detail_report.json.gz
+tests/test_reports/reports_metadata/
+tests/test_reports/reports_webhook/
+tests/test_reports/reports/*/octoprobe_detail_report.json.gz

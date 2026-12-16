@@ -397,16 +397,6 @@ class ResultContext:
         json_dict = json.loads(json_text)
         return ResultContext.from_dict(json_dict=json_dict)
 
-    @staticmethod
-    def read_xfailed_file(*, directory_results: pathlib.Path) -> str | None:
-        """
-        The xfailed file of a testrun, see 'xfailed'.
-        """
-        result_context = ResultContext.factory(
-            directory_results / util_constants.FILENAME_CONTEXT_JSON
-        )
-        return result_context.xfailed_file
-
     @property
     def pr_marker(self) -> str:
 

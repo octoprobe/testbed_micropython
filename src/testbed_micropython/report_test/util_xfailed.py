@@ -15,7 +15,7 @@ The directory of the xfailed files, for example 'xfailed_master_478.json'.
 def filename_xfailed(*, xfailed_file: str) -> pathlib.Path:
     """
     xfailed_file: A filename in DIRECTORY_XFAILED, example: 'xfailed_master_478.json'.
-      Or a path: the tests use their own xfailed file, example: 'tests/test_report_summary/xfailed_master_42.json'.
+      Or a path: the tests use their own xfailed file.
     """
     # An absolute path replaces 'DIRECTORY_XFAILED'.
     return DIRECTORY_XFAILED / xfailed_file

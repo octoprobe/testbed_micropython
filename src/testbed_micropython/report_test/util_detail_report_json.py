@@ -207,7 +207,7 @@ class DetailReport:
         xfailed_file: str | None = None,
     ) -> DetailReport:
         """
-        directory_testresults: Example: tests/test_report_summary/reports/selfhosted_testrun_810
+        directory_testresults: Example: tests/test_reports/reports/selfhosted_testrun_810
         label: Example: github_selfhosted_testrun_810
         xfailed_file: see util_xfailed.filename_xfailed().
           The outcome 'failed' or 'flaky' of the tests listed becomes 'xfailed'.

@@ -1,4 +1,10 @@
 """
+The reports of a testrun, compared with the files committed in git.
+
+* octoprobe_pr_report.html: see ReportRenderer
+* octoprobe_detail_report_include.html: see ReportRenderer
+* octoprobe_detail_report.json: see testbed_micropython.report_test.util_detail_report_json
+
 A testcase should include
 * pass
 * fail
@@ -22,12 +28,11 @@ import pytest
 
 from testbed_micropython.report_test import util_constants, util_html_prettify
 from testbed_micropython.report_test.renderer import ReportRenderer
+from testbed_micropython.report_test.util_baseclasses import ResultContext
+from testbed_micropython.report_test.util_detail_report_json import DetailReport
 from testbed_micropython.util_pytest_git import assert_git_unchanged
 
 DIRECTORY_OF_THIS_FILE = pathlib.Path(__file__).parent
-
-# Marks some tests of the reference data as xfailed: same as test_report_detail.py.
-FILENAME_XFAILED = DIRECTORY_OF_THIS_FILE / "xfailed_master_42.json"
 
 _DIRECTORIES_TESTCASE = sorted(
     directory
@@ -40,31 +45,60 @@ def init_logging() -> None:
     logging.basicConfig()
 
 
+def _xfailed_file(*, directory_testcase: pathlib.Path) -> str | None:
+    """
+    'context.json' of the reference data selects 'xfailed_master_42.json':
+    It is in the directory of this file.
+    """
+    result_context = ResultContext.factory(
+        directory_testcase / util_constants.FILENAME_CONTEXT_JSON
+    )
+    if result_context.xfailed_file is None:
+        return None
+    return str(DIRECTORY_OF_THIS_FILE / result_context.xfailed_file)
+
+
 def _test_reports(directory_testcase: pathlib.Path) -> None:
     assert isinstance(directory_testcase, pathlib.Path)
     init_logging()
 
-    filenames = [
+    xfailed_file = _xfailed_file(directory_testcase=directory_testcase)
+
+    # ReportRenderer.render() deletes all 'octoprobe_detail_report*' files:
+    # It must run before the detail report json is written.
+    filenames_html = [
         directory_testcase / f"{util_constants.FILENAME_OCTOPROBE_PR_REPORT_STEM}.html",
         directory_testcase / util_constants.FILENAME_OCTOPROBE_DETAIL_REPORT_INCLUDE,
     ]
-    for filename in filenames:
+    for filename in filenames_html:
         filename.unlink(missing_ok=True)
 
     renderer = ReportRenderer(
         directory_results=directory_testcase,
         label=directory_testcase.stem,
         url_reports="http://localhost:8000",
-        xfailed_file=str(FILENAME_XFAILED),
+        xfailed_file=xfailed_file,
     )
     renderer.write_xfailed_template()
     renderer.render(
         action_url="https://github.com/octoprobe/testbed_micropython/actions/runs/14647476492"
     )
-
-    for filename in filenames:
+    for filename in filenames_html:
         util_html_prettify.prettify(filename_html=filename, remove_styles=False)
-    for filename in filenames:
+
+    filename_json = (
+        directory_testcase
+        / f"{util_constants.FILENAME_OCTOPROBE_DETAIL_REPORT_STEM}.json"
+    )
+    filename_json.unlink(missing_ok=True)
+    report = DetailReport.factory(
+        directory_testresults=directory_testcase,
+        label=directory_testcase.stem,
+        xfailed_file=xfailed_file,
+    )
+    filename_json.write_text(report.json() + "\n")
+
+    for filename in [*filenames_html, filename_json]:
         assert_git_unchanged(filename)
 
 
@@ -73,7 +107,7 @@ def _test_reports(directory_testcase: pathlib.Path) -> None:
     _DIRECTORIES_TESTCASE,
     ids=lambda directory_testcase: directory_testcase.name,
 )
-def test_report_summary(directory_testcase: pathlib.Path) -> None:
+def test_reports(directory_testcase: pathlib.Path) -> None:
     _test_reports(directory_testcase=directory_testcase)
 
 

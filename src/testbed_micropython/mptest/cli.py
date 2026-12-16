@@ -554,9 +554,9 @@ def report(
         directory_results=directory_results,
         label=label,
         url_reports=url_reports,
-        xfailed_file=ResultContext.read_xfailed_file(
-            directory_results=directory_results
-        ),
+        xfailed_file=ResultContext.factory(
+            directory_results / util_constants.FILENAME_CONTEXT_JSON
+        ).xfailed_file,
     )
     renderer.write_xfailed_template()
     renderer.render(action_url=action_url)
@@ -616,9 +616,9 @@ def reports(
             directory_results=directory_results,
             label=directory_results.name,
             url_reports=url_reports,
-            xfailed_file=ResultContext.read_xfailed_file(
-                directory_results=directory_results
-            ),
+            xfailed_file=ResultContext.factory(
+                directory_results / util_constants.FILENAME_CONTEXT_JSON
+            ).xfailed_file,
         )
         renderer.render()
 
