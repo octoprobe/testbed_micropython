@@ -341,9 +341,22 @@ class ResultContext:
     # {"F": "/home/xy/firmware/microython", "R", "/home/xy/results"}
     git_ref: dict[str, str] = dataclasses.field(default_factory=dict)
     # {"F": "https://github.com/micropython/micropython.git@master"}
+    xfailed: str = ""
+    """
+    'mptest test --xfailed': the xfailed file, example: 'xfailed_master_478.json'.
+    Empty: no xfailed file.
+    Missing in 'context.json' created before 'xfailed' was introduced.
+    """
 
     def __post_init__(self) -> None:
         pass
+
+    @property
+    def xfailed_file(self) -> str | None:
+        """
+        The parameter 'xfailed_file' for the reports, see util_xfailed.filename_xfailed().
+        """
+        return self.xfailed or None
 
     def set_directory(self, tag: DirectoryTag, directory: str | pathlib.Path) -> None:
         if isinstance(directory, pathlib.Path):
@@ -383,6 +396,16 @@ class ResultContext:
         json_text = filename.read_text()
         json_dict = json.loads(json_text)
         return ResultContext.from_dict(json_dict=json_dict)
+
+    @staticmethod
+    def read_xfailed_file(*, directory_results: pathlib.Path) -> str | None:
+        """
+        The xfailed file of a testrun, see 'xfailed'.
+        """
+        result_context = ResultContext.factory(
+            directory_results / util_constants.FILENAME_CONTEXT_JSON
+        )
+        return result_context.xfailed_file
 
     @property
     def pr_marker(self) -> str:

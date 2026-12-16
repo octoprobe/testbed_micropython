@@ -24,8 +24,9 @@ from octoprobe.util_pyudev import UDEV_POLLER_LAZY
 from octoprobe.util_tentacle_label import label_renderer
 
 from testbed_micropython.constants import DIRECTORY_TESTRESULTS_DEFAULT, EnumFut
-from testbed_micropython.report_test import util_constants
+from testbed_micropython.report_test import util_constants, util_xfailed
 from testbed_micropython.report_test.renderer import ReportRenderer
+from testbed_micropython.report_test.util_baseclasses import ResultContext
 from testbed_micropython.report_test.util_push_testresults import (
     DirectoryManualWorkflow,
     TarAndHttpsPush,
@@ -384,6 +385,12 @@ def test(
             help="The progress of the testrun is sent to this url. Only if '--label' is given. Empty string will skip.",
         ),
     ] = util_constants.URL_REPORTS_STATUS,
+    xfailed: TyperAnnotated[
+        str,
+        typer.Option(
+            help="xfailed list filename, for example 'xfailed_master_478.json'. Stored in 'context.json': the reports will mark FAIL as XFAILED.",
+        ),
+    ] = None,  # type: ignore
 ) -> None:
     if reference_board is None:
         reference_board = constants.DEFAULT_REFERENCE_BOARD
@@ -393,6 +400,12 @@ def test(
         debug_fast_fake_tests = False
     if debug_skip_usb_error is None:
         debug_skip_usb_error = False
+    if xfailed is not None:
+        filename_xfailed = util_xfailed.filename_xfailed(xfailed_file=xfailed)
+        if not filename_xfailed.is_file():
+            raise typer.BadParameter(
+                f"File not found: {filename_xfailed}", param_hint="--xfailed"
+            )
     try:
         directory_results = assert_valid_testresults(testresults)
         args = util_testrunner.Args(
@@ -432,6 +445,7 @@ def test(
             count=count,
             label=label,
             url_status=url_status,
+            xfailed=xfailed,
         )
         testrunner = util_testrunner.TestRunner(args=args)
         logger.info(f"{' '.join(sys.argv)}")
@@ -521,13 +535,10 @@ def report(
             help="Email address. May be more than one.",
         ),
     ] = None,  # type: ignore
-    xfailed: TyperAnnotated[
-        str,
-        typer.Option(
-            help="xfailed list filename, for example 'xfailed_master_478.json'. This will mark FAIL as XFAILED.",
-        ),
-    ] = None,  # type: ignore
 ) -> None:
+    """
+    The xfailed file is taken from 'context.json': see 'mptest test --xfailed'.
+    """
     init_logging()
     directory_results = assert_valid_testresults(testresults, create=False)
 
@@ -543,7 +554,9 @@ def report(
         directory_results=directory_results,
         label=label,
         url_reports=url_reports,
-        xfailed_file=xfailed,
+        xfailed_file=ResultContext.read_xfailed_file(
+            directory_results=directory_results
+        ),
     )
     renderer.write_xfailed_template()
     renderer.render(action_url=action_url)
@@ -603,7 +616,9 @@ def reports(
             directory_results=directory_results,
             label=directory_results.name,
             url_reports=url_reports,
-            xfailed_file=None,
+            xfailed_file=ResultContext.read_xfailed_file(
+                directory_results=directory_results
+            ),
         )
         renderer.render()
 

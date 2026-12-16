@@ -48,5 +48,6 @@
     "git_ref": {
         "T": "https://github.com/micropython/micropython.git~19824",
         "F": "https://github.com/micropython/micropython.git~19824"
-    }
+    },   
+    "xfailed": "xfailed_master_42.json"
 }

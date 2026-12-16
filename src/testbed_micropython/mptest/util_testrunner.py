@@ -230,6 +230,11 @@ class Args:
     The progress of the testrun is sent to this url.
     Empty string: Do not send status notifications.
     """
+    xfailed: str | None = None
+    """
+    The xfailed file, stored in 'context.json'. Example: 'xfailed_master_478.json'.
+    None: No xfailed file.
+    """
 
     def __post_init__(self) -> None:
         assert isinstance(self.mp_test, ArgsMpTest | None)
@@ -346,6 +351,7 @@ class TestRunner:
             url_reports=util_constants.URL_REPORTS,
             ref_firmware=args.firmware.ref_firmware,
             ref_tests=ref_tests,
+            xfailed=args.xfailed,
         )
         if args.mp_test is not None:
             self.set_git_ref(DirectoryTag.T, args.mp_test.micropython_tests)

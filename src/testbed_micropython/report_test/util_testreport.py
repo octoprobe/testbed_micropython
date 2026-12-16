@@ -187,7 +187,11 @@ class ReportTests:
         url_reports: str,
         ref_firmware: str,
         ref_tests: str,
+        xfailed: str | None,
     ) -> None:
+        """
+        xfailed: see ResultContext.xfailed.
+        """
         self.testresults_directory = testresults_directory
         self.url_reports = url_reports
         self.result_context = ResultContext()
@@ -195,6 +199,7 @@ class ReportTests:
         self.result_context.commandline = " ".join(sys.argv)
         self.result_context.ref_firmware = ref_firmware
         self.result_context.ref_tests = ref_tests
+        self.result_context.xfailed = xfailed or ""
         self.result_context.log_output = DirectoryTag.R.render_relative_to(
             top=testresults_directory, filename=log_output
         )
@@ -241,7 +246,7 @@ class ReportTests:
             directory_results=self.testresults_directory,
             label=self.testresults_directory.name,
             url_reports=self.url_reports,
-            xfailed_file=None,
+            xfailed_file=self.result_context.xfailed_file,
         )
         renderer.render()
 
