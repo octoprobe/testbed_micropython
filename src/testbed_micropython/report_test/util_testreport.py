@@ -7,7 +7,6 @@ import pathlib
 import platform
 import sys
 import time
-import typing
 
 from octoprobe.util_constants import DirectoryTag, TAG_MCU
 from octoprobe.util_pytest.util_resultdir import ResultsDir
@@ -29,9 +28,6 @@ from .util_constants import (
 )
 from .util_testreport_summary import DataSummaryLine
 from .util_xfail import XFailList
-
-if typing.TYPE_CHECKING:
-    from .util_testreport_by_test import SummaryByTest
 
 
 @dataclasses.dataclass(slots=True)
@@ -85,10 +81,6 @@ class Data:
         return [g for g in self.testgroups if g.is_error]
 
     @property
-    def testgroups_success_ordered(self) -> list[ResultTestGroup]:
-        return sorted(self.testgroups_success, key=lambda testgroup: testgroup.testid)
-
-    @property
     def testgroups_error_ordered(self) -> list[ResultTestGroup]:
         return sorted(self.testgroups_error, key=lambda testgroup: testgroup.testid)
 
@@ -97,14 +89,6 @@ class Data:
         return DataSummaryLine.factory_summary_lines(
             self.result_context,
             self.testgroups,
-        )
-
-    def summary_by_test(self, only_failures: bool) -> SummaryByTest:
-        from .util_testreport_by_test import SummaryByTest
-
-        return SummaryByTest.factory(
-            self.testgroups_success,
-            only_failures=only_failures,
         )
 
     @property

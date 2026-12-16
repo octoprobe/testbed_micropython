@@ -27,17 +27,17 @@ class EmailSmtp:
     def send(
         self,
         receipients: list[str],
-        filename_summary_report: pathlib.Path,
+        filename_report: pathlib.Path,
         subject: str,
         from_address: str,
     ) -> None:
         assert isinstance(receipients, list)
         assert len(receipients) > 0
-        assert isinstance(filename_summary_report, pathlib.Path)
-        assert filename_summary_report.exists(), filename_summary_report
+        assert isinstance(filename_report, pathlib.Path)
+        assert filename_report.exists(), filename_report
 
         # Read the HTML report
-        html_body = filename_summary_report.read_text()
+        html_body = filename_report.read_text()
 
         # Create message
         msg = MIMEMultipart("alternative")
@@ -77,9 +77,9 @@ def main() -> None:
         receipients=["hans.maerki@gmail.com"],
         subject=f"Test {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
         from_address="Hans Maerki<buhtig.hans.maerki@ergoinfo.ch>",
-        # filename_summary_report=pathlib.Path(__file__),
-        filename_summary_report=pathlib.Path(
-            "/home/maerki/work_octoprobe/testbed_micropython/testresults/octoprobe_summary_report.html"
+        # filename_report=pathlib.Path(__file__),
+        filename_report=pathlib.Path(
+            "/home/maerki/work_octoprobe/testbed_micropython/testresults/octoprobe_pr_report.html"
         ),
     )
 

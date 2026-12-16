@@ -41,27 +41,6 @@ th.rot90-cell {
 }
 """
 
-HTML_SCRIPT_OPEN_DETAILS = """
-// Open all <details> containing the anchor - the anchor would not be visible otherwise.
-function openDetailsForHash() {
-    if (!location.hash) {
-        return;
-    }
-    const target = document.getElementById(decodeURIComponent(location.hash.substring(1)));
-    if (target === null) {
-        return;
-    }
-    for (let e = target; e !== null; e = e.parentElement) {
-        if (e.tagName === "DETAILS") {
-            e.open = true;
-        }
-    }
-    target.scrollIntoView();
-}
-window.addEventListener("hashchange", openDetailsForHash);
-window.addEventListener("DOMContentLoaded", openDetailsForHash);
-"""
-
 
 def link(
     label: str,

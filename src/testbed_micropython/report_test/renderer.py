@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import dataclasses
-import itertools
 import logging
 import pathlib
 import urllib.parse
@@ -20,17 +19,8 @@ from testbed_micropython.report_test.util_baseclasses import (
     Outcome,
     ResultTestGroup,
 )
-from testbed_micropython.report_test.util_html import (
-    HTML_SCRIPT_OPEN_DETAILS,
-    HTML_STYLE,
-    link,
-)
+from testbed_micropython.report_test.util_html import HTML_STYLE, link
 from testbed_micropython.report_test.util_testreport import Data
-from testbed_micropython.report_test.util_testreport_by_test import (
-    Group,
-    count_failed,
-    icon_test_outcome,
-)
 from testbed_micropython.report_test.util_testreport_pr import PrTable
 from testbed_micropython.report_test.util_testreport_summary import DataSummaryLine
 
@@ -145,8 +135,9 @@ class ReportRenderer:
             Example: octoprobe_detail_report.html, octoprobe_detail_report_include.html, octoprobe_detail_report.json.gz
             """
             filename_stems = (
+                # Legacy: not created anymore.
                 "octoprobe_pr_compact",
-                util_constants.FILENAME_OCTOPROBE_SUMMARY_REPORT_STEM,
+                "octoprobe_summary_report",
                 util_constants.FILENAME_OCTOPROBE_PR_REPORT_STEM,
                 util_constants.FILENAME_OCTOPROBE_DETAIL_REPORT_STEM,
             )
@@ -160,14 +151,6 @@ class ReportRenderer:
             filename_html = self.directory_results / f"{filename_stem}.html"
             filename_html.write_text(doc.render(), encoding="utf-8")
 
-        if util_constants.SKIP_OCTOPROBE_SUMMARY_REPORT:
-            write(
-                filename_stem=util_constants.FILENAME_OCTOPROBE_SUMMARY_REPORT_STEM,
-                doc=self._render_summary_report(
-                    title="Octoprobe summary report",
-                    action_url=action_url,
-                ),
-            )
         write(
             filename_stem=util_constants.FILENAME_OCTOPROBE_PR_REPORT_STEM,
             doc=self._render_pr_report(title="Octoprobe PR report"),
@@ -194,7 +177,7 @@ class ReportRenderer:
 
     def _render_detail_report_include(self, action_url: str | None) -> tags.div:
         """
-        A html fragment: The header of the summary report.
+        A html fragment: The header of the detail report.
         See: util_constants.FILENAME_OCTOPROBE_DETAIL_REPORT_INCLUDE
         """
         fragment = tags.div(cls="octoprobe-detail-report-include")
@@ -206,10 +189,7 @@ class ReportRenderer:
                     self._render_links(action_url=action_url)
             with tags.details(id="summary", cls="section"):
                 tags.summary("Summary")
-                self._render_summary(
-                    columns=_COLUMNS_GROUPS + _COLUMNS_TESTS,
-                    link_detail_filter=True,
-                )
+                self._render_summary(columns=_COLUMNS_GROUPS + _COLUMNS_TESTS)
             with tags.details(id="pr_report", cls="section"):
                 tags.summary("PR Report")
                 self._render_pr_report_section()
@@ -241,36 +221,6 @@ class ReportRenderer:
         doc.head.children.insert(0, tags.meta(charset="utf-8"))
         with doc.head:
             tags.style(HTML_STYLE)
-        return doc
-
-    def _render_summary_report(
-        self,
-        title: str,
-        action_url: str | None,
-    ) -> dominate.document:
-        doc = self._new_document(title=title)
-        with doc.head:
-            # Not in the PR report: Github strips <script>.
-            tags.script(raw(HTML_SCRIPT_OPEN_DETAILS))
-        with doc:
-            tags.h1(title)
-            self._render_header(action_url=action_url)
-            tags.h2("Summary")
-            self._render_summary(
-                columns=_COLUMNS_GROUPS + _COLUMNS_TESTS,
-                link_detail_filter=False,
-            )
-            tags.h2("Failures")
-            self._render_failures(only_failures=True)
-            self._render_testgroups_error()
-            self._render_testgroups(
-                title="Testsgroups which where skipped",
-                column_msg="Skip Reason",
-                icon=None,
-                testgroups=[
-                    (g, g.msg_skipped) for g in self.data.testgroups_success_ordered
-                ],
-            )
         return doc
 
     def _render_pr_report(self, title: str) -> dominate.document:
@@ -412,12 +362,6 @@ class ReportRenderer:
                                 )
                             )
 
-    def _render_header(self, action_url: str | None) -> None:
-        with tags.ul():
-            self._render_links(action_url=action_url)
-            self._render_testrun()
-            self._render_git_repo()
-
     def _render_links(self, action_url: str | None) -> None:
         children: list[tags.html_tag | str] = [
             link(
@@ -490,13 +434,10 @@ class ReportRenderer:
         self,
         *,
         columns: list[SummaryColumn],
-        link_detail_filter: bool,
     ) -> None:
         """
-        link_detail_filter:
-          True: 'Tests failed' links to 'octoprobe_detail_report.html' with
-            the filter preset by url parameters: see 'applyUrlParams()'.
-          False: 'Tests failed' links to the anchor in the summary report.
+        'Tests failed' links to 'octoprobe_detail_report.html' with
+        the filter preset by url parameters: see 'applyUrlParams()'.
         """
         rc = self.data.result_context
 
@@ -521,18 +462,13 @@ class ReportRenderer:
         def tests_failed(line: DataSummaryLine) -> tags.html_tag | str:
             if line.tests_failed == 0:
                 return ""
-            if link_detail_filter:
-                # 'tests_failed' counts failed runs: A test with a failed
-                # run has the outcome 'failed' or 'flaky'.
-                params = {"outcome": "failed,flaky"}
-                if line.group_label:
-                    params = {"testgroup": line.group_label, **params}
-                href = "?" + urllib.parse.urlencode(params, safe=",")
-                return tags.strong(tags.a(line.tests_failed, href=href))
+            # 'tests_failed' counts failed runs: A test with a failed
+            # run has the outcome 'failed' or 'flaky'.
+            params = {"outcome": "failed,flaky"}
             if line.group_label:
-                href = "#" + util_constants.anchor_testrunspec(label=line.group_label)
-                return tags.strong(tags.a(line.tests_failed, href=href))
-            return tags.strong(line.tests_failed)
+                params = {"testgroup": line.group_label, **params}
+            href = "?" + urllib.parse.urlencode(params, safe=",")
+            return tags.strong(tags.a(line.tests_failed, href=href))
 
         with tags.table():
             # 'Tests failed' is always the last column.
@@ -570,86 +506,6 @@ class ReportRenderer:
                         for column in columns:
                             tags.td(_hidezero(getattr(line, column.member_name)))
                         tags.td(tests_failed(line))
-
-    def _render_failures(self, only_failures: bool) -> None:
-        data = self.data
-
-        groups = data.summary_by_test(only_failures=only_failures)
-        # 'groups' is sorted by FUT
-        groups_by_fut = itertools.groupby(
-            groups, key=lambda group: group.testgroup.required_fut
-        )
-        for fut, groups_fut_iter in groups_by_fut:
-            groups_fut = list(groups_fut_iter)
-            outcomes_fut = [o for group in groups_fut for o in group.outcomes]
-            with tags.details(id=util_constants.anchor_fut(fut=fut)):
-                with tags.summary():
-                    tags.strong(
-                        icon_test_outcome(outcomes=outcomes_fut).html,
-                        f" FUT: {fut or 'unknown'}",
-                        _text_failed(count=count_failed(outcomes=outcomes_fut)),
-                    )
-                # <dd> is indented by default: No CSS required (Github strips CSS).
-                with tags.dl(), tags.dd():
-                    for group in groups_fut:
-                        self._render_failures_group(group=group)
-
-    def _render_failures_group(self, *, group: Group) -> None:
-        data = self.data
-        rc = data.result_context
-
-        with tags.details(id=group.group_anchor):
-            with tags.summary():
-                tags.strong(
-                    group.icon.html,
-                    " Testrunspec: ",
-                    group.testgroup.testgroup_html(result_context=rc),
-                    _text_failed(count=count_failed(outcomes=group.outcomes)),
-                )
-            self._render_failures_group_table(group=group)
-
-    def _render_failures_group_table(self, *, group: Group) -> None:
-        data = self.data
-        rc = data.result_context
-
-        if group.tentacle_reference:
-            tags.p(f"Reference: {group.tentacle_reference}")
-
-        with tags.table():
-            with tags.thead():
-                # Header row 1: mcu
-                with tags.tr():
-                    tags.th("Test", rowspan=2)
-                    columns = group.outcome_columns_sorted
-                    for outcome_column, colspan in util_dominate_table.iter_colums(
-                        columns=columns, key=lambda c: c.mcu
-                    ):
-                        tags.th(outcome_column.mcu, colspan=colspan)
-                # Header row 2: tentacle
-                with tags.tr():
-                    for outcome_column in group.outcome_columns_sorted:
-                        with tags.th():
-                            for i, header_line in enumerate(
-                                outcome_column.header_lines
-                            ):
-                                if i > 0:
-                                    tags.br()
-                                text(header_line)
-            with tags.tbody():
-                for outcomes_for_one_test in group:
-                    with tags.tr():
-                        tags.td(
-                            outcomes_for_one_test.icon.html,
-                            " ",
-                            outcomes_for_one_test.test_name_link(rc),
-                            cls="left",
-                        )
-                        for outcome_column in group.outcome_columns_sorted:
-                            outcomes_for_one_test.outcome_cell(
-                                outcome_column=outcome_column,
-                                fix_links=self._fix_links,
-                                xfail_file=data.xfail_file,
-                            )
 
     def _render_testgroups_error(self) -> None:
         self._render_testgroups(
@@ -701,12 +557,3 @@ class ReportRenderer:
                                 self._link_fixed(testgroup.log_output, label="logfile")
                             )
                             tags.td(tags.pre(tags.code(self._fix_links(msg))))
-
-
-def _text_failed(*, count: int) -> str:
-    """
-    Example: ' - 6 failed'
-    """
-    if count == 0:
-        return ""
-    return f" - {count} failed"

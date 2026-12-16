@@ -29,7 +29,7 @@ Features to support testing
 
 * Detect flakiness `--count`
 
-  Specifying `--count=3` will run every test 3 times. In the Summary Report, the 3 results will be presented aside (for example: pass fail pass).
+  Specifying `--count=3` will run every test 3 times. In the Detail Report, the 3 results will be presented aside (for example: pass fail pass).
 
 * Specify reference tentacle using `--reference=ESP32_C3_DEVKIT`
 

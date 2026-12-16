@@ -560,8 +560,8 @@ def report(
             receipients=emails,
             subject=f"[octoprobe/testbed_micropython] Testrun {label} done",
             from_address="Hans Maerki<buhtig.hans.maerki@ergoinfo.ch>",
-            filename_summary_report=directory_results
-            / f"{util_constants.FILENAME_OCTOPROBE_SUMMARY_REPORT_STEM}.html",
+            filename_report=directory_results
+            / f"{util_constants.FILENAME_OCTOPROBE_PR_REPORT_STEM}.html",
         )
 
     raise typer.Exit(rc)
