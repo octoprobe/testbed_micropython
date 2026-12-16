@@ -539,7 +539,7 @@ class TestRunner:
                     # Run test
                     #
                     logger.info(
-                        f"[COLOR_INFO]{async_target.target_unique_name}: Started test {self.test_bartender.testrun_specs.tests_progress}"
+                        f"[COLOR_INFO]{async_target.target_unique_name}: Test started {self.test_bartender.testrun_specs.get_tests_progress_detailed(duration_s=target_ctx.duration_s)}"
                     )
                     self.run_one_test(
                         async_target=async_target,

@@ -40,9 +40,34 @@ class TestRunSpecs(list[TestRunSpec]):
         return sum(testrun_spec.tests_todo for testrun_spec in self)
 
     @property
+    def tests_total_count(self) -> int:
+        return sum(testrun_spec.tsvs_total_count for testrun_spec in self)
+
+    @property
     def tests_progress(self) -> str:
-        tests_total_count = sum(testrun_spec.tsvs_total_count for testrun_spec in self)
-        return f"{self.tests_todo + 1}({tests_total_count})"
+        return f"{self.tests_todo + 1}({self.tests_total_count})"
+
+    def get_tests_progress_detailed(
+        self,
+        *,
+        duration_s: float,
+    ) -> str:
+        """
+        Example: '48(192) 12min'
+          48: remaining tests
+          192: total tests
+          12min: estimated remaining time
+
+        duration_s: Time since the testrun was started.
+        """
+        assert isinstance(duration_s, float)
+        tests_todo = self.tests_todo + 1
+        tests_started = self.tests_total_count - tests_todo
+        msg = f"{tests_todo}({self.tests_total_count})"
+        if tests_started > 0:
+            remaining_s = duration_s / tests_started * tests_todo
+            msg += f", {remaining_s / 60.0:0.0f}min remaining"
+        return msg
 
     def requires_reference_tentacle(self, tentacles: list[TentacleMicropython]) -> bool:
         """
