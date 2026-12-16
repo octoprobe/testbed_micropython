@@ -26,9 +26,10 @@ Example DetailTestgroup:
   }
 
 Example DetailTest:
-  {"tg": 3, "name": "basics/int_big.py", "outcome": "flaky", "runs": {"a": "failed", "b": "passed"}}
+  {"tg": 3, "name": "basics/int_big.py", "outcome": "xfailed", "runs": {"a": "failed", "b": "passed"}}
   * 'tg': the index into 'testgroups'.
-  * 'runs': the outcome of every testrun.
+  * 'outcome': 'xfailed' instead of 'failed' or 'flaky' if the test is listed in the xfail file.
+  * 'runs': the outcome of every testrun, never changed by the xfail file.
 
 The link to a test: {url_tests}{name}
   Example: https://github.com/hmaerki/fork_micropython/tree/alif-txidle-test-timing/tests/test_recursive_cp.sh
@@ -132,21 +133,35 @@ class DetailTest:
     Example: basics/int_big.py
     Empty if the testgroup has no test outcomes: For example 'error'.
     """
-    outcome: str
+    outcome: Outcome
     """
     The outcome of all testruns, 'flaky' if they differ.
+    'xfailed' instead of 'failed' or 'flaky' if the test is listed in the xfail file.
     Example: passed, failed, xfailed, skipped, error, flaky
     """
-    runs: dict[str, str]
+    runs: dict[str, Outcome]
     """
     testrun -> outcome. Example: {'a': 'failed', 'b': 'passed'}
+    Never changed by the xfail file.
     """
 
     @staticmethod
-    def factory(*, tg: int, name: str, runs: dict[str, str]) -> DetailTest:
-        merged = MergedOutcome([Outcome(o) for o in runs.values()])
+    def factory(
+        *,
+        tg: int,
+        name: str,
+        xfail: bool,
+        runs: dict[str, Outcome],
+    ) -> DetailTest:
+        """
+        xfail: True if the test is listed in the xfail file.
+        """
+        merged = MergedOutcome(list(runs.values()))
         assert merged.outcome is not None
-        outcome = merged.outcome.term
+        outcome = merged.outcome
+        if xfail and outcome in (Outcome.FAILED, Outcome.FLAKY):
+            # 'runs' stay unchanged: the detail report may show the outcome without xfail.
+            outcome = Outcome.XFAILED
         return DetailTest(
             tg=tg,
             name=name,
@@ -167,7 +182,7 @@ class DetailReport:
     Example: https://github.com/hmaerki/fork_micropython/tree/alif-txidle-test-timing/tests/
     Empty if the tests repository is not known.
     """
-    icons: dict[str, str]
+    icons: dict[Outcome, str]
     """
     outcome -> icon. Example: {'failed': '❌', 'error': '🔴'}
     """
@@ -193,11 +208,16 @@ class DetailReport:
         """
         directory_testresults: Example: tests/test_report_summary/reports/selfhosted_testrun_810
         label: Example: github_selfhosted_testrun_810
+        xfail_file: see util_xfail.filename_xfail().
+          The outcome 'failed' or 'flaky' of the tests listed becomes 'xfailed'.
+          'runs' are not changed.
         """
         assert isinstance(directory_testresults, pathlib.Path)
         data = Data.gather_json_files(
             directory_results=directory_testresults,
             xfail_file=xfail_file,
+            # 'runs' stay unchanged, see DetailTest.factory().
+            apply_xfail_file=False,
         )
 
         # The testruns ('a', 'b', 'c', ...) of a testgroup on a tentacle.
@@ -216,23 +236,32 @@ class DetailReport:
                 )
             )
             # test name -> testrun -> outcome
-            runs: dict[str, dict[str, str]] = {}
+            runs: dict[str, dict[str, Outcome]] = {}
             for testgroup in testgroups_of_testid:
                 run = DetailTestgroup.run(testgroup=testgroup)
                 for name, outcome in testgroup.test_outcomes.items():
                     runs.setdefault(name, {})[run] = outcome
+            testgroup = testgroups_of_testid[0]
             tests.extend(
-                DetailTest.factory(tg=tg, name=name, runs=runs_of_test)
+                DetailTest.factory(
+                    tg=tg,
+                    name=name,
+                    xfail=data.xfail_file is not None
+                    and data.xfail_file.match(
+                        testgroup=testgroup.testgroup,
+                        test_name=name,
+                        board_variant=testgroup.board_variant,
+                    ),
+                    runs=runs_of_test,
+                )
                 for name, runs_of_test in runs.items()
             )
 
-        outcomes = {test.outcome for test in tests} | {
-            outcome for test in tests for outcome in test.runs.values()
-        }
         return DetailReport(
             label=label,
             url_tests=data.result_context.url_test(python_test="") or "",
-            icons={outcome: Outcome(outcome).icon for outcome in sorted(outcomes)},
+            # All outcomes: the detail report may change the outcomes, see 'xfailed'.
+            icons={outcome: outcome.icon for outcome in sorted(Outcome)},
             futs={fut.name: fut.text for fut in EnumFut},
             fut_comments={fut.name: fut.comment for fut in EnumFut},
             testgroups=testgroups,

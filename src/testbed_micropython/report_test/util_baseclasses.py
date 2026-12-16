@@ -62,7 +62,7 @@ class Outcome(enum.StrEnum):
     XFAILED = OutcomeSpec(
         term="xfailed",
         topic=EnumTopic.TEST_OUTCOME,
-        icon="☑️",
+        icon="❎",
         comment="The test failed, but this was expected (xfail list).",
         severity=0,
         short="XFAIL",
@@ -160,6 +160,7 @@ class MergedOutcome:
 
     If there are multiple testruns for one test, this rule applies.
 
+    If any outcome is xfailed, this becomes the merged outcome: an xfailed test is never flaky.
     If all outcomes equal, this becomes merged outcome.
     else: flaky.
     """
@@ -172,6 +173,9 @@ class MergedOutcome:
 
     def push(self, outcome: Outcome) -> None:
         if outcome == Outcome.SKIPPED:
+            return
+        if Outcome.XFAILED in (self._outcome, outcome):
+            self._outcome = Outcome.XFAILED
             return
         if self._outcome is None:
             self._outcome = outcome
@@ -568,14 +572,14 @@ class ResultTestGroup:
         return self.msg_skipped != ""
 
     @property
-    def test_outcomes(self) -> dict[str, str]:
+    def test_outcomes(self) -> dict[str, Outcome]:
         """
         test name -> outcome of this testrun.
         A testgroup without outcomes provides one test without name: 'error' or 'skipped'.
         Example: {'basics/int_big.py': 'passed', 'basics/0prelim.py': 'xfailed'}
         """
         if len(self.outcomes) > 0:
-            return {o.name: o.outcome for o in self.outcomes}
+            return {o.name: Outcome(o.outcome) for o in self.outcomes}
         if self.is_error:
             return {"": Outcome.RUN_ERROR}
         if self.is_skip:
@@ -589,7 +593,7 @@ class ResultTestGroup:
         The key is the same for all testruns of a test: See 'AggregateOutcome.factory_merged()'.
         """
         for name, outcome in self.test_outcomes.items():
-            yield (self.testid, name), Outcome(outcome)
+            yield (self.testid, name), outcome
 
     @property
     def results_failed(self) -> list[ResultTestOutcome]:

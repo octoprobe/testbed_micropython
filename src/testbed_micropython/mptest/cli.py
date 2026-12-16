@@ -524,7 +524,7 @@ def report(
     xfail: TyperAnnotated[
         str,
         typer.Option(
-            help="xfail list filename. This will mark FAIL as XFAIL.",
+            help="xfail list filename, for example 'xfail_master_478.json'. This will mark FAIL as XFAIL.",
         ),
     ] = None,  # type: ignore
 ) -> None:

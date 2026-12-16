@@ -38,9 +38,9 @@
           <td></td>
           <td>7463</td>
           <td>1000</td>
-          <td></td>
+          <td>3</td>
           <td>
-            <strong><a href="?testgroup=RUN-TESTS_STANDARD&amp;outcome=failed,flaky">6</a></strong>
+            <strong><a href="?testgroup=RUN-TESTS_STANDARD&amp;outcome=failed,flaky">3</a></strong>
           </td>
         </tr>
         <tr>
@@ -85,24 +85,22 @@
           <td></td>
           <td>36</td>
           <td>125</td>
-          <td></td>
+          <td>3</td>
           <td>
-            <strong><a href="?testgroup=RUN-TESTS_EXTMOD_HARDWARE&amp;outcome=failed,flaky">34</a></strong>
+            <strong><a href="?testgroup=RUN-TESTS_EXTMOD_HARDWARE&amp;outcome=failed,flaky">31</a></strong>
           </td>
         </tr>
         <tr>
           <td class="left">Testing WLAN accesspoint and client (FUT_WLAN)</td>
           <td class="left"><a href="https://github.com/micropython/micropython/tree/df29703220d60ed0b51eec23cf6b40a9c7832d43/tests/run-multitests.py" rel="noopener" target="_blank" title="RUN-MULTITESTS_MULTINET">run-multitests.py multi_net/*.py</a></td>
-          <td><span title="flaky: Some tests passed, others failed.">〜</span></td>
+          <td><span title="passed: One or more tests passed.">✅</span></td>
           <td>6</td>
           <td></td>
           <td></td>
           <td>231</td>
           <td>14</td>
+          <td>1</td>
           <td></td>
-          <td>
-            <strong><a href="?testgroup=RUN-MULTITESTS_MULTINET&amp;outcome=failed,flaky">1</a></strong>
-          </td>
         </tr>
         <tr>
           <td class="left"></td>
@@ -125,9 +123,9 @@
           <td>1</td>
           <td>8035</td>
           <td>1164</td>
-          <td></td>
+          <td>7</td>
           <td>
-            <strong><a href="?outcome=failed,flaky">41</a></strong>
+            <strong><a href="?outcome=failed,flaky">34</a></strong>
           </td>
         </tr>
       </tbody>
@@ -154,7 +152,7 @@
           <td class="left" rowspan="3">esp32</td>
           <td class="left" title="0c30-ESP32_C3_DEVKIT">ESP32_C3_DEVKIT</td>
           <td></td>
-          <td><a class="icon-link" href="?fut=FUT_EXTMOD_HARDWARE&amp;mcu=esp32&amp;tentacle=0c30-ESP32_C3_DEVKIT&amp;outcome=failed" title="RUN-TESTS_EXTMOD_HARDWARE: failed">❌</a></td>
+          <td><a class="icon-link" href="?fut=FUT_EXTMOD_HARDWARE&amp;mcu=esp32&amp;tentacle=0c30-ESP32_C3_DEVKIT&amp;outcome=passed" title="RUN-TESTS_EXTMOD_HARDWARE: passed">✅</a></td>
           <td><a class="icon-link" href="?fut=FUT_WLAN&amp;mcu=esp32&amp;tentacle=0c30-ESP32_C3_DEVKIT&amp;outcome=passed" title="RUN-MULTITESTS_MULTINET: passed">✅</a></td>
           <td></td>
         </tr>
@@ -170,7 +168,7 @@ RUN-TESTS_STANDARD_VIA_MPY: error">🔴</a></td>
           <td class="left" title="2926-ESP32_C6_DEVKIT">ESP32_C6_DEVKIT</td>
           <td></td>
           <td></td>
-          <td><a class="icon-link" href="?fut=FUT_WLAN&amp;mcu=esp32&amp;tentacle=2926-ESP32_C6_DEVKIT&amp;outcome=flaky" title="RUN-MULTITESTS_MULTINET: flaky: 1 of 4 runs failed">〜</a></td>
+          <td><a class="icon-link" href="?fut=FUT_WLAN&amp;mcu=esp32&amp;tentacle=2926-ESP32_C6_DEVKIT&amp;outcome=passed" title="RUN-MULTITESTS_MULTINET: passed">✅</a></td>
           <td></td>
         </tr>
         <tr>
@@ -245,6 +243,9 @@ RUN-NATMODTESTS: passed">✅</a></td>
       </li>
       <li>
         <p>Duration: 3h 47min 1482ms/test</p>
+      </li>
+      <li>
+        <p>XFail: xfail_master_42.json</p>
       </li>
       <li>
         <p>Reference: 5f2c-RPI_PICO_W</p>

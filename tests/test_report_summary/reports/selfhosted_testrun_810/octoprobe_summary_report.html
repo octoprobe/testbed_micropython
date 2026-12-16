@@ -81,6 +81,9 @@ window.addEventListener("DOMContentLoaded", openDetailsForHash);
         <p>Duration: 3h 47min 1482ms/test</p>
       </li>
       <li>
+        <p>XFail: xfail_master_42.json</p>
+      </li>
+      <li>
         <p>Reference: 5f2c-RPI_PICO_W</p>
       </li>
       <li>
@@ -169,9 +172,9 @@ ed25ebe170 tests: Migrate complex skip logic to new &quot;requires:&quot; syntax
           <td></td>
           <td>7463</td>
           <td>1000</td>
-          <td></td>
+          <td>3</td>
           <td>
-            <strong><a href="#anchor_testrunspec_RUN-TESTS_STANDARD">6</a></strong>
+            <strong><a href="#anchor_testrunspec_RUN-TESTS_STANDARD">3</a></strong>
           </td>
         </tr>
         <tr>
@@ -216,24 +219,22 @@ ed25ebe170 tests: Migrate complex skip logic to new &quot;requires:&quot; syntax
           <td></td>
           <td>36</td>
           <td>125</td>
-          <td></td>
+          <td>3</td>
           <td>
-            <strong><a href="#anchor_testrunspec_RUN-TESTS_EXTMOD_HARDWARE">34</a></strong>
+            <strong><a href="#anchor_testrunspec_RUN-TESTS_EXTMOD_HARDWARE">31</a></strong>
           </td>
         </tr>
         <tr>
           <td class="left">Testing WLAN accesspoint and client (FUT_WLAN)</td>
           <td class="left"><a href="https://github.com/micropython/micropython/tree/df29703220d60ed0b51eec23cf6b40a9c7832d43/tests/run-multitests.py" rel="noopener" target="_blank" title="RUN-MULTITESTS_MULTINET">run-multitests.py multi_net/*.py</a></td>
-          <td><span title="flaky: Some tests passed, others failed.">〜</span></td>
+          <td><span title="passed: One or more tests passed.">✅</span></td>
           <td>6</td>
           <td></td>
           <td></td>
           <td>231</td>
           <td>14</td>
+          <td>1</td>
           <td></td>
-          <td>
-            <strong><a href="#anchor_testrunspec_RUN-MULTITESTS_MULTINET">1</a></strong>
-          </td>
         </tr>
         <tr>
           <td class="left"></td>
@@ -256,9 +257,9 @@ ed25ebe170 tests: Migrate complex skip logic to new &quot;requires:&quot; syntax
           <td>1</td>
           <td>8035</td>
           <td>1164</td>
-          <td></td>
+          <td>7</td>
           <td>
-            <strong>41</strong>
+            <strong>34</strong>
           </td>
         </tr>
       </tbody>
@@ -266,13 +267,13 @@ ed25ebe170 tests: Migrate complex skip logic to new &quot;requires:&quot; syntax
     <h2>Failures</h2>
     <details id="anchor_fut_FUT_MCU_ONLY">
       <summary>
-        <strong><span title="failed: All tests failed.">❌</span> FUT: FUT_MCU_ONLY - 6 failed</strong>
+        <strong><span title="failed: All tests failed.">❌</span> FUT: FUT_MCU_ONLY - 3 failed</strong>
       </summary>
       <dl>
         <dd>
           <details id="anchor_testrunspec_RUN-TESTS_STANDARD">
             <summary>
-              <strong><span title="failed: All tests failed.">❌</span> Testrunspec: <a href="https://github.com/micropython/micropython/tree/df29703220d60ed0b51eec23cf6b40a9c7832d43/tests/run-tests.py" rel="noopener" target="_blank" title="RUN-TESTS_STANDARD">run-tests.py</a> - 6 failed</strong>
+              <strong><span title="failed: All tests failed.">❌</span> Testrunspec: <a href="https://github.com/micropython/micropython/tree/df29703220d60ed0b51eec23cf6b40a9c7832d43/tests/run-tests.py" rel="noopener" target="_blank" title="RUN-TESTS_STANDARD">run-tests.py</a> - 3 failed</strong>
             </summary>
             <table>
               <thead>
@@ -294,31 +295,6 @@ ed25ebe170 tests: Migrate complex skip logic to new &quot;requires:&quot; syntax
               </thead>
               <tbody>
                 <tr>
-                  <td class="left"><span title="failed: All tests failed.">❌</span> <a href="https://github.com/micropython/micropython/tree/df29703220d60ed0b51eec23cf6b40a9c7832d43/tests/extmod/machine_mem_backup_slice.py" rel="noopener" target="_blank">extmod/machine_mem_backup_slice.py</a></td>
-                  <td>
-                    <sub>
-                      <em><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_STANDARD@1426-ESP32_H2_DEVKIT,a/logger_20_info.log" rel="noopener" target="_blank">pass</a></em>
-                    </sub>
-                  </td>
-                  <td>
-                    <em><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_STANDARD@1133-TEENSY40,a/logger_20_info.log" rel="noopener" target="_blank">skip</a></em>
-                  </td>
-                  <td>
-                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_STANDARD@3c2a-ARDUINO_NANO_33,a/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong> 
-                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_STANDARD@3c2a-ARDUINO_NANO_33,b/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong> 
-                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_STANDARD@3c2a-ARDUINO_NANO_33,c/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong>
-                  </td>
-                  <td>
-                    <em><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_STANDARD@5334-RPI_PICO2,a/logger_20_info.log" rel="noopener" target="_blank">skip</a></em>
-                  </td>
-                  <td>
-                    <em><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_STANDARD@5334-RPI_PICO2-RISCV,a/logger_20_info.log" rel="noopener" target="_blank">skip</a></em>
-                  </td>
-                  <td>
-                    <em><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_STANDARD@5f2c-RPI_PICO_W,a/logger_20_info.log" rel="noopener" target="_blank">skip</a></em>
-                  </td>
-                </tr>
-                <tr>
                   <td class="left"><span title="failed: All tests failed.">❌</span> <a href="https://github.com/micropython/micropython/tree/df29703220d60ed0b51eec23cf6b40a9c7832d43/tests/extmod/machine_uart_irq_txidle.py" rel="noopener" target="_blank">extmod/machine_uart_irq_txidle.py</a></td>
                   <td>
                     <em><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_STANDARD@1426-ESP32_H2_DEVKIT,a/logger_20_info.log" rel="noopener" target="_blank">skip</a></em>
@@ -331,8 +307,7 @@ ed25ebe170 tests: Migrate complex skip logic to new &quot;requires:&quot; syntax
                   <td>
                     <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_STANDARD@3c2a-ARDUINO_NANO_33,a/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong> 
                     <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_STANDARD@3c2a-ARDUINO_NANO_33,b/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong> 
-                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_STANDARD@3c2a-ARDUINO_NANO_33,c/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong><br>
-                    <sub>xfail_master_478.json</sub>
+                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_STANDARD@3c2a-ARDUINO_NANO_33,c/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong>
                   </td>
                   <td>
                     <sub>
@@ -358,13 +333,13 @@ ed25ebe170 tests: Migrate complex skip logic to new &quot;requires:&quot; syntax
     </details>
     <details id="anchor_fut_FUT_EXTMOD_HARDWARE">
       <summary>
-        <strong><span title="failed: All tests failed.">❌</span> FUT: FUT_EXTMOD_HARDWARE - 34 failed</strong>
+        <strong><span title="failed: All tests failed.">❌</span> FUT: FUT_EXTMOD_HARDWARE - 31 failed</strong>
       </summary>
       <dl>
         <dd>
           <details id="anchor_testrunspec_RUN-TESTS_EXTMOD_HARDWARE">
             <summary>
-              <strong><span title="failed: All tests failed.">❌</span> Testrunspec: <a href="https://github.com/micropython/micropython/tree/df29703220d60ed0b51eec23cf6b40a9c7832d43/tests/run-tests.py" rel="noopener" target="_blank" title="RUN-TESTS_EXTMOD_HARDWARE">run-tests.py --test-dirs=extmod_hardware</a> - 34 failed</strong>
+              <strong><span title="failed: All tests failed.">❌</span> Testrunspec: <a href="https://github.com/micropython/micropython/tree/df29703220d60ed0b51eec23cf6b40a9c7832d43/tests/run-tests.py" rel="noopener" target="_blank" title="RUN-TESTS_EXTMOD_HARDWARE">run-tests.py --test-dirs=extmod_hardware</a> - 31 failed</strong>
             </summary>
             <table>
               <thead>
@@ -395,14 +370,12 @@ ed25ebe170 tests: Migrate complex skip logic to new &quot;requires:&quot; syntax
                     </sub> 
                     <sub>
                       <em><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@0c30-ESP32_C3_DEVKIT,c/logger_20_info.log" rel="noopener" target="_blank">pass</a></em>
-                    </sub><br>
-                    <sub>xfail_master_478.json</sub>
+                    </sub>
                   </td>
                   <td>
                     <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@1133-TEENSY40,a/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong> 
                     <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@1133-TEENSY40,b/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong> 
-                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@1133-TEENSY40,c/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong><br>
-                    <sub>xfail_master_478.json</sub>
+                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@1133-TEENSY40,c/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong>
                   </td>
                   <td>
                     <em><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@3c2a-ARDUINO_NANO_33,a/logger_20_info.log" rel="noopener" target="_blank">skip</a></em> 
@@ -412,22 +385,27 @@ ed25ebe170 tests: Migrate complex skip logic to new &quot;requires:&quot; syntax
                   <td>
                     <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,a/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong> 
                     <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,b/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong> 
-                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,c/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong><br>
-                    <sub>xfail_master_478.json</sub>
+                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,c/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong>
                   </td>
                   <td>
                     <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,a/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong> 
                     <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,b/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong> 
-                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,c/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong><br>
-                    <sub>xfail_master_478.json</sub>
+                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,c/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong>
                   </td>
                 </tr>
                 <tr>
                   <td class="left"><span title="failed: All tests failed.">❌</span> <a href="https://github.com/micropython/micropython/tree/df29703220d60ed0b51eec23cf6b40a9c7832d43/tests/extmod_hardware/machine_pwm.py" rel="noopener" target="_blank">extmod_hardware/machine_pwm.py</a></td>
                   <td>
-                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@0c30-ESP32_C3_DEVKIT,a/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong> 
-                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@0c30-ESP32_C3_DEVKIT,b/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong> 
-                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@0c30-ESP32_C3_DEVKIT,c/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong>
+                    <sub>
+                      <em><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@0c30-ESP32_C3_DEVKIT,a/logger_20_info.log" rel="noopener" target="_blank">XFAIL</a></em>
+                    </sub> 
+                    <sub>
+                      <em><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@0c30-ESP32_C3_DEVKIT,b/logger_20_info.log" rel="noopener" target="_blank">XFAIL</a></em>
+                    </sub> 
+                    <sub>
+                      <em><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@0c30-ESP32_C3_DEVKIT,c/logger_20_info.log" rel="noopener" target="_blank">XFAIL</a></em>
+                    </sub><br>
+                    <sub>xfail_master_42.json</sub>
                   </td>
                   <td>
                     <sub>
@@ -448,14 +426,12 @@ ed25ebe170 tests: Migrate complex skip logic to new &quot;requires:&quot; syntax
                   <td>
                     <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,a/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong> 
                     <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,b/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong> 
-                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,c/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong><br>
-                    <sub>xfail_master_478.json</sub>
+                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,c/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong>
                   </td>
                   <td>
                     <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,a/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong> 
                     <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,b/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong> 
-                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,c/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong><br>
-                    <sub>xfail_master_478.json</sub>
+                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,c/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong>
                   </td>
                 </tr>
                 <tr>
@@ -469,7 +445,8 @@ ed25ebe170 tests: Migrate complex skip logic to new &quot;requires:&quot; syntax
                     </sub> 
                     <sub>
                       <em><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@0c30-ESP32_C3_DEVKIT,c/logger_20_info.log" rel="noopener" target="_blank">pass</a></em>
-                    </sub>
+                    </sub><br>
+                    <sub>xfail_master_42.json</sub>
                   </td>
                   <td>
                     <em><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@1133-TEENSY40,a/logger_20_info.log" rel="noopener" target="_blank">skip</a></em> 
@@ -484,14 +461,12 @@ ed25ebe170 tests: Migrate complex skip logic to new &quot;requires:&quot; syntax
                   <td>
                     <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,a/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong> 
                     <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,b/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong> 
-                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,c/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong><br>
-                    <sub>xfail_master_478.json</sub>
+                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,c/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong>
                   </td>
                   <td>
                     <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,a/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong> 
                     <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,b/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong> 
-                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,c/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong><br>
-                    <sub>xfail_master_478.json</sub>
+                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,c/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong>
                   </td>
                 </tr>
                 <tr>
@@ -515,8 +490,7 @@ ed25ebe170 tests: Migrate complex skip logic to new &quot;requires:&quot; syntax
                   <td>
                     <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@3c2a-ARDUINO_NANO_33,a/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong> 
                     <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@3c2a-ARDUINO_NANO_33,b/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong> 
-                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@3c2a-ARDUINO_NANO_33,c/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong><br>
-                    <sub>xfail_master_478.json</sub>
+                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@3c2a-ARDUINO_NANO_33,c/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong>
                   </td>
                   <td>
                     <em><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,a/logger_20_info.log" rel="noopener" target="_blank">skip</a></em> 
@@ -561,69 +535,12 @@ ed25ebe170 tests: Migrate complex skip logic to new &quot;requires:&quot; syntax
                   <td>
                     <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,a/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong> 
                     <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,b/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong> 
-                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,c/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong><br>
-                    <sub>xfail_master_478.json</sub>
+                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2,c/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong>
                   </td>
                   <td>
                     <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,a/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong> 
                     <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,b/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong> 
-                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,c/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong><br>
-                    <sub>xfail_master_478.json</sub>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </details>
-        </dd>
-      </dl>
-    </details>
-    <details id="anchor_fut_FUT_WLAN">
-      <summary>
-        <strong><span title="flaky: Some tests passed, others failed.">〜</span> FUT: FUT_WLAN - 1 failed</strong>
-      </summary>
-      <dl>
-        <dd>
-          <details id="anchor_testrunspec_RUN-MULTITESTS_MULTINET">
-            <summary>
-              <strong><span title="flaky: Some tests passed, others failed.">〜</span> Testrunspec: <a href="https://github.com/micropython/micropython/tree/df29703220d60ed0b51eec23cf6b40a9c7832d43/tests/run-multitests.py" rel="noopener" target="_blank" title="RUN-MULTITESTS_MULTINET">run-multitests.py multi_net/*.py</a> - 1 failed</strong>
-            </summary>
-            <p>Reference: 5f2c-RPI_PICO_W</p>
-            <table>
-              <thead>
-                <tr>
-                  <th rowspan="2">Test</th>
-                  <th colspan="3">esp32</th>
-                  <th colspan="1">rp2</th>
-                </tr>
-                <tr>
-                  <th>0c30-<br>ESP32_C3_DEVKIT-<br>instance1</th>
-                  <th>2926-<br>ESP32_C6_DEVKIT-<br>instance0</th>
-                  <th>2926-<br>ESP32_C6_DEVKIT-<br>instance1</th>
-                  <th>552b-<br>RPI_PICO2_W-<br>instance0</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="left"><span title="flaky: Some tests passed, others failed.">〜</span> <a href="https://github.com/micropython/micropython/tree/df29703220d60ed0b51eec23cf6b40a9c7832d43/tests/multi_net/udp_data.py" rel="noopener" target="_blank">multi_net/udp_data.py</a></td>
-                  <td>
-                    <sub>
-                      <em><a href="http://localhost:8000/selfhosted_testrun_810/RUN-MULTITESTS_MULTINET@0c30-ESP32_C3_DEVKIT-instance1,a/logger_20_info.log" rel="noopener" target="_blank">pass</a></em>
-                    </sub>
-                  </td>
-                  <td>
-                    <sub>
-                      <em><a href="http://localhost:8000/selfhosted_testrun_810/RUN-MULTITESTS_MULTINET@2926-ESP32_C6_DEVKIT-instance0,a/logger_20_info.log" rel="noopener" target="_blank">pass</a></em>
-                    </sub>
-                  </td>
-                  <td>
-                    <em><a href="http://localhost:8000/selfhosted_testrun_810/RUN-MULTITESTS_MULTINET@2926-ESP32_C6_DEVKIT-instance1,a/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></em> 
-                    <em><a href="http://localhost:8000/selfhosted_testrun_810/RUN-MULTITESTS_MULTINET@2926-ESP32_C6_DEVKIT-instance1,b/logger_20_info.log" rel="noopener" target="_blank">pass</a></em> 
-                    <em><a href="http://localhost:8000/selfhosted_testrun_810/RUN-MULTITESTS_MULTINET@2926-ESP32_C6_DEVKIT-instance1,c/logger_20_info.log" rel="noopener" target="_blank">pass</a></em>
-                  </td>
-                  <td>
-                    <sub>
-                      <em><a href="http://localhost:8000/selfhosted_testrun_810/RUN-MULTITESTS_MULTINET@552b-RPI_PICO2_W-instance0,a/logger_20_info.log" rel="noopener" target="_blank">pass</a></em>
-                    </sub>
+                    <strong><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_EXTMOD_HARDWARE@5334-RPI_PICO2-RISCV,c/logger_20_info.log" rel="noopener" target="_blank">FAIL</a></strong>
                   </td>
                 </tr>
               </tbody>

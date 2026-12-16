@@ -90,10 +90,13 @@ class OutcomesForOneTest(list[TestOutcome]):
         self,
         outcome_column: OutcomeColumn,
         fix_links: typing.Callable[[str], str],
-        xfail_files: util_xfail.XFailFiles,
+        xfail_file: util_xfail.XFailFile | None,
     ) -> tags.td:
+        """
+        xfail_file: If the test is listed, its filename is added to the cell.
+        """
         assert isinstance(outcome_column, OutcomeColumn)
-        assert isinstance(xfail_files, util_xfail.XFailFiles)
+        assert isinstance(xfail_file, util_xfail.XFailFile | None)
 
         outcomes = [
             outcome
@@ -154,12 +157,12 @@ class OutcomesForOneTest(list[TestOutcome]):
                 )
             )
 
-        for filename in xfail_files.get_filelist(
+        if xfail_file is not None and xfail_file.match(
             testgroup=self.testgroup.testgroup,
             test_name=self.test_name,
             board_variant=outcome_column.board_variant,
         ):
-            cell.add(tags.br(), tags.sub(filename))
+            cell.add(tags.br(), tags.sub(xfail_file.filename.name))
 
         return cell
 

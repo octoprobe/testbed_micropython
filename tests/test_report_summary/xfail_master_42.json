@@ -1,0 +1,23 @@
+{
+    "RUN-MULTITESTS_MULTINET": {
+        "multi_net/udp_data.py": [
+            "ESP32_C6_DEVKIT"
+        ]
+    },
+    "RUN-TESTS_EXTMOD_HARDWARE": {
+        "extmod_hardware/machine_pwm.py": [
+            "ESP32_C3_DEVKIT"
+        ],
+        "extmod_hardware/machine_uart_irq_break.py": [
+            "ESP32_C3_DEVKIT"
+        ]
+    },
+    "RUN-TESTS_STANDARD": {
+        "extmod/machine1.py": [
+            "ARDUINO_NANO_33"
+        ],
+        "extmod/machine_mem_backup_slice.py": [
+            "ARDUINO_NANO_33"
+        ]
+    }
+}

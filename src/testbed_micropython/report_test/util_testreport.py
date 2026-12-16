@@ -49,11 +49,6 @@ class Data:
     * 'mptest' command line parameters
     """
 
-    xfail_files: util_xfail.XFailFiles
-    """
-    The xfail lists under src/testbed_micropython/report_test/*.json
-    """
-
     xfail_file: util_xfail.XFailFile | None
     """
     The xfail file which was applied to mark FAILED as XFAILED
@@ -63,7 +58,6 @@ class Data:
 
     def __post_init__(self) -> None:
         assert isinstance(self.result_context, ResultContext)
-        assert isinstance(self.xfail_files, util_xfail.XFailFiles)
         assert isinstance(self.testgroups, list)
 
     def get_xfail_list(self) -> XFailList:
@@ -130,10 +124,14 @@ class Data:
     def gather_json_files(
         directory_results: pathlib.Path,
         xfail_file: str | None,
+        apply_xfail_file: bool = True,
     ) -> Data:
         """
         Loop over all testresults and collect and read json files.
         Return the collected data.
+
+        xfail_file: see util_xfail.filename_xfail().
+        apply_xfail_file: True: Replace FAILED with XFAILED for the tests in 'xfail_file'.
         """
 
         def collect_top() -> Data:
@@ -142,8 +140,7 @@ class Data:
             )
             return Data(
                 result_context=result_context,
-                xfail_file=util_xfail.XFailFile.factory_template(filename=xfail_file),
-                xfail_files=util_xfail.XFailFiles.factory_from_filesystem(),
+                xfail_file=util_xfail.XFailFile.factory_template(xfail_file=xfail_file),
             )
 
         data = collect_top()
@@ -168,13 +165,15 @@ class Data:
             """
             Replace FAILED with XFAILED
             """
+            if not apply_xfail_file:
+                return
             if data.xfail_file is None:
                 return
 
             for testgroup in data.testgroups:
                 for outcome in testgroup.outcomes:
                     if outcome.outcome == Outcome.FAILED:
-                        if data.xfail_file.xfail_list.match(
+                        if data.xfail_file.match(
                             testgroup=testgroup.testgroup,
                             test_name=outcome.name,
                             board_variant=testgroup.board_variant,

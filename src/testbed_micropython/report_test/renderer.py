@@ -95,6 +95,10 @@ class ReportRenderer:
         url_reports: str,
         xfail_file: str | None,
     ) -> None:
+        """
+        xfail_file: The xfail file which changes 'failed' to 'xfailed'.
+          See util_xfail.filename_xfail().
+        """
         assert isinstance(directory_results, pathlib.Path)
         assert isinstance(label, str)
         assert isinstance(url_reports, str)
@@ -644,7 +648,7 @@ class ReportRenderer:
                             outcomes_for_one_test.outcome_cell(
                                 outcome_column=outcome_column,
                                 fix_links=self._fix_links,
-                                xfail_files=data.xfail_files,
+                                xfail_file=data.xfail_file,
                             )
 
     def _render_testgroups_error(self) -> None:

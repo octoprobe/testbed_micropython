@@ -5,6 +5,20 @@ import json
 import pathlib
 
 DIRECTORY_OF_THIS_FILE = pathlib.Path(__file__).parent
+DIRECTORY_XFAIL = DIRECTORY_OF_THIS_FILE
+"""
+The directory of the xfail files, for example 'xfail_master_478.json'.
+'mptest report --xfail=xfail_master_478.json' selects one of them.
+"""
+
+
+def filename_xfail(*, xfail_file: str) -> pathlib.Path:
+    """
+    xfail_file: A filename in DIRECTORY_XFAIL, example: 'xfail_master_478.json'.
+      Or a path: the tests use their own xfail file, example: 'tests/test_report_summary/xfail_master_42.json'.
+    """
+    # An absolute path replaces 'DIRECTORY_XFAIL'.
+    return DIRECTORY_XFAIL / xfail_file
 
 
 class XFailGroup(dict[str, set[str]]):
@@ -68,34 +82,17 @@ class XFailFile:
         )
 
     @staticmethod
-    def factory_template(filename: str | None) -> XFailFile | None:
-        if filename is None:
+    def factory_template(*, xfail_file: str | None) -> XFailFile | None:
+        """
+        xfail_file: see filename_xfail().
+        """
+        if xfail_file is None:
             return None
-        return XFailFile.factory(DIRECTORY_OF_THIS_FILE / filename)
+        return XFailFile.factory(filename=filename_xfail(xfail_file=xfail_file))
 
-
-class XFailFiles(list[XFailFile]):
-    @staticmethod
-    def factory_from_filesystem() -> XFailFiles:
-        return XFailFiles(
-            [
-                XFailFile.factory(filename=filename)
-                for filename in DIRECTORY_OF_THIS_FILE.glob("*.json")
-            ]
+    def match(self, *, testgroup: str, test_name: str, board_variant: str) -> bool:
+        return self.xfail_list.match(
+            testgroup=testgroup,
+            test_name=test_name,
+            board_variant=board_variant,
         )
-
-    def get_filelist(
-        self,
-        testgroup: str,
-        test_name: str,
-        board_variant: str,
-    ) -> list[str]:
-        list_files: list[str] = []
-        for xfail_file in self:
-            if xfail_file.xfail_list.match(
-                testgroup=testgroup,
-                test_name=test_name,
-                board_variant=board_variant,
-            ):
-                list_files.append(xfail_file.filename.name)
-        return list_files

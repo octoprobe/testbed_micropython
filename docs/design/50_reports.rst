@@ -28,6 +28,10 @@ Test Outcome: passed/failed/skipped
       - ❌
       - All tests failed.
     * - Test outcome
+      - xfailed
+      - ❎
+      - Failed. But this is accepted.
+    * - Test outcome
       - skipped
       - ↷
       - Skipped.
@@ -45,6 +49,7 @@ Merged Outcome: flaky
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 If there are multiple testruns for one test, this rule applies.
 
+If any outcome is xfailed, this becomes merged outcome: an xfailed test is never flaky.
 If all outcomes equal, this becomes merged outcome.
 else: flaky.
 
@@ -65,6 +70,9 @@ Examples:
     * - ✅❌✅
       - 〜
       - Flaky
+    * - ✅❎✅
+      - ❎
+      - xfailed, never flaky
 
 Aggregate Outcome
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
