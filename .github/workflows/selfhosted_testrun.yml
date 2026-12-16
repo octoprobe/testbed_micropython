@@ -79,7 +79,7 @@ jobs:
     - name: Run mptest
       run: |
         . ~/.profile
-        mptest test --testresults=./testresults --micropython-tests=${{ inputs.repo_tests }} --firmware-build=${{ inputs.repo_firmware }} ${{ inputs.arguments }}
+        mptest test --label='github_${{ github.workflow }}_${{ github.run_number }}' --url-status=https://reports.octoprobe.org/status --testresults=./testresults --micropython-tests=${{ inputs.repo_tests }} --firmware-build=${{ inputs.repo_firmware }} ${{ inputs.arguments }}
 
         mkdir -p ./testresults/github_debug
         # env > ./testresults/github_debug/env.txt

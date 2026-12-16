@@ -58,6 +58,7 @@ This corresponds to
 
 URL_REPORTS = "https://reports.octoprobe.org"
 URL_REPORTS_UPLOAD = "https://reports.octoprobe.org/upload"
+URL_REPORTS_STATUS = "https://reports.octoprobe.org/status"
 URL_DOCS_PR_REPORT = "https://www.octoprobe.org/testbed_micropython/pr_report/"
 
 if True:

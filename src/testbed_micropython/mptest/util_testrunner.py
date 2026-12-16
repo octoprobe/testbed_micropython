@@ -69,6 +69,7 @@ from ..testrunspecs.run_natmodtests import NATMOD_EXAMPLES
 from ..testrunspecs.util_testarg import TestArg
 from ..util_firmware_mpbuild_interface import ArgsFirmware
 from .util_baseclasses import ArgsQuery
+from .util_notif_status import notif_status
 
 if typing.TYPE_CHECKING:
     from ..bartenders.test_bartender import (
@@ -219,6 +220,16 @@ class Args:
     Is only relevant for '--query-test'.
     Every test should be repeated 'count' time.
     """
+    label: str | None = None
+    """
+    Label of the testrun. For example 'github_selfhosted_testrun_876'.
+    None: Do not send status notifications.
+    """
+    url_status: str = util_constants.URL_REPORTS_STATUS
+    """
+    The progress of the testrun is sent to this url.
+    Empty string: Do not send status notifications.
+    """
 
     def __post_init__(self) -> None:
         assert isinstance(self.mp_test, ArgsMpTest | None)
@@ -233,6 +244,8 @@ class Args:
         assert isinstance(self.debug_skip_usb_error, bool)
         assert isinstance(self.reference_board, str)
         assert isinstance(self.count, int)
+        assert isinstance(self.label, str | None)
+        assert isinstance(self.url_status, str)
 
     @staticmethod
     def get_default_args(
@@ -538,8 +551,16 @@ class TestRunner:
                     #
                     # Run test
                     #
+                    progress = self.test_bartender.testrun_specs.get_tests_progress_detailed(
+                        duration_s=target_ctx.duration_s
+                    )
                     logger.info(
-                        f"[COLOR_INFO]{async_target.target_unique_name}: Test started {self.test_bartender.testrun_specs.get_tests_progress_detailed(duration_s=target_ctx.duration_s)}"
+                        f"[COLOR_INFO]{async_target.target_unique_name}: Test started {progress}"
+                    )
+                    notif_status(
+                        url=self.args.url_status,
+                        label=self.args.label,
+                        progress=progress,
                     )
                     self.run_one_test(
                         async_target=async_target,

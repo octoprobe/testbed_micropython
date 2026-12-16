@@ -47,6 +47,13 @@ logger = logging.getLogger(__name__)
 # Required is: typing_extensions.Annotated
 TyperAnnotated = typing.Annotated
 
+OptionLabel = TyperAnnotated[
+    str,
+    typer.Option(
+        help="Label of the testrun, used to store the results and to report the progress ('mptest test' and 'mptest report' should use the same label). For example 'github_selfhosted_testrun_876' or 'notebook_hans-20250422-123322'.",
+    ),
+]
+
 # mypy: disable-error-code="valid-type"
 # This will disable this warning:
 #   op.py:58: error: Variable "octoprobe.scripts.op.TyperAnnotated" is not valid as a type  [valid-type]
@@ -370,6 +377,13 @@ def test(
             help="The tests aborts if an error appears in journalctl. Setting this option will just print a warning but the test will continue."
         ),
     ] = False,  # noqa: UP007
+    label: OptionLabel = None,  # type: ignore
+    url_status: TyperAnnotated[
+        str,
+        typer.Option(
+            help="The progress of the testrun is sent to this url. Only if '--label' is given. Empty string will skip.",
+        ),
+    ] = util_constants.URL_REPORTS_STATUS,
 ) -> None:
     if reference_board is None:
         reference_board = constants.DEFAULT_REFERENCE_BOARD
@@ -416,6 +430,8 @@ def test(
             debug_skip_usb_error=debug_skip_usb_error,
             reference_board=reference_board,
             count=count,
+            label=label,
+            url_status=url_status,
         )
         testrunner = util_testrunner.TestRunner(args=args)
         logger.info(f"{' '.join(sys.argv)}")
@@ -492,12 +508,7 @@ def report(
             help="Location of the final reports. This is where the links in the reports should point to.",
         ),
     ] = util_constants.URL_REPORTS,
-    label: TyperAnnotated[
-        str,
-        typer.Option(
-            help="Label to be used for store the results. For example 'notebook_hans-20250422-123322'.",
-        ),
-    ] = None,  # type: ignore
+    label: OptionLabel = None,  # type: ignore
     action_url: TyperAnnotated[
         str,
         typer.Option(
