@@ -31,6 +31,9 @@ Terminology
       - ❌ ``failed``
       - All test executions failed
     * - Test outcome
+      - ✅‡ ``xfailed``
+      - Test failed or was flaky, but is known to fail.
+    * - Test outcome
       - ↷ ``skipped``
       - Test was skipped
     * - Test run
