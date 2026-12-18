@@ -55,6 +55,7 @@ class Data:
     def __post_init__(self) -> None:
         assert isinstance(self.result_context, ResultContext)
         assert isinstance(self.testgroups, list)
+        assert isinstance(self.xfailed_file, util_xfailed.XFailedFile | None)
 
     def get_xfailed_list(self) -> XFailedList:
         r = XFailedList()
@@ -104,10 +105,20 @@ class Data:
             f"{1000.0 * self.result_context.time_duration_s / tests_total:0.0f}ms/test"
         )
 
+    def get_is_xfailed(
+        self, *, testgroup: str, test_name: str, board_variant: str
+    ) -> bool:
+        if self.xfailed_file is None:
+            return False
+        return self.xfailed_file.match(
+            testgroup=testgroup,
+            test_name=test_name,
+            board_variant=board_variant,
+        )
+
     @staticmethod
     def gather_json_files(
         directory_results: pathlib.Path,
-        xfailed_file: str | None,
     ) -> Data:
         """
         Loop over all testresults and collect and read json files.
@@ -121,12 +132,11 @@ class Data:
             result_context = ResultContext.factory(
                 directory_results / FILENAME_CONTEXT_JSON
             )
-            return Data(
-                result_context=result_context,
-                xfailed_file=util_xfailed.XFailedFile.factory_template(
-                    xfailed_file=xfailed_file
-                ),
+            xfailed_file = result_context.xfailed_file
+            _xfailed_file = util_xfailed.XFailedFile.factory_template(
+                xfailed_file=xfailed_file
             )
+            return Data(result_context=result_context, xfailed_file=_xfailed_file)
 
         data = collect_top()
 
@@ -246,7 +256,6 @@ class ReportTests:
             directory_results=self.testresults_directory,
             label=self.testresults_directory.name,
             url_reports=self.url_reports,
-            xfailed_file=self.result_context.xfailed_file,
         )
         renderer.render()
 

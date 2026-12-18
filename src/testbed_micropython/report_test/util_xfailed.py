@@ -2,7 +2,11 @@ from __future__ import annotations
 
 import dataclasses
 import json
+import logging
+import os
 import pathlib
+
+logger = logging.getLogger(__name__)
 
 DIRECTORY_OF_THIS_FILE = pathlib.Path(__file__).parent
 DIRECTORY_XFAILED = DIRECTORY_OF_THIS_FILE
@@ -10,15 +14,6 @@ DIRECTORY_XFAILED = DIRECTORY_OF_THIS_FILE
 The directory of the xfailed files, for example 'xfailed_master_478.json'.
 'mptest report --xfailed=xfailed_master_478.json' selects one of them.
 """
-
-
-def filename_xfailed(*, xfailed_file: str) -> pathlib.Path:
-    """
-    xfailed_file: A filename in DIRECTORY_XFAILED, example: 'xfailed_master_478.json'.
-      Or a path: the tests use their own xfailed file.
-    """
-    # An absolute path replaces 'DIRECTORY_XFAILED'.
-    return DIRECTORY_XFAILED / xfailed_file
 
 
 class XFailedGroup(dict[str, set[str]]):
@@ -86,11 +81,28 @@ class XFailedFile:
     @staticmethod
     def factory_template(*, xfailed_file: str | None) -> XFailedFile | None:
         """
-        xfailed_file: see filename_xfailed().
+        xfailed_file: A filename in DIRECTORY_XFAILED, example: 'xfailed_master_478.json'.
+        Or a path: the tests use their own xfailed file.
         """
         if xfailed_file is None:
             return None
-        return XFailedFile.factory(filename=filename_xfailed(xfailed_file=xfailed_file))
+
+        _directory = os.environ.get("DIRECTORY_XFAILED")
+        if _directory is not None:
+            logger.info(f"environ[{DIRECTORY_XFAILED}]: {_directory}")
+            directory = pathlib.Path(_directory)
+        else:
+            directory = DIRECTORY_XFAILED
+
+        if not directory.is_dir():
+            logger.warning(f"{directory}: Does not exist!")
+            return None
+
+        filename = directory / xfailed_file
+        if not filename.is_file():
+            logger.warning(f"{filename}: Is not a file!")
+            return None
+        return XFailedFile.factory(filename=filename)
 
     def match(self, *, testgroup: str, test_name: str, board_variant: str) -> bool:
         return self.xfailed_list.match(

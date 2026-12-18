@@ -62,8 +62,6 @@ def _test_reports(directory_testcase: pathlib.Path) -> None:
     assert isinstance(directory_testcase, pathlib.Path)
     init_logging()
 
-    xfailed_file = _xfailed_file(directory_testcase=directory_testcase)
-
     # ReportRenderer.render() deletes all 'octoprobe_detail_report*' files:
     # It must run before the detail report json is written.
     filenames_html = [
@@ -77,7 +75,6 @@ def _test_reports(directory_testcase: pathlib.Path) -> None:
         directory_results=directory_testcase,
         label=directory_testcase.stem,
         url_reports="http://localhost:8000",
-        xfailed_file=xfailed_file,
     )
     renderer.write_xfailed_template()
     renderer.render(
@@ -94,7 +91,6 @@ def _test_reports(directory_testcase: pathlib.Path) -> None:
     report = DetailReport.factory(
         directory_testresults=directory_testcase,
         label=directory_testcase.stem,
-        xfailed_file=xfailed_file,
     )
     filename_json.write_text(report.json() + "\n")
 

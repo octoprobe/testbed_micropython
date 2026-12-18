@@ -24,9 +24,8 @@ from octoprobe.util_pyudev import UDEV_POLLER_LAZY
 from octoprobe.util_tentacle_label import label_renderer
 
 from testbed_micropython.constants import DIRECTORY_TESTRESULTS_DEFAULT, EnumFut
-from testbed_micropython.report_test import util_constants, util_xfailed
+from testbed_micropython.report_test import util_constants
 from testbed_micropython.report_test.renderer import ReportRenderer
-from testbed_micropython.report_test.util_baseclasses import ResultContext
 from testbed_micropython.report_test.util_push_testresults import (
     DirectoryManualWorkflow,
     TarAndHttpsPush,
@@ -400,12 +399,6 @@ def test(
         debug_fast_fake_tests = False
     if debug_skip_usb_error is None:
         debug_skip_usb_error = False
-    if xfailed is not None:
-        filename_xfailed = util_xfailed.filename_xfailed(xfailed_file=xfailed)
-        if not filename_xfailed.is_file():
-            raise typer.BadParameter(
-                f"File not found: {filename_xfailed}", param_hint="--xfailed"
-            )
     try:
         directory_results = assert_valid_testresults(testresults)
         args = util_testrunner.Args(
@@ -554,9 +547,6 @@ def report(
         directory_results=directory_results,
         label=label,
         url_reports=url_reports,
-        xfailed_file=ResultContext.factory(
-            directory_results / util_constants.FILENAME_CONTEXT_JSON
-        ).xfailed_file,
     )
     renderer.write_xfailed_template()
     renderer.render(action_url=action_url)
@@ -616,9 +606,6 @@ def reports(
             directory_results=directory_results,
             label=directory_results.name,
             url_reports=url_reports,
-            xfailed_file=ResultContext.factory(
-                directory_results / util_constants.FILENAME_CONTEXT_JSON
-            ).xfailed_file,
         )
         renderer.render()
 

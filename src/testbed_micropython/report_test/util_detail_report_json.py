@@ -48,7 +48,6 @@ import json
 import pathlib
 
 from testbed_micropython.constants import EnumFut
-from testbed_micropython.report_test import util_xfailed
 from testbed_micropython.report_test.util_baseclasses import (
     MergedOutcome,
     Outcome,
@@ -151,7 +150,7 @@ class DetailTest:
         *,
         tg: int,
         name: str,
-        xfailed: bool,
+        is_xfailed: bool,
         runs: dict[str, Outcome],
     ) -> DetailTest:
         """
@@ -160,7 +159,7 @@ class DetailTest:
         merged = MergedOutcome(list(runs.values()))
         assert merged.outcome is not None
         outcome = merged.outcome
-        if xfailed and outcome in (Outcome.FAILED, Outcome.FLAKY):
+        if is_xfailed and outcome in (Outcome.FAILED, Outcome.FLAKY):
             # 'runs' stay unchanged: the detail report may show the outcome without xfailed.
             outcome = Outcome.XFAILED
         return DetailTest(
@@ -204,7 +203,6 @@ class DetailReport:
         *,
         directory_testresults: pathlib.Path,
         label: str,
-        xfailed_file: str | None = None,
     ) -> DetailReport:
         """
         directory_testresults: Example: tests/test_reports/reports/selfhosted_testrun_810
@@ -215,11 +213,7 @@ class DetailReport:
         """
         assert isinstance(directory_testresults, pathlib.Path)
         # 'runs' stay unchanged: the xfailed file is not applied, see DetailTest.factory().
-        data = Data.gather_json_files(
-            directory_results=directory_testresults,
-            xfailed_file=None,
-        )
-        xfailed = util_xfailed.XFailedFile.factory_template(xfailed_file=xfailed_file)
+        data = Data.gather_json_files(directory_results=directory_testresults)
 
         # The testruns ('a', 'b', 'c', ...) of a testgroup on a tentacle.
         # Example testid: 'RUN-TESTS_STANDARD@3c2a-ARDUINO_NANO_33'
@@ -229,7 +223,7 @@ class DetailReport:
 
         testgroups: list[DetailTestgroup] = []
         tests: list[DetailTest] = []
-        for tg, testgroups_of_testid in enumerate(testruns.values()):
+        for tg0, testgroups_of_testid in enumerate(testruns.values()):
             testgroups.append(
                 DetailTestgroup.factory(
                     testgroups=testgroups_of_testid,
@@ -243,20 +237,19 @@ class DetailReport:
                 for name, outcome in testgroup.test_outcomes.items():
                     runs.setdefault(name, {})[run] = outcome
             testgroup = testgroups_of_testid[0]
+
             tests.extend(
-                # TODO(hans): Why this complexity?
                 DetailTest.factory(
-                    tg=tg,
-                    name=name,
-                    xfailed=xfailed is not None
-                    and xfailed.match(
+                    tg=tg0,
+                    name=test_name,
+                    is_xfailed=data.get_is_xfailed(
                         testgroup=testgroup.testgroup,
-                        test_name=name,
+                        test_name=test_name,
                         board_variant=testgroup.board_variant,
                     ),
                     runs=runs_of_test,
                 )
-                for name, runs_of_test in runs.items()
+                for test_name, runs_of_test in runs.items()
             )
 
         return DetailReport(

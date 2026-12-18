@@ -83,7 +83,6 @@ class ReportRenderer:
         directory_results: pathlib.Path,
         label: str,
         url_reports: str,
-        xfailed_file: str | None,
     ) -> None:
         """
         xfailed_file: The xfailed file which changes 'failed' to 'xfailed'.
@@ -92,15 +91,11 @@ class ReportRenderer:
         assert isinstance(directory_results, pathlib.Path)
         assert isinstance(label, str)
         assert isinstance(url_reports, str)
-        assert isinstance(xfailed_file, str | None)
 
         self.directory_results = directory_results
         self.label = label
         self.url_reports = url_reports
-        self.data = Data.gather_json_files(
-            directory_results=directory_results,
-            xfailed_file=xfailed_file,
-        )
+        self.data = Data.gather_json_files(directory_results=directory_results)
         self.list_directory_expansion: list[tuple[str, str]] = []
         self._init()
 
