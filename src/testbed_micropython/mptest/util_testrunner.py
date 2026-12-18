@@ -603,7 +603,8 @@ class TestRunner:
                         )
                         report_tasks.append(async_target_test.report_task)
                         progress = self.test_bartender.testrun_specs.get_progress().get_text_detailed(
-                            duration_s=target_ctx.duration_s
+                            directory_results=self.args.directory_results,
+                            duration_s=target_ctx.duration_s,
                         )
                         logger.info(
                             f"[COLOR_INFO]{async_target.target_unique_name}: Test finished {progress}"

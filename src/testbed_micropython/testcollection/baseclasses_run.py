@@ -5,12 +5,16 @@ Classes required to describe the tests to be run.
 from __future__ import annotations
 
 import dataclasses
+import pathlib
+import time
 import typing
 from collections.abc import Iterator
 
 from ..tentacle_spec import TentacleMicropython
 from .baseclasses_spec import ConnectedTentacles
 from .testrun_specs import TestRun, TestRunSpec
+
+FILENAME_DEBUG_PROGRESS = "debug_progress.txt"
 
 
 @dataclasses.dataclass(frozen=True, slots=True)
@@ -22,7 +26,12 @@ class Progress:
     def text(self) -> str:
         return f"{self.tests_todo_count + 1}({self.tests_total_count})"
 
-    def get_text_detailed(self, *, duration_s: float) -> str:
+    def get_text_detailed(
+        self,
+        *,
+        directory_results: pathlib.Path,
+        duration_s: float,
+    ) -> str:
         """
         Example: '48(192), 12min remaining'
           48: remaining tests
@@ -31,7 +40,9 @@ class Progress:
 
         duration_s: Time since the testrun was started.
         """
+        assert isinstance(directory_results, pathlib.Path)
         assert isinstance(duration_s, float)
+
         tests_todo_count = self.tests_todo_count
         tests_done_count = self.tests_total_count - tests_todo_count
         msg = f"{tests_todo_count}({self.tests_total_count})"
@@ -39,6 +50,19 @@ class Progress:
             duration_per_test_s = duration_s / tests_done_count
             duration_todo_s = tests_todo_count * duration_per_test_s
             msg += f", {duration_todo_s / 60.0:0.0f}min remaining"
+
+        def append_progress_file() -> None:
+            """
+            Appends a line to 'directory_results/debug_progress.txt'.
+            Example: '2026-12-18_14-05-33<tab>1438.9<tab>192<tab>48<tab>48(192), 12min remaining'
+            """
+            timestamp = time.strftime("%Y-%m-%d_%H-%M-%S")
+            line = f"{timestamp}\t{duration_s:0.1f}\t{self.tests_total_count}\t{tests_todo_count}\t{msg}\n"
+            with (directory_results / FILENAME_DEBUG_PROGRESS).open("a") as f:
+                f.write(line)
+
+        if True:
+            append_progress_file()
         return msg
 
 
