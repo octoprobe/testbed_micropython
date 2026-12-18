@@ -77,14 +77,18 @@ jobs:
         uv pip install --upgrade -e .
 
     - name: Run mptest
+      env:
+        # Passed via env: Inlining '${{ toJson(...) }}' into the script breaks if a value contains a single quote.
+        GITHUB_CONTEXT_JSON: ${{ toJson(github) }}
+        INPUTS_CONTEXT_JSON: ${{ toJson(inputs) }}
       run: |
         . ~/.profile
         mptest test --label='github_${{ github.workflow }}_${{ github.run_number }}' --url-status=https://reports.octoprobe.org/status --testresults=./testresults --micropython-tests=${{ inputs.repo_tests }} --firmware-build=${{ inputs.repo_firmware }} ${{ inputs.arguments }}
 
         mkdir -p ./testresults/github_debug
         # env > ./testresults/github_debug/env.txt
-        echo '${{ toJson(github) }}' > ./testresults/github_debug/github.json
-        echo '${{ toJson(inputs) }}' > ./testresults/github_debug/inputs.json
+        printf '%s\n' "$GITHUB_CONTEXT_JSON" > ./testresults/github_debug/github.json
+        printf '%s\n' "$INPUTS_CONTEXT_JSON" > ./testresults/github_debug/inputs.json
         echo Backlink: '${{ github.event.repository.html_url }}/actions/runs/${{ github.run_id }}'
       timeout-minutes: 600.0
 
