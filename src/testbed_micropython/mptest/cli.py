@@ -362,7 +362,7 @@ def test(
         typer.Option(
             help="Limit parallel jobs. 0: No limit on job count. Limiting parallel jobs might reduce stability issues.",
         ),
-    ] = 6,  # noqa: UP007
+    ] = 0,  # noqa: UP007
     debug_fast_fake_tests: TyperAnnotated[
         bool | None,
         typer.Option(help="Run some fast faketest"),
