@@ -639,7 +639,6 @@ v1.0: initial
     futs=[
         EnumFut.FUT_MCU_ONLY,
         EnumFut.FUT_EXTMOD_HARDWARE,
-        EnumFut.FUT_WLAN,
         EnumFut.FUT_BLE,
     ],
     mcu_usb_id=util_mcu_esp.ESP32_H2_USB_ID,

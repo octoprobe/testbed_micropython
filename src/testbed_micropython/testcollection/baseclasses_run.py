@@ -24,7 +24,12 @@ class Progress:
 
     @property
     def text(self) -> str:
-        return f"{self.tests_todo_count + 1}({self.tests_total_count})"
+        """
+        Example: '48(192)'
+          48: remaining tests
+          192: total tests
+        """
+        return f"{self.tests_todo_count}({self.tests_total_count})"
 
     def get_text_detailed(
         self,
@@ -45,7 +50,7 @@ class Progress:
 
         tests_todo_count = self.tests_todo_count
         tests_done_count = self.tests_total_count - tests_todo_count
-        msg = f"{tests_todo_count}({self.tests_total_count})"
+        msg = self.text
         if tests_done_count > 0:
             duration_per_test_s = duration_s / tests_done_count
             duration_todo_s = tests_todo_count * duration_per_test_s

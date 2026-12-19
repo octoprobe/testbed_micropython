@@ -138,7 +138,7 @@ TESTRUNSPEC_RUNTESTS_STANDARD = TestRunSpec(
     required_fut=EnumFut.FUT_MCU_ONLY,
     requires_reference_tentacle=False,
     testrun_class=TestRunRunTests,
-    timeout_s=60 * 60.0 + TIMEOUT_FLASH_S,
+    timeout_s=15 * 60.0 + TIMEOUT_FLASH_S,
 )
 
 TESTRUNSPEC_RUNTESTS_STANDARD_VIA_MPY = TestRunSpec(
@@ -150,7 +150,7 @@ TESTRUNSPEC_RUNTESTS_STANDARD_VIA_MPY = TestRunSpec(
     required_fut=EnumFut.FUT_MCU_ONLY,
     requires_reference_tentacle=False,
     testrun_class=TestRunRunTests,
-    timeout_s=60 * 60.0 + TIMEOUT_FLASH_S,
+    timeout_s=15 * 60.0 + TIMEOUT_FLASH_S,
 )
 
 TESTRUNSPEC_RUNTESTS_STANDARD_NATIVE = TestRunSpec(
@@ -162,7 +162,7 @@ TESTRUNSPEC_RUNTESTS_STANDARD_NATIVE = TestRunSpec(
     required_fut=EnumFut.FUT_MCU_ONLY,
     requires_reference_tentacle=False,
     testrun_class=TestRunRunTests,
-    timeout_s=60 * 60.0 + TIMEOUT_FLASH_S,
+    timeout_s=15 * 60.0 + TIMEOUT_FLASH_S,
 )
 
 TESTRUNSPEC_RUNTESTS_EXTMOD_HARDWARE = TestRunSpec(
