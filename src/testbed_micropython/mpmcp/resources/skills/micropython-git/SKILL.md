@@ -1,5 +1,5 @@
 ---
-name: git
+name: micropython-git
 description: >-
   How to clone the MicroPython repository.
 ---

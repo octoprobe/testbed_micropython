@@ -14,15 +14,16 @@ from __future__ import annotations
 import pathlib
 import sys
 
+from mcp.extensions.skills.server import Skills
 from mcp.server.mcpserver import MCPServer
 
 from testbed_micropython import __version__
 
-from . import util_mcp_logging, util_mcp_skills
+from . import util_mcp_logging
 
 DIRECTORY_OF_THIS_FILE = pathlib.Path(__file__).parent
 DIRECTORY_RESOURCES = DIRECTORY_OF_THIS_FILE / "resources"
-SKILL_CATALOG = util_mcp_skills.SkillCatalog(DIRECTORY_RESOURCES / "skills")
+DIRECTORY_SKILLS = DIRECTORY_RESOURCES / "skills"
 
 
 def mpmcp_executable() -> pathlib.Path:
@@ -44,8 +45,7 @@ mcp = MCPServer(
     name="testbed_micropython",
     version=__version__,
     instructions=instructions(),
-    resources=list(SKILL_CATALOG.resources()),
-    extensions=[SKILL_CATALOG.extension()],
+    extensions=[Skills(DIRECTORY_SKILLS)],
 )
 
 
