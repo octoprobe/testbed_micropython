@@ -687,7 +687,7 @@ v1.0: initial
 """,
     solder_version_latest="v1.0",
     tentacle_type=EnumTentacleType.TENTACLE_MCU,
-    tentacle_tag="ESP32_P4_DEVKIT",
+    tentacle_tag="ESP32_P4_WIFI6_WAVESHARE",
     futs=[
         EnumFut.FUT_MCU_ONLY,
         EnumFut.FUT_EXTMOD_HARDWARE,
@@ -695,8 +695,7 @@ v1.0: initial
         EnumFut.FUT_BLE,
     ],
     mcu_usb_id=util_mcu_esp.ESP32_P4_USB_ID,
-    tags="board=ESP32_GENERIC_P4,build_variants=C5_WIFI,mcu=esp32,programmer=esptool"
-    + TAG_TIER1,
+    tags="board=WAVESHARE_ESP32_P4_WIFI6_DB,mcu=esp32,programmer=esptool" + TAG_TIER1,
     programmer_args=[
         "--chip=esp32p4",
         "--baud=460800",
