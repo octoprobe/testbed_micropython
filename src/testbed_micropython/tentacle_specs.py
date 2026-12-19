@@ -666,7 +666,13 @@ See: https://docs.waveshare.com/assets/images/ESP32-P4-WIFI6-DB-details-inter-bf
 See: https://github.com/waveshareteam/ESP32-P4-WIFI6-DB/raw/main/hardware/ESP32-P4-WIFI6-DB.pdf
 
 C5 wireless coprocessor:
-  * https://github.com/waveshareteam/ESP32-P4-WIFI6-DB/blob/main/firmware/ESP32-C5/esp32-c5-slave-260623.bin
+  * Factory firmware (ESP-Hosted 2.12.0):
+    https://github.com/waveshareteam/ESP32-P4-WIFI6-DB/blob/main/firmware/ESP32-C5/esp32-c5-slave-260623.bin
+  * Tentacle 202a: Updated to ESP-Hosted 2.13.1 on 2026-12-19, matching the host side of MicroPython.
+    With 2.12.0, multi_wlan/01_ap_sta.py fails (the AP does not disconnect the station).
+    Update via SDIO from the P4 (no extra hardware):
+    https://github.com/espressif/esp-hosted-mcu/tree/main/examples/host_performs_slave_ota
+  * https://www.octoprobe.org/testbed_micropython/fixes_for_known_problems/10_flashing_ESP32_P4_WIFI6_WAVESHARE.html
 
 Connections
 

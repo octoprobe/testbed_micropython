@@ -1,6 +1,15 @@
 Fixes for known problems
 ===============================
 
+More fixes
+----------
+
+.. toctree::
+   :glob:
+   :maxdepth: 1
+
+   [0-9]*
+
 
 DUT rpi_pico: Remotely flash
 --------------------------------
