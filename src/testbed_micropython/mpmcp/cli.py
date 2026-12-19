@@ -54,6 +54,9 @@ TEXT_BOARD_VARIANT_FIRMWARE = (
 )
 
 SerialOption = typing.Annotated[str, typer.Option(help=TEXT_SERIAL)]
+# Every command has to call 'log_folder = log_folder.absolute()':
+# The firmware programmers run with 'cwd' set to a subfolder of 'log_folder',
+# a relative path would point to the wrong location.
 LogFolderOption = typing.Annotated[pathlib.Path, typer.Option(help=TEXT_LOG_FOLDER)]
 LogFolderFirmwareOption = typing.Annotated[
     pathlib.Path, typer.Option(help=TEXT_LOG_FOLDER_FIRMWARE)
@@ -209,6 +212,7 @@ def highlevel_list_tentacles(
 
     This corresponds to 'mptest list-tentacles'.
     """
+    log_folder = log_folder.absolute()
     util_mcp_logging.mcp_init_logging(directory_logs=log_folder)
     return util_mcp_tentacles.mcp_list_tentacles(poweron=poweron)
 
@@ -235,6 +239,7 @@ def lowlevel_power(
     """
     Power on/off switches of tentacles.
     """
+    log_folder = log_folder.absolute()
     util_mcp_logging.mcp_init_logging(directory_logs=log_folder)
     return util_mcp_tentacles.mcp_power(on=on, off=off, serials=serials)
 
@@ -249,6 +254,7 @@ def lowlevel_powercycle_dut(
     Powercycle the DUT of the tentacle with the given serial.
     This might be used when a cpu crashed and has to be recovered.
     """
+    log_folder = log_folder.absolute()
     util_mcp_logging.mcp_init_logging(directory_logs=log_folder)
     return util_mcp_tentacles.mcp_powercycle_dut(serial=serial)
 
@@ -264,6 +270,7 @@ def mediumlevel_flash(
     Flash a firmware to a tentacle. No firmware is built.
     The firmware must have been built before by 'highlevel-build-flash' using the same 'log-folder'.
     """
+    log_folder = log_folder.absolute()
     util_mcp_logging.mcp_init_logging(directory_logs=log_folder)
     return util_mcp_tentacles.mcp_flash(
         serial=serial,
@@ -294,6 +301,7 @@ def highlevel_build_flash(
     """
     Build a firmware and flash it to a tentacle.
     """
+    log_folder = log_folder.absolute()
     util_mcp_logging.mcp_init_logging(directory_logs=log_folder)
     return util_mcp_tentacles.mcp_build_and_flash(
         serial=serial,
@@ -312,6 +320,7 @@ def ctx_function_setup_infra(
     """
     octoprobe 'CtxTestRun.function_setup_infra()': Power on PICO_INFRA, verify the hardware version, power off the DUT and open all relays.
     """
+    log_folder = log_folder.absolute()
     util_mcp_logging.mcp_init_logging(directory_logs=log_folder)
     return util_mcp_tentacles.mcp_ctx_function_setup_infra(serial=serial)
 
@@ -325,6 +334,7 @@ def ctx_function_prepare_dut(
     """
     octoprobe 'CtxTestRun.function_prepare_dut()': Close the mpremote connection to the DUT and power off the DUT.
     """
+    log_folder = log_folder.absolute()
     util_mcp_logging.mcp_init_logging(directory_logs=log_folder)
     return util_mcp_tentacles.mcp_ctx_function_prepare_dut(serial=serial)
 
@@ -341,6 +351,7 @@ def ctx_function_setup_infa_and_dut(
     octoprobe 'CtxTestRun.function_setup_infa_and_dut()': Same as 'ctx-function-setup-infra', 'ctx-function-prepare-dut' and 'ctx-function-setup-dut-flash'.
     The firmware must have been built before by 'highlevel-build-flash' using the same 'log-folder' and 'board-variant'.
     """
+    log_folder = log_folder.absolute()
     util_mcp_logging.mcp_init_logging(directory_logs=log_folder)
     return util_mcp_tentacles.mcp_ctx_function_setup_infa_and_dut(
         serial=serial,
@@ -362,6 +373,7 @@ def ctx_function_setup_dut_flash(
     octoprobe 'CtxTestRun.function_setup_dut_flash()': Flash the firmware to the DUT.
     The firmware must have been built before by 'highlevel-build-flash' using the same 'log-folder' and 'board-variant'.
     """
+    log_folder = log_folder.absolute()
     util_mcp_logging.mcp_init_logging(directory_logs=log_folder)
     return util_mcp_tentacles.mcp_ctx_function_setup_dut_flash(
         serial=serial,
@@ -381,6 +393,7 @@ def ctx_function_setup_dut_on_and_mpremote(
     octoprobe 'CtxTestRun.function_setup_dut_on_and_mpremote()': Power on the DUT (if no serial port is visible) and connect mpremote to it.
     Then the firmware version is read via mpremote to verify REPL access.
     """
+    log_folder = log_folder.absolute()
     util_mcp_logging.mcp_init_logging(directory_logs=log_folder)
     return util_mcp_tentacles.mcp_ctx_function_setup_dut_on_and_mpremote(serial=serial)
 
@@ -394,6 +407,7 @@ def ctx_function_teardown(
     """
     octoprobe 'CtxTestRun.function_teardown()': Power off the DUT, switch off the error LED and open all relays.
     """
+    log_folder = log_folder.absolute()
     util_mcp_logging.mcp_init_logging(directory_logs=log_folder)
     return util_mcp_tentacles.mcp_ctx_function_teardown(serial=serial)
 
