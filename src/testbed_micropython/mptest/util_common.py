@@ -14,7 +14,8 @@ import time
 import typing
 
 from git_cached_repo.git_cached_repo import CachedGitRepo
-from octoprobe.lib_mpremote import ExceptionTransport
+from mpremote.transport import TransportExecError  # type: ignore
+from octoprobe.lib_mpremote import ExceptionTransport, MpRemote
 from octoprobe.lib_tentacle import TentacleBase
 from octoprobe.lib_tentacle_dut import TentacleDut
 from octoprobe.util_baseclasses import (
@@ -122,7 +123,38 @@ def copy_certificates(dut: TentacleDut, src: pathlib.Path) -> None:
 
     for certificate in list(src.glob("*.der")) + list(src.glob("*.pem")):
         logger.info(f"{dut.label}: copy_certificates(): {certificate.name}")
-        dut.mp_remote.cp(certificate, ":")
+        cp_self_healing(mp_remote=dut.mp_remote, label=dut.label, src=certificate)
+
+
+def cp_self_healing(mp_remote: MpRemote, label: str, src: pathlib.Path) -> None:
+    """
+    Copy 'src' into the root of the DUT filesystem.
+
+    'mpremote cp' first hashes the file on the DUT to skip identical files.
+    If this file is corrupt, the DUT raises for example 'OSError: 84'
+    (LFS_ERR_CORRUPT of littlefs). mpremote does not know this errno and
+    aborts instead of overwriting the file: The test would fail on every
+    testrun till the filesystem gets repaired manually.
+
+    Self-healing: Remove the corrupt file and copy it again.
+    """
+    assert isinstance(mp_remote, MpRemote)
+    assert isinstance(label, str)
+    assert isinstance(src, pathlib.Path)
+
+    try:
+        mp_remote.cp(src, ":")
+        return
+    except TransportExecError as e:
+        if "OSError" not in e.error_output:
+            raise
+        logger.warning(
+            f"{label}: cp {src.name}: Filesystem error on DUT, probably a corrupt file: {e!r}. Removing the file and copying again."
+        )
+
+    mp_remote.exec_raw(f"import os\nos.remove({src.name!r})")
+    mp_remote.cp(src, ":")
+    logger.info(f"{label}: cp {src.name}: Self-healing succeeded.")
 
 
 def init_wlan(dut: TentacleDut) -> None:
