@@ -14,7 +14,7 @@ from octoprobe.util_firmware_spec import FirmwareBuildSpec, FirmwaresBuilt
 from octoprobe.util_micropython_boards import BoardVariant
 from octoprobe.util_pytest import util_logging
 
-from .. import util_firmware_mpbuild, util_multiprocessing
+from .. import constants, util_firmware_mpbuild, util_multiprocessing
 from ..mpbuild.build_api import MpbuildDockerException
 from ..testcollection.baseclasses_run import TestRunSpecs
 from ..util_mpycross import copy_mpycross
@@ -79,15 +79,23 @@ def target_build_firmware_async(
                     spec = builder.build(
                         repo_micropython_firmware=repo_micropython_firmware
                     )
-                except MpbuildDockerException as e:
-                    # We log the exception in the local logger and do NOT
-                    # send the exception to the main process: pickle will fail on some exceptions!
-                    logger.error(f"{e!r}: See logfile: {builder.docker_logfile}")
-                    raise e
                 except Exception as e:
-                    logger.exception(
-                        f"{e!r}: See logfile: {builder.docker_logfile}", exc_info=e
-                    )
+                    if isinstance(e, MpbuildDockerException):
+                        # We log the exception in the local logger and do NOT
+                        # send the exception to the main process: pickle will fail on some exceptions!
+                        logger.error(f"{e!r}: See logfile: {builder.docker_logfile}")
+                    else:
+                        logger.exception(
+                            f"{e!r}: See logfile: {builder.docker_logfile}", exc_info=e
+                        )
+                    if constants.ALLOW_FIRMEWARE_BUILD_FAIL:
+                        # Continue with the next firmware: The tests depending
+                        # on this firmware will never be started.
+                        util_multiprocessing.EVENTLOGCALLBACK.log(
+                            msg=f"ERROR: Firmware build failed, dependent tests are removed from the queue. Logfile: {relative_cwd(logfile)}",
+                            target_unique_name=target_unique_name,
+                        )
+                        continue
                     raise e
 
                 copy_mpycross(

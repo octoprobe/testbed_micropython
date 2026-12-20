@@ -69,6 +69,13 @@ TEST_MAX_RETRIES = 2
 If a test fails: maximum retries
 """
 
+ALLOW_FIRMEWARE_BUILD_FAIL = True
+"""
+If True: A failing firmware build does not abort the testrun.
+The tests depending on this firmware are removed from the queue (never started).
+If False: A failing firmware build aborts the testrun.
+"""
+
 
 class EnumTentacleType(enum.StrEnum):
     TENTACLE_MCU = TENTACLE_TYPE_MCU
