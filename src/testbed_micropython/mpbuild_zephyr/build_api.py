@@ -24,6 +24,7 @@ import pathlib
 import re
 import subprocess
 import time
+import typing
 
 from octoprobe.lib_tentacle_dut import VERSION_IMPLEMENTATION_SEPARATOR
 from octoprobe.util_baseclasses import UsbID
@@ -40,6 +41,11 @@ ZEPHYR_VARIANT = "ZEPHYR"
 # Keep in sync with 'build_image.sh'
 ZEPHYR_VERSION = "v4.5.0"
 ZEPHYR_BUILD_CONTAINER = f"micropython/build-micropython-zephyr:{ZEPHYR_VERSION}"
+
+DIRECTORY_DOCKERFILE = pathlib.Path(__file__).parent
+"""
+Contains the 'Dockerfile' for ZEPHYR_BUILD_CONTAINER
+"""
 
 DIRECTORY_BOARDS = pathlib.Path(__file__).parent / "boards"
 """
@@ -240,6 +246,49 @@ def _docker_cmd(
     ]
 
 
+def _ensure_build_container(*, f: typing.TextIO) -> None:
+    """
+    The image is not published on docker hub.
+    If it is missing, build it from the 'Dockerfile' next to this file.
+    This takes some minutes and only happens once on a machine.
+    """
+    proc_inspect = subprocess.run(
+        ["docker", "image", "inspect", ZEPHYR_BUILD_CONTAINER],
+        check=False,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    if proc_inspect.returncode == 0:
+        return
+
+    args = [
+        "docker",
+        "build",
+        f"--build-arg=ZEPHYR_VERSION={ZEPHYR_VERSION}",
+        f"--tag={ZEPHYR_BUILD_CONTAINER}",
+        str(DIRECTORY_DOCKERFILE),
+    ]
+    logger.info(f"Docker image '{ZEPHYR_BUILD_CONTAINER}' missing: Building it...")
+    begin_s = time.monotonic()
+    f.write(f"Docker image '{ZEPHYR_BUILD_CONTAINER}' missing: Building it\n")
+    f.write(f"{subprocess.list2cmdline(args)}\n\n\n")
+    f.flush()
+    proc = subprocess.run(
+        args,
+        check=False,
+        text=True,
+        stdout=f,
+        stderr=subprocess.STDOUT,
+    )
+    f.write(f"\n\nreturncode={proc.returncode}\n")
+    f.write(f"duration={time.monotonic() - begin_s:0.3f}s\n\n\n")
+    f.flush()
+    if proc.returncode != 0:
+        raise MpbuildZephyrException(
+            f"Failed to build docker image '{ZEPHYR_BUILD_CONTAINER}': returncode={proc.returncode}. See {f.name}"
+        )
+
+
 def build_zephyr(
     *,
     logfile: pathlib.Path,
@@ -265,6 +314,8 @@ def build_zephyr(
     logger.debug(f"Calling: {args}")
 
     with logfile.open("w") as f:
+        _ensure_build_container(f=f)
+
         begin_s = time.monotonic()
         f.write(f"cd {repo_micropython}\n")
         f.write(f"{subprocess.list2cmdline(args)}\n\n\n")
