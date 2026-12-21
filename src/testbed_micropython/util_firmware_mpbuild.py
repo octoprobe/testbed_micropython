@@ -13,6 +13,7 @@ from octoprobe.util_micropython_boards import BoardVariant
 
 from .constants import is_url
 from .mpbuild.build_api import build_by_variant_normalized
+from .mpbuild_zephyr.build_api import build_zephyr, is_zephyr_variant
 from .tentacle_spec import (
     TentacleMicropython,
     TentacleSpecMicropython,
@@ -140,26 +141,42 @@ class Builder:
         logger.info(f"{prefix}: source: {repo_micropython_firmware}")
         logger.info(f"{prefix}: docker output: {self.docker_logfile}")
 
-        # Call mpbuild
-        db = Database(repo_micropython_firmware)
-        firmware = build_by_variant_normalized(
-            logfile=self.docker_logfile,
-            db=db,
-            variant_normalized=self.variant.name_normalized,
-            do_clean=False,
-        )
-
-        # Store build results
-        filename = self.mpbuild_artifacts / firmware.filename.name
-        filename.write_bytes(firmware.filename.read_bytes())
-
-        spec = FirmwareBuildSpec(
-            board_variant=BoardVariant(
+        if is_zephyr_variant(self.variant):
+            # Call mpbuild_zephyr
+            zephyr_firmware = build_zephyr(
+                logfile=self.docker_logfile,
+                repo_micropython=repo_micropython_firmware,
+                variant=self.variant,
+            )
+            board_variant = self.variant
+            filename_firmware = zephyr_firmware.filename
+            micropython_full_version_text = (
+                zephyr_firmware.micropython_full_version_text
+            )
+        else:
+            # Call mpbuild
+            db = Database(repo_micropython_firmware)
+            firmware = build_by_variant_normalized(
+                logfile=self.docker_logfile,
+                db=db,
+                variant_normalized=self.variant.name_normalized,
+                do_clean=False,
+            )
+            board_variant = BoardVariant(
                 board=firmware.board.name,
                 variant="" if firmware.variant is None else firmware.variant,
-            ),
+            )
+            filename_firmware = firmware.filename
+            micropython_full_version_text = firmware.micropython_full_version_text
+
+        # Store build results
+        filename = self.mpbuild_artifacts / filename_firmware.name
+        filename.write_bytes(filename_firmware.read_bytes())
+
+        spec = FirmwareBuildSpec(
+            board_variant=board_variant,
             _filename=filename,
-            micropython_full_version_text=firmware.micropython_full_version_text,
+            micropython_full_version_text=micropython_full_version_text,
         )
 
         filename.with_suffix(".spec").write_text(spec.text)

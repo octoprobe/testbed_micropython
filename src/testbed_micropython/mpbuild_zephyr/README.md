@@ -1,5 +1,19 @@
 # build-micropython-zephyr
 
+## Use in the testbed
+
+A tentacle selects the zephyr build with the variant `ZEPHYR` (`ZEPHYR_VARIANT` in `build_api.py`):
+`tags="build_variants=:ZEPHYR,..."` builds and tests `RPI_PICO` and `RPI_PICO-ZEPHYR`.
+
+`build_api.py: build_zephyr()` is called instead of mpbuild. To let octoprobe flash and find the DUT,
+the firmware is built so it looks like the stock firmware:
+
+* USB VID/PID of the stock firmware (`-DCONFIG_MICROPY_USB_DEVICE_VID/PID`): octoprobe finds the tty with it.
+* `sys.implementation._build` is `<board>-ZEPHYR`: octoprobe uses it to check the installed firmware.
+* Firmware format: `zephyr.uf2` (picotool), `firmware.dfu` converted with `tools/dfu.py` (dfu-util).
+* `boards/<zephyr_board>.conf|.overlay`: octoprobe specific additions.
+  `nucleo_wb55rg`: REPL on USB CDC ACM instead of usart1 (ST-LINK).
+
 Docker image to build the MicroPython Zephyr port (`ports/zephyr`).
 
 Tested boards (Zephyr v4.5.0):
