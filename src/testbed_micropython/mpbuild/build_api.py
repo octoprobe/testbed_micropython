@@ -58,6 +58,21 @@ def patch_build_containers() -> None:
     build.BUILD_CONTAINERS["samd"] = ARM_BUILD_CONTAINER
     build.BUILD_CONTAINERS["alif"] = ARM_BUILD_CONTAINER
 
+    # mpbuild 'get_build_container()' hardcodes rp2 to
+    # 'micropython/build-micropython-arm:bookworm', bypassing BUILD_CONTAINERS.
+    # Use ARM_BUILD_CONTAINER (trixie) for rp2 too.
+    if not getattr(build.get_build_container, "_octoprobe_patched", False):
+        original_get_build_container = build.get_build_container
+
+        def get_build_container(board: Board, variant: str | None = None) -> str:
+            container: str = original_get_build_container(board=board, variant=variant)
+            if container == "micropython/build-micropython-arm:bookworm":
+                return ARM_BUILD_CONTAINER
+            return container
+
+        get_build_container._octoprobe_patched = True  # type: ignore[attr-defined]
+        build.get_build_container = get_build_container
+
 
 class MpbuildException(Exception):
     """
