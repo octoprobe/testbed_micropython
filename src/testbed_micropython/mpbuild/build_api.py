@@ -31,7 +31,11 @@ from mpbuild.board_database import Board, Database
 from octoprobe.lib_tentacle_dut import VERSION_IMPLEMENTATION_SEPARATOR
 from octoprobe.util_micropython_boards import VARIANT_SEPARATOR
 
-from .board_tweaks import board_specific_download, tweak_build_folder
+from .board_tweaks import (
+    board_specific_download,
+    tweak_build_folder,
+    tweak_extra_args,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -182,6 +186,7 @@ _FIRMWARE_FILENAMES = {
     "unix": "micropython",
     "nrf": "firmware.bin",
     "mimxrt": "firmware.hex",
+    "psoc-edge": "firmware.zip",
 }
 
 
@@ -398,7 +403,7 @@ def docker_build(
         board=board,
         variant=variant,
         do_clean=do_clean,
-        extra_args=[],
+        extra_args=tweak_extra_args(board=board, variant=variant),
         docker_interactive=False,
         add_device_flags=False,
     )

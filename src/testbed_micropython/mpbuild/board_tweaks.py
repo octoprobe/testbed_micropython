@@ -41,3 +41,21 @@ def tweak_build_folder(
     if board.name == "ARDUINO_NANO_33_BLE_SENSE":
         return "build-ARDUINO_NANO_33_BLE_SENSE-s140"
     return None
+
+
+def tweak_extra_args(
+    board: Board,
+    variant: str | None = None,
+) -> list[str]:
+    """
+    Additional arguments for 'make -C ports/<port>'.
+    """
+    if board.port.name == "psoc-edge":
+        # The build container 'micropython/build-micropython-psoc-edge' (2026-07-15)
+        # ships arm-none-eabi-gcc 12.2.1 without 'gmp.h':
+        # Building 'micropython_checks.so' (py/gccplugin.mk) fails:
+        #   fatal error: gmp.h: No such file or directory
+        #   Error: failed building plugin for arm-none-eabi-gcc. Use MICROPY_USE_COMPILER_PLUGIN=none to disable it
+        # TODO: Remove as soon as the container is fixed upstream.
+        return ["MICROPY_USE_COMPILER_PLUGIN=none"]
+    return []

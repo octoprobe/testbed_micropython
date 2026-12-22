@@ -23,6 +23,7 @@ from octoprobe import (
     util_mcu_mimxrt,
     util_mcu_nrf,
     util_mcu_pico,
+    util_mcu_psoc_edge,
     util_mcu_pyboard,
     util_mcu_samd,
 )
@@ -715,6 +716,55 @@ v1.0: initial
     power_on_delay_s=1.0,
     mcu_config=McuConfig(),
 )
+
+KIT_PSE84_AI = TentacleSpecMicropython(
+    doc="""
+See: https://www.infineon.com/evaluation-board/kit-pse84-ai
+See: https://www.infineon.com/assets/row/public/documents/30/44/infineon-kit-pse84-ai-user-guide-usermanual-en.pdf
+See: https://github.com/micropython/micropython/tree/master/ports/psoc-edge
+See: https://github.com/micropython/micropython/pull/18910
+See: https://docs.micropython.org/en/latest/psoc-edge/quickref.html
+See: experiments/tentacle_psoc-edge.md
+
+MCU: PSOC Edge E84 (PSE846GPS2DBZC4), MicroPython runs on the CM33 (non secure).
+
+* USB
+  * USB <=> USB same side as the buttons (KitProg3 USB-C)
+    * Flashing: Infineon openocd via KitProg3 (SWD), programmer=openocd-kitprog3
+    * REPL: KitProg3 USB-UART bridge (P6_5/P6_7, 115200 baud)
+  *   The second USB-C connector (target USB) is NOT connected.
+
+* GND
+  * Board J14 GND <=> Tentacle GND
+
+* Bootmode
+  * not required (SWD)
+
+* FUT_EXTMOD_HARDWARE
+  * BOARD P16_0 <=> BOARD P16_1 (uart)
+  * BOARD P17_2 <=> BOARD P17_0/I2C_SCL_3V3 (i2c scl)
+  * BOARD P17_3 <=> BOARD P17_1/I2C_SDA_3V3 (i2c sda)
+
+v1.0: initial
+""",
+    solder_version_latest="v1.0",
+    tentacle_type=EnumTentacleType.TENTACLE_MCU,
+    tentacle_tag="KIT_PSE84_AI",
+    futs=[
+        EnumFut.FUT_MCU_ONLY,
+        EnumFut.FUT_EXTMOD_HARDWARE,
+        # network.WLAN and bluetooth are not yet part of the port.
+        # EnumFut.FUT_WLAN,
+        # EnumFut.FUT_BLE,
+    ],
+    mcu_usb_id=util_mcu_psoc_edge.KITPROG3_USB_ID,
+    tags="board=KIT_PSE84_AI,mcu=psoc-edge,programmer=openocd-kitprog3" + TAG_TIER2,
+    programmer_args=[],
+    # The KitProg3 tty appears before the target has booted (secure boot + QSPI)
+    power_on_delay_s=2.0,
+    mcu_config=McuConfig(),
+)
+
 
 LOLIN_C3_MINI = TentacleSpecMicropython(
     doc="""
