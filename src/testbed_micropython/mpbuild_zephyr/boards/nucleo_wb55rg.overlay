@@ -12,5 +12,9 @@
 &zephyr_udc0 {
 	cdc_acm_uart0: cdc_acm_uart0 {
 		compatible = "zephyr,cdc-acm-uart";
+		/* Same as ports/zephyr/boards/rpi_pico.overlay: block instead of
+		 * discarding console output when the TX buffer is full.
+		 */
+		hw-flow-control;
 	};
 };
