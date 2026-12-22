@@ -32,16 +32,14 @@
         <tr>
           <td class="left" rowspan="4">Testing the mcu only (FUT_MCU_ONLY)</td>
           <td class="left"><a href="https://github.com/micropython/micropython/tree/df29703220d60ed0b51eec23cf6b40a9c7832d43/tests/run-tests.py" rel="noopener" target="_blank" title="RUN-TESTS_STANDARD">run-tests.py</a></td>
-          <td><span title="failed: All tests failed.">❌</span></td>
+          <td><span title="xfailed: The test failed, but this was expected (xfailed list).">✅‡</span></td>
           <td>8</td>
           <td></td>
           <td></td>
           <td>7463</td>
           <td>1000</td>
-          <td>3</td>
-          <td>
-            <strong><a href="?testgroup=RUN-TESTS_STANDARD&amp;outcome=failed,flaky">3</a></strong>
-          </td>
+          <td>6</td>
+          <td></td>
         </tr>
         <tr>
           <td class="left"><a href="https://github.com/micropython/micropython/tree/df29703220d60ed0b51eec23cf6b40a9c7832d43/tests/run-tests.py" rel="noopener" target="_blank" title="RUN-TESTS_STANDARD_VIA_MPY">run-tests.py --via-mpy</a></td>
@@ -93,14 +91,16 @@
         <tr>
           <td class="left">Testing WLAN accesspoint and client (FUT_WLAN)</td>
           <td class="left"><a href="https://github.com/micropython/micropython/tree/df29703220d60ed0b51eec23cf6b40a9c7832d43/tests/run-multitests.py" rel="noopener" target="_blank" title="RUN-MULTITESTS_MULTINET">run-multitests.py multi_net/*.py</a></td>
-          <td><span title="passed: One or more tests passed.">✅</span></td>
+          <td><span title="flaky: Some tests passed, others failed.">✅†</span></td>
           <td>6</td>
           <td></td>
           <td></td>
           <td>231</td>
           <td>14</td>
-          <td>1</td>
           <td></td>
+          <td>
+            <strong><a href="?testgroup=RUN-MULTITESTS_MULTINET&amp;outcome=failed,flaky">1</a></strong>
+          </td>
         </tr>
         <tr>
           <td class="left"></td>
@@ -123,9 +123,9 @@
           <td>1</td>
           <td>8035</td>
           <td>1164</td>
-          <td>7</td>
+          <td>9</td>
           <td>
-            <strong><a href="?outcome=failed,flaky">34</a></strong>
+            <strong><a href="?outcome=failed,flaky">32</a></strong>
           </td>
         </tr>
       </tbody>
@@ -152,7 +152,7 @@
           <td class="left" rowspan="3">esp32</td>
           <td class="left" title="0c30-ESP32_C3_DEVKIT">ESP32_C3_DEVKIT</td>
           <td></td>
-          <td><a class="icon-link" href="?fut=FUT_EXTMOD_HARDWARE&amp;mcu=esp32&amp;tentacle=0c30-ESP32_C3_DEVKIT&amp;outcome=passed" title="RUN-TESTS_EXTMOD_HARDWARE: passed">✅</a></td>
+          <td><a class="icon-link" href="?fut=FUT_EXTMOD_HARDWARE&amp;mcu=esp32&amp;tentacle=0c30-ESP32_C3_DEVKIT&amp;outcome=failed" title="RUN-TESTS_EXTMOD_HARDWARE: failed">❌</a></td>
           <td><a class="icon-link" href="?fut=FUT_WLAN&amp;mcu=esp32&amp;tentacle=0c30-ESP32_C3_DEVKIT&amp;outcome=passed" title="RUN-MULTITESTS_MULTINET: passed">✅</a></td>
           <td></td>
         </tr>
@@ -168,7 +168,7 @@ RUN-TESTS_STANDARD_VIA_MPY: error">🔴</a></td>
           <td class="left" title="2926-ESP32_C6_DEVKIT">ESP32_C6_DEVKIT</td>
           <td></td>
           <td></td>
-          <td><a class="icon-link" href="?fut=FUT_WLAN&amp;mcu=esp32&amp;tentacle=2926-ESP32_C6_DEVKIT&amp;outcome=passed" title="RUN-MULTITESTS_MULTINET: passed">✅</a></td>
+          <td><a class="icon-link" href="?fut=FUT_WLAN&amp;mcu=esp32&amp;tentacle=2926-ESP32_C6_DEVKIT&amp;outcome=flaky" title="RUN-MULTITESTS_MULTINET: flaky: 1 of 4 runs failed">✅†</a></td>
           <td></td>
         </tr>
         <tr>
@@ -184,10 +184,10 @@ RUN-NATMODTESTS: passed">✅</a></td>
         <tr>
           <td class="left">nrf</td>
           <td class="left" title="3c2a-ARDUINO_NANO_33">ARDUINO_NANO_33</td>
-          <td><a class="icon-link" href="?fut=FUT_MCU_ONLY&amp;mcu=nrf&amp;tentacle=3c2a-ARDUINO_NANO_33&amp;outcome=failed" title="RUN-TESTS_STANDARD: failed
+          <td><a class="icon-link" href="?fut=FUT_MCU_ONLY&amp;mcu=nrf&amp;tentacle=3c2a-ARDUINO_NANO_33&amp;outcome=xfailed" title="RUN-TESTS_STANDARD: xfailed
 RUN-PERFBENCH: passed
-RUN-NATMODTESTS: passed">❌</a></td>
-          <td><a class="icon-link" href="?fut=FUT_EXTMOD_HARDWARE&amp;mcu=nrf&amp;tentacle=3c2a-ARDUINO_NANO_33&amp;outcome=failed" title="RUN-TESTS_EXTMOD_HARDWARE: failed">❌</a></td>
+RUN-NATMODTESTS: passed">✅‡</a></td>
+          <td><a class="icon-link" href="?fut=FUT_EXTMOD_HARDWARE&amp;mcu=nrf&amp;tentacle=3c2a-ARDUINO_NANO_33&amp;outcome=xfailed" title="RUN-TESTS_EXTMOD_HARDWARE: xfailed">✅‡</a></td>
           <td></td>
           <td><a class="icon-link" href="?fut=&amp;mcu=nrf&amp;tentacle=3c2a-ARDUINO_NANO_33&amp;outcome=skipped" title="RUN-FLASH_FORMAT: skipped">↷</a></td>
         </tr>
@@ -245,7 +245,7 @@ RUN-NATMODTESTS: passed">✅</a></td>
         <p>Duration: 3h 47min 1482ms/test</p>
       </li>
       <li>
-        <p>XFailed: xfailed_master_42.json</p>
+        <p>XFailed: <a href="https://github.com/octoprobe/testbed_micropython/blob/main/src/testbed_micropython/report_test/xfailed_2026_12_22.py" rel="noopener" target="_blank">xfailed_2026_12_22.py</a></p>
       </li>
       <li>
         <p>Reference: 5f2c-RPI_PICO_W</p>
@@ -325,7 +325,7 @@ ed25ebe170 tests: Migrate complex skip logic to new &quot;requires:&quot; syntax
       <tbody>
         <tr>
           <td class="left"><span title="error: Test test could not be executed. For example the flashing failed. There is NO test outcome.">🔴</span> <a href="https://github.com/micropython/micropython/tree/df29703220d60ed0b51eec23cf6b40a9c7832d43/tests/run-tests.py" rel="noopener" target="_blank" title="RUN-TESTS_STANDARD_VIA_MPY">run-tests.py --via-mpy</a><br>1426-ESP32_H2_DEVKIT</td>
-          <td><a href="http://localhost:8000/selfhosted_testrun_810/RUN-TESTS_STANDARD_VIA_MPY@1426-ESP32_H2_DEVKIT,a/logger_20_info.log" rel="noopener" target="_blank">logfile</a></td>
+          <td><a href="https://reports.octoprobe.org/selfhosted_testrun_810/RUN-TESTS_STANDARD_VIA_MPY@1426-ESP32_H2_DEVKIT,a/logger_20_info.log" rel="noopener" target="_blank">logfile</a></td>
           <td>
             <pre><code>RUN-TESTS_STANDARD_VIA_MPY@1426-ESP32_H2_DEVKIT,a: Terminating test due to: TransportError('failed to access /dev/ttyACM7')</code></pre>
           </td>
