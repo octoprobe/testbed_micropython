@@ -1,0 +1,308 @@
+{
+    "RUN-MPREMOTE_TESTS": {
+        "test_filesystem.sh": [
+            "LOLIN_D1_MINI"
+        ],
+        "test_unicode.sh": [
+            "LOLIN_D1_MINI"
+        ]
+    },
+    "RUN-MULTITESTS_MULTIBLUETOOTH": {
+        "multi_bluetooth/ble_characteristic.py": [
+            "ESP32_S2_DEVKIT",
+            "NUCLEO_WB55"
+        ],
+        "multi_bluetooth/ble_descriptor.py": [
+            "ESP32_S2_DEVKIT",
+            "NUCLEO_WB55"
+        ],
+        "multi_bluetooth/ble_gap_advertise.py": [
+            "ESP32_S2_DEVKIT",
+            "NUCLEO_WB55"
+        ],
+        "multi_bluetooth/ble_gap_connect.py": [
+            "ESP32_C2_DEVKIT",
+            "ESP32_C3_DEVKIT2",
+            "ESP32_C5_DEVKIT",
+            "ESP32_C6_DEVKIT",
+            "ESP32_DEVKIT",
+            "ESP32_H2_DEVKIT",
+            "ESP32_S2_DEVKIT",
+            "ESP32_S3_DEVKIT",
+            "NUCLEO_WB55"
+        ],
+        "multi_bluetooth/ble_gap_device_name.py": [
+            "ESP32_C2_DEVKIT",
+            "ESP32_C3_DEVKIT2",
+            "ESP32_C5_DEVKIT",
+            "ESP32_C6_DEVKIT",
+            "ESP32_DEVKIT",
+            "ESP32_H2_DEVKIT",
+            "ESP32_S2_DEVKIT",
+            "ESP32_S3_DEVKIT",
+            "NUCLEO_WB55"
+        ],
+        "multi_bluetooth/ble_gap_pair.py": [
+            "ESP32_S2_DEVKIT",
+            "NUCLEO_WB55"
+        ],
+        "multi_bluetooth/ble_gap_pair_bond.py": [
+            "ESP32_S2_DEVKIT",
+            "NUCLEO_WB55"
+        ],
+        "multi_bluetooth/ble_gatt_data_transfer.py": [
+            "ESP32_S2_DEVKIT",
+            "NUCLEO_WB55"
+        ],
+        "multi_bluetooth/ble_gattc_discover_services.py": [
+            "ESP32_S2_DEVKIT",
+            "NUCLEO_WB55"
+        ],
+        "multi_bluetooth/ble_irq_calls.py": [
+            "ESP32_S2_DEVKIT",
+            "NUCLEO_WB55"
+        ],
+        "multi_bluetooth/ble_l2cap.py": [
+            "ESP32_S2_DEVKIT",
+            "NUCLEO_WB55"
+        ],
+        "multi_bluetooth/ble_mtu.py": [
+            "ESP32_S2_DEVKIT",
+            "NUCLEO_WB55"
+        ],
+        "multi_bluetooth/ble_mtu_peripheral.py": [
+            "ESP32_C2_DEVKIT",
+            "ESP32_C3_DEVKIT2",
+            "ESP32_C5_DEVKIT",
+            "ESP32_C6_DEVKIT",
+            "ESP32_DEVKIT",
+            "ESP32_H2_DEVKIT",
+            "ESP32_S2_DEVKIT",
+            "ESP32_S3_DEVKIT",
+            "NUCLEO_WB55",
+            "RPI_PICO2_W",
+            "RPI_PICO_W"
+        ],
+        "multi_bluetooth/ble_subscribe.py": [
+            "ESP32_S2_DEVKIT",
+            "ESP32_S3_DEVKIT",
+            "NUCLEO_WB55"
+        ],
+        "multi_bluetooth/perf_gatt_char_write.py": [
+            "ESP32_C2_DEVKIT",
+            "ESP32_C3_DEVKIT2",
+            "ESP32_C5_DEVKIT",
+            "ESP32_C6_DEVKIT",
+            "ESP32_DEVKIT",
+            "ESP32_H2_DEVKIT",
+            "ESP32_S2_DEVKIT",
+            "ESP32_S3_DEVKIT",
+            "NUCLEO_WB55",
+            "RPI_PICO2_W",
+            "RPI_PICO_W"
+        ],
+        "multi_bluetooth/perf_gatt_notify.py": [
+            "ESP32_S2_DEVKIT",
+            "ESP32_S3_DEVKIT",
+            "NUCLEO_WB55"
+        ],
+        "multi_bluetooth/perf_l2cap.py": [
+            "ESP32_S2_DEVKIT",
+            "NUCLEO_WB55"
+        ],
+        "multi_bluetooth/stress_log_filesystem.py": [
+            "ESP32_C2_DEVKIT",
+            "ESP32_C3_DEVKIT2",
+            "ESP32_C6_DEVKIT",
+            "ESP32_DEVKIT",
+            "ESP32_H2_DEVKIT",
+            "ESP32_S2_DEVKIT",
+            "ESP32_S3_DEVKIT",
+            "NUCLEO_WB55",
+            "RPI_PICO_W"
+        ]
+    },
+    "RUN-MULTITESTS_MULTINET": {
+        "multi_net/tcp_recv_unread_data.py": [
+            "LOLIN_D1_MINI"
+        ],
+        "multi_net/tcp_sendall.py": [
+            "LOLIN_D1_MINI"
+        ]
+    },
+    "RUN-PERFBENCH": {
+        "perf_bench/bm_nqueens.py": [
+            "LOLIN_D1_MINI"
+        ],
+        "perf_bench/bm_pidigits.py": [
+            "LOLIN_D1_MINI"
+        ],
+        "perf_bench/bm_wordcount.py": [
+            "LOLIN_D1_MINI"
+        ],
+        "perf_bench/core_import_mpy_multi.py": [
+            "LOLIN_D1_MINI"
+        ],
+        "perf_bench/core_import_mpy_single.py": [
+            "LOLIN_D1_MINI"
+        ],
+        "perf_bench/core_locals.py": [
+            "LOLIN_D1_MINI"
+        ],
+        "perf_bench/core_qstr.py": [
+            "LOLIN_D1_MINI"
+        ],
+        "perf_bench/core_str.py": [
+            "LOLIN_D1_MINI"
+        ],
+        "perf_bench/core_yield_from.py": [
+            "LOLIN_D1_MINI"
+        ],
+        "perf_bench/misc_aes.py": [
+            "LOLIN_D1_MINI"
+        ],
+        "perf_bench/misc_pystone.py": [
+            "LOLIN_D1_MINI"
+        ],
+        "perf_bench/viper_call0.py": [
+            "LOLIN_D1_MINI"
+        ],
+        "perf_bench/viper_call1a.py": [
+            "LOLIN_D1_MINI"
+        ],
+        "perf_bench/viper_call1b.py": [
+            "LOLIN_D1_MINI"
+        ],
+        "perf_bench/viper_call1c.py": [
+            "LOLIN_D1_MINI"
+        ],
+        "perf_bench/viper_call2a.py": [
+            "LOLIN_D1_MINI"
+        ],
+        "perf_bench/viper_call2b.py": [
+            "LOLIN_D1_MINI"
+        ]
+    },
+    "RUN-TESTS_EXTMOD_HARDWARE": {
+        "extmod_hardware/machine_pin_open_drain.py": [
+            "ADA_ITSYBITSY_M0",
+            "LOLIN_D1_MINI"
+        ],
+        "extmod_hardware/machine_pwm.py": [
+            "LOLIN_D1_MINI"
+        ]
+    },
+    "RUN-TESTS_EXTMOD_HARDWARE_NATIVE": {
+        "extmod_hardware/machine_pin_open_drain.py": [
+            "ADA_ITSYBITSY_M0"
+        ]
+    },
+    "RUN-TESTS_NET_HOSTED": {
+        "net_hosted/connect_nonblock.py": [
+            "ESP32_C2_DEVKIT"
+        ],
+        "net_hosted/connect_nonblock_xfer.py": [
+            "ESP32_C2_DEVKIT"
+        ],
+        "net_hosted/connect_poll.py": [
+            "ESP32_C2_DEVKIT"
+        ],
+        "net_hosted/connect_timeout.py": [
+            "ESP32_C2_DEVKIT"
+        ],
+        "net_hosted/ssl_getpeercert.py": [
+            "ESP32_C2_DEVKIT"
+        ],
+        "net_hosted/ssl_verify_callback.py": [
+            "ESP32_C2_DEVKIT"
+        ]
+    },
+    "RUN-TESTS_NET_INET": {
+        "net_inet/asyncio_cancel_stream.py": [
+            "ESP32_C2_DEVKIT"
+        ],
+        "net_inet/asyncio_open_connection.py": [
+            "ESP32_C2_DEVKIT"
+        ],
+        "net_inet/asyncio_tcp_read_headers.py": [
+            "ESP32_C2_DEVKIT"
+        ],
+        "net_inet/asyncio_tls_open_connection_readline.py": [
+            "ESP32_C2_DEVKIT"
+        ],
+        "net_inet/getaddrinfo.py": [
+            "ESP32_C2_DEVKIT"
+        ],
+        "net_inet/resolve_on_connect.py": [
+            "ESP32_C2_DEVKIT"
+        ],
+        "net_inet/ssl_cert.py": [
+            "ESP32_C2_DEVKIT"
+        ],
+        "net_inet/ssl_errors.py": [
+            "ESP32_C2_DEVKIT"
+        ],
+        "net_inet/test_sslcontext_client.py": [
+            "ESP32_C2_DEVKIT"
+        ],
+        "net_inet/test_tls_nonblock.py": [
+            "ESP32_C2_DEVKIT"
+        ],
+        "net_inet/test_tls_sites.py": [
+            "ESP32_C2_DEVKIT"
+        ],
+        "net_inet/test_tls_sites_simple.py": [
+            "ESP32_C2_DEVKIT"
+        ],
+        "net_inet/tls_cert_pem.py": [
+            "ESP32_C2_DEVKIT"
+        ],
+        "net_inet/tls_num_errors.py": [
+            "ESP32_C2_DEVKIT"
+        ],
+        "net_inet/tls_text_errors.py": [
+            "ESP32_C2_DEVKIT"
+        ]
+    },
+    "RUN-TESTS_STANDARD_NATIVE": {
+        "basics/array1.py": [
+            "PYBV11"
+        ],
+        "basics/array_add.py": [
+            "PYBV11"
+        ],
+        "basics/array_construct.py": [
+            "PYBV11"
+        ],
+        "basics/array_construct2.py": [
+            "PYBV11"
+        ],
+        "basics/array_construct_endian.py": [
+            "PYBV11"
+        ]
+    },
+    "RUN-TESTS_STANDARD_VIA_MPY": {
+        "basics/bytes_escape_unicode.py": [
+            "LOLIN_D1_MINI"
+        ],
+        "basics/bytes_find.py": [
+            "LOLIN_D1_MINI"
+        ],
+        "basics/bytes_format_modulo.py": [
+            "LOLIN_D1_MINI"
+        ],
+        "basics/bytes_gen.py": [
+            "LOLIN_D1_MINI"
+        ],
+        "extmod/vfs_fat_fileio2.py": [
+            "LOLIN_D1_MINI"
+        ],
+        "extmod/vfs_fat_ramdisk.py": [
+            "LOLIN_D1_MINI"
+        ],
+        "thread/stress_create.py": [
+            "PYBV11-DP_THREAD",
+            "PYBV11-THREAD"
+        ]
+    }
+}
