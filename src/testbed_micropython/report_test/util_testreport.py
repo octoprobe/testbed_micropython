@@ -119,6 +119,7 @@ class Data:
     @staticmethod
     def gather_json_files(
         directory_results: pathlib.Path,
+        filename_xfailed_file: pathlib.Path,
     ) -> Data:
         """
         Loop over all testresults and collect and read json files.
@@ -132,10 +133,15 @@ class Data:
             result_context = ResultContext.factory(
                 directory_results / FILENAME_CONTEXT_JSON
             )
-            xfailed_file = result_context.xfailed_file
-            _xfailed_file = util_xfailed.XFailedFile.factory_template(
-                xfailed_file=xfailed_file
-            )
+            if False:
+                xfailed_file = result_context.xfailed_file
+                _xfailed_file = util_xfailed.XFailedFile.factory_template(
+                    xfailed_file=xfailed_file
+                )
+            else:
+                _xfailed_file = util_xfailed.XFailedFile.factory(
+                    filename=filename_xfailed_file
+                )
             return Data(result_context=result_context, xfailed_file=_xfailed_file)
 
         data = collect_top()
@@ -256,6 +262,7 @@ class ReportTests:
             directory_results=self.testresults_directory,
             label=self.testresults_directory.name,
             url_reports=self.url_reports,
+            filename_xfailed_file=util_xfailed.FILENAME_XFAILED_FILE,
         )
         renderer.render()
 

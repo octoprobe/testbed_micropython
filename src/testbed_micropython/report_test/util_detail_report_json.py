@@ -203,17 +203,22 @@ class DetailReport:
         *,
         directory_testresults: pathlib.Path,
         label: str,
+        filename_xfailed_file: pathlib.Path,
     ) -> DetailReport:
         """
         directory_testresults: Example: tests/test_reports/reports/selfhosted_testrun_810
         label: Example: github_selfhosted_testrun_810
-        xfailed_file: see util_xfailed.filename_xfailed().
+        filename_xfailed_file: The xfailed file.
           The outcome 'failed' or 'flaky' of the tests listed becomes 'xfailed'.
           'runs' are not changed.
         """
         assert isinstance(directory_testresults, pathlib.Path)
+        assert isinstance(filename_xfailed_file, pathlib.Path)
         # 'runs' stay unchanged: the xfailed file is not applied, see DetailTest.factory().
-        data = Data.gather_json_files(directory_results=directory_testresults)
+        data = Data.gather_json_files(
+            directory_results=directory_testresults,
+            filename_xfailed_file=filename_xfailed_file,
+        )
 
         # The testruns ('a', 'b', 'c', ...) of a testgroup on a tentacle.
         # Example testid: 'RUN-TESTS_STANDARD@3c2a-ARDUINO_NANO_33'

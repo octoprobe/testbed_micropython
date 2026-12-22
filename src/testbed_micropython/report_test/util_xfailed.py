@@ -15,6 +15,26 @@ The directory of the xfailed files, for example 'xfailed_master_478.json'.
 'mptest report --xfailed=xfailed_master_478.json' selects one of them.
 """
 
+FILENAME_XFAILED_FILE = DIRECTORY_XFAILED / "xfailed_master_478.json"
+"""
+The xfailed file applied to all detail reports.
+"""
+
+URL_DIRECTORY_XFAILED = "https://github.com/octoprobe/testbed_micropython/blob/main/src/testbed_micropython/report_test/"
+"""
+DIRECTORY_XFAILED in the git repo.
+"""
+
+
+def url_xfailed_file(filename: pathlib.Path) -> str | None:
+    """
+    The link to the xfailed file in the git repo.
+    None: The file is not in DIRECTORY_XFAILED, for example a file of the tests.
+    """
+    if filename.parent.resolve() != DIRECTORY_XFAILED.resolve():
+        return None
+    return URL_DIRECTORY_XFAILED + filename.name
+
 
 class XFailedGroup(dict[str, set[str]]):
     def add(self, board_variant: str, test_name: str) -> None:

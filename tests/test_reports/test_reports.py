@@ -45,7 +45,7 @@ def init_logging() -> None:
     logging.basicConfig()
 
 
-def _xfailed_file(*, directory_testcase: pathlib.Path) -> str | None:
+def _xfailed_file_obsolete(*, directory_testcase: pathlib.Path) -> str | None:
     """
     'context.json' of the reference data selects 'xfailed_master_42.json':
     It is in the directory of this file.
@@ -56,6 +56,9 @@ def _xfailed_file(*, directory_testcase: pathlib.Path) -> str | None:
     if result_context.xfailed_file is None:
         return None
     return str(DIRECTORY_OF_THIS_FILE / result_context.xfailed_file)
+
+
+FILENAME_XFAILED_FILE = DIRECTORY_OF_THIS_FILE / "xfailed_master_42.json"
 
 
 def _test_reports(directory_testcase: pathlib.Path) -> None:
@@ -75,6 +78,7 @@ def _test_reports(directory_testcase: pathlib.Path) -> None:
         directory_results=directory_testcase,
         label=directory_testcase.stem,
         url_reports="http://localhost:8000",
+        filename_xfailed_file=FILENAME_XFAILED_FILE,
     )
     renderer.write_xfailed_template()
     renderer.render(
@@ -91,6 +95,7 @@ def _test_reports(directory_testcase: pathlib.Path) -> None:
     report = DetailReport.factory(
         directory_testresults=directory_testcase,
         label=directory_testcase.stem,
+        filename_xfailed_file=FILENAME_XFAILED_FILE,
     )
     filename_json.write_text(report.json() + "\n")
 

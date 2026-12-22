@@ -13,7 +13,11 @@ from octoprobe.util_constants import DirectoryTag
 from octoprobe.util_pytest import util_logging
 
 from testbed_micropython.constants import EnumFut
-from testbed_micropython.report_test import util_constants, util_dominate_table
+from testbed_micropython.report_test import (
+    util_constants,
+    util_dominate_table,
+    util_xfailed,
+)
 from testbed_micropython.report_test.util_baseclasses import (
     GitRef,
     Outcome,
@@ -25,6 +29,8 @@ from testbed_micropython.report_test.util_testreport_pr import PrTable
 from testbed_micropython.report_test.util_testreport_summary import DataSummaryLine
 
 logger = logging.getLogger(__name__)
+
+LABEL_GITHUB_ACTION = "Github Action"
 
 
 def _hidezero(i: int) -> str:
@@ -83,19 +89,23 @@ class ReportRenderer:
         directory_results: pathlib.Path,
         label: str,
         url_reports: str,
+        filename_xfailed_file: pathlib.Path,
     ) -> None:
         """
-        xfailed_file: The xfailed file which changes 'failed' to 'xfailed'.
-          See util_xfailed.filename_xfailed().
+        filename_xfailed_file: The xfailed file which changes 'failed' to 'xfailed'.
         """
         assert isinstance(directory_results, pathlib.Path)
         assert isinstance(label, str)
         assert isinstance(url_reports, str)
+        assert isinstance(filename_xfailed_file, pathlib.Path)
 
         self.directory_results = directory_results
         self.label = label
         self.url_reports = url_reports
-        self.data = Data.gather_json_files(directory_results=directory_results)
+        self.data = Data.gather_json_files(
+            directory_results=directory_results,
+            filename_xfailed_file=filename_xfailed_file,
+        )
         self.list_directory_expansion: list[tuple[str, str]] = []
         self._init()
 
@@ -127,6 +137,7 @@ class ReportRenderer:
         def purge() -> None:
             """
             Remove the reports of a previous run: All files starting with one of the stems.
+            Also removes 'uptodate': only util_create_reports.create_reports() creates all reports.
             Example: octoprobe_detail_report.html, octoprobe_detail_report_include.html, octoprobe_detail_report.json.gz
             """
             filename_stems = (
@@ -136,27 +147,31 @@ class ReportRenderer:
                 util_constants.FILENAME_OCTOPROBE_PR_REPORT_STEM,
                 util_constants.FILENAME_OCTOPROBE_DETAIL_REPORT_STEM,
             )
+            (self.directory_results / util_constants.FILENAME_UPTODATE).unlink(
+                missing_ok=True
+            )
             for filename in self.directory_results.iterdir():
                 if filename.is_file() and filename.name.startswith(filename_stems):
                     filename.unlink()
 
+        # Render before purge(): If rendering fails, the previous reports are still in place.
+        html_pr_report = self._render_pr_report(title="Octoprobe PR report").render()
+        html_include = self._render_detail_report_include(
+            action_url=action_url
+        ).render()
+
         purge()
 
-        def write(filename_stem: str, doc: dominate.document) -> None:
-            filename_html = self.directory_results / f"{filename_stem}.html"
-            filename_html.write_text(doc.render(), encoding="utf-8")
-
-        write(
-            filename_stem=util_constants.FILENAME_OCTOPROBE_PR_REPORT_STEM,
-            doc=self._render_pr_report(title="Octoprobe PR report"),
+        filename_pr_report = (
+            self.directory_results / util_constants.FILENAME_OCTOPROBE_PR_REPORT
         )
+        filename_pr_report.write_text(html_pr_report, encoding="utf-8")
 
         from testbed_micropython.report_test import util_html_prettify
 
         # Create the PR-Issue version of the PR report by removing all styles.
         util_html_prettify.prettify(
-            filename_html=self.directory_results
-            / f"{util_constants.FILENAME_OCTOPROBE_PR_REPORT_STEM}.html",
+            filename_html=filename_pr_report,
             remove_styles=True,
             suffix=".shtm",
         )
@@ -165,10 +180,7 @@ class ReportRenderer:
             self.directory_results
             / util_constants.FILENAME_OCTOPROBE_DETAIL_REPORT_INCLUDE
         )
-        filename_header.write_text(
-            self._render_detail_report_include(action_url=action_url).render(),
-            encoding="utf-8",
-        )
+        filename_header.write_text(html_include, encoding="utf-8")
 
     def _render_detail_report_include(self, action_url: str | None) -> tags.div:
         """
@@ -381,7 +393,7 @@ class ReportRenderer:
             link(label="Logoutput", href=f"./{util_logging.LOGFILENAME_HACK}"),
         ]
         if action_url:
-            children += [", ", link(label="Github Action", href=action_url)]
+            children += [", ", link(label=LABEL_GITHUB_ACTION, href=action_url)]
         _li(*children)
 
     def _render_testrun(self) -> None:
@@ -394,7 +406,12 @@ class ReportRenderer:
         _li(f"Start - End: {rc.time_start} - {rc.time_end}")
         _li(f"Duration: {rc.time_duration_text} {data.duration_per_test_text}")
         if data.xfailed_file:
-            _li(f"XFailed: {data.xfailed_file.filename.name}")
+            filename = data.xfailed_file.filename
+            url = util_xfailed.url_xfailed_file(filename)
+            if url is None:
+                _li(f"XFailed: {filename.name}")
+            else:
+                _li("XFailed: ", link(label=filename.name, href=url))
         # The tentacles used as a reference, for example in multitests.
         # Example: ['5f2c-RPI_PICO_W']
         references = sorted({g.tentacle_reference for g in data.testgroups} - {""})

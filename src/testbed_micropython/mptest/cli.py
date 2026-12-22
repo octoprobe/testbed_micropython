@@ -25,7 +25,7 @@ from octoprobe.util_tentacle_label import label_renderer
 
 from testbed_micropython.constants import DIRECTORY_TESTRESULTS_DEFAULT, EnumFut
 from testbed_micropython.report_test import util_constants
-from testbed_micropython.report_test.renderer import ReportRenderer
+from testbed_micropython.report_test.util_create_reports import create_reports
 from testbed_micropython.report_test.util_push_testresults import (
     DirectoryManualWorkflow,
     TarAndHttpsPush,
@@ -530,7 +530,7 @@ def report(
     ] = None,  # type: ignore
 ) -> None:
     """
-    The xfailed file is taken from 'context.json': see 'mptest test --xfailed'.
+    The xfailed file is util_xfailed.FILENAME_XFAILED_FILE.
     """
     init_logging()
     directory_results = assert_valid_testresults(testresults, create=False)
@@ -543,13 +543,12 @@ def report(
         ).directory_name
     if label == constants.REPORT_LABEL_USE_DIRECTORY_NAME:
         label = directory_results.name
-    renderer = ReportRenderer(
+    create_reports(
         directory_results=directory_results,
         label=label,
         url_reports=url_reports,
+        action_url=action_url,
     )
-    renderer.write_xfailed_template()
-    renderer.render(action_url=action_url)
     if url == "":
         logger.info("Skipped pushing of the reports: --url=''")
         raise typer.Exit(ExitCode.SUCCESS)
@@ -602,12 +601,11 @@ def reports(
             break
 
         logger.info(f"Rebuilding report: {directory_results}")
-        renderer = ReportRenderer(
+        create_reports(
             directory_results=directory_results,
             label=directory_results.name,
             url_reports=url_reports,
         )
-        renderer.render()
 
     raise typer.Exit(ExitCode.SUCCESS)
 
