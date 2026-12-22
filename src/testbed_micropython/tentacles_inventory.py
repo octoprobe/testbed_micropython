@@ -342,6 +342,14 @@ TENTACLES_INVENTORY = (
                 "v1.4",
                 tentacle_specs.ESP32_C3_DEVKIT1,
             ),
+            (
+                # TODO: Placeholder serial: Replace by the serial reported by 'mpmcp highlevel-list-tentacles'
+                # TODO: Verify HwVersion
+                "1234567-8901",
+                HwVersion.V09,
+                "v1.0",
+                tentacle_specs.KIT_PSE84_AI,
+            ),
         ],
     )
     .add_testbed_instance(
