@@ -1,7 +1,7 @@
 """
 Create all reports of a testrun and mark them as 'uptodate'.
 
-Used by 'mptest report', 'mptest reports' and by the webserver, see testbed_micropython_reports/app/main.py.
+Used by 'mptest report' and by the webserver, see testbed_micropython_reports/app/main.py.
 """
 
 from __future__ import annotations
