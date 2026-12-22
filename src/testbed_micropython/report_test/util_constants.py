@@ -18,11 +18,21 @@ FILENAME_CONTEXT_JSON = "context.json"
 
 FILENAME_CONTEXT_TESTGROUP_JSON = "context_testgroup.json"
 FILENAME_OCTOPROBE_PR_REPORT_STEM = "octoprobe_pr_report"
+FILENAME_OCTOPROBE_PR_REPORT = f"{FILENAME_OCTOPROBE_PR_REPORT_STEM}.html"
 FILENAME_OCTOPROBE_DETAIL_REPORT_STEM = "octoprobe_detail_report"
+FILENAME_OCTOPROBE_DETAIL_REPORT_JSON_GZ = (
+    f"{FILENAME_OCTOPROBE_DETAIL_REPORT_STEM}.json.gz"
+)
 FILENAME_OCTOPROBE_DETAIL_REPORT_INCLUDE = "octoprobe_detail_report_include.html"
 """
 A html fragment (no <html>, no <body>): The header of the detail report.
 Included by the detail report: testbed_micropython_reports/app/templates/octoprobe_detail_report.html
+"""
+
+FILENAME_UPTODATE = "uptodate"
+"""
+An empty file: All reports have been created, see util_create_reports.py.
+Delete it to force the webserver to recreate the reports.
 """
 
 GITHUB_EVENT = "workflow_dispatch"

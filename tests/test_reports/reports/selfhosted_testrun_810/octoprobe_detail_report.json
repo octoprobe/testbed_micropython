@@ -1373,9 +1373,9 @@
   {
    "tg": 7,
    "name": "multi_net/udp_data.py",
-   "outcome": "flaky",
+   "outcome": "xfailed",
    "runs": {
-    "a": "failed",
+    "a": "xfailed",
     "b": "passed",
     "c": "passed"
    }
@@ -4391,11 +4391,11 @@
   {
    "tg": 19,
    "name": "extmod_hardware/machine_pwm.py",
-   "outcome": "failed",
+   "outcome": "xfailed",
    "runs": {
-    "a": "failed",
-    "b": "failed",
-    "c": "failed"
+    "a": "xfailed",
+    "b": "xfailed",
+    "c": "xfailed"
    }
   },
   {
@@ -28501,11 +28501,11 @@
   {
    "tg": 26,
    "name": "extmod/machine_mem_backup_slice.py",
-   "outcome": "failed",
+   "outcome": "xfailed",
    "runs": {
-    "a": "failed",
-    "b": "failed",
-    "c": "failed"
+    "a": "xfailed",
+    "b": "xfailed",
+    "c": "xfailed"
    }
   },
   {
