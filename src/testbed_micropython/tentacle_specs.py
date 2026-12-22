@@ -1067,7 +1067,7 @@ v1.1: Add GP4 <=> GP6, GP5 <=> GP7
     ],
     mcu_usb_id=util_mcu_pico.RPI_PICO2_USB_ID,
     # TODO: No RISCV variant for the RPI_PICO2_W.
-    tags="build_variants=,mcu=rp2,programmer=picotool" + TAG_TIER1,
+    tags="mcu=rp2,programmer=picotool" + TAG_TIER1,
     mcu_config=McuConfig(),
 )
 
