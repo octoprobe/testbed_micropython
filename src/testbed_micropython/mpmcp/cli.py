@@ -416,7 +416,7 @@ def _type_schema(annotation: typing.Any) -> dict[str, typing.Any]:
     origin = typing.get_origin(annotation)
     args = typing.get_args(annotation)
     if origin in (typing.Union, types.UnionType):
-        not_none = [a for a in args if not isinstance(a, type(None))]
+        not_none = [a for a in args if a is not type(None)]
         assert len(not_none) == 1, annotation
         return _type_schema(not_none[0])
     if origin is list:
