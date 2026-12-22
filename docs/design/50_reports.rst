@@ -80,6 +80,7 @@ Aggregate Outcome
 When testresults of many different tests and testresults are aggregated, this rule applies:
 
 The aggregated outcome is the worst of all outcomes.
+From best to worst: ↷, ✅, ✅‡, ✅†, ❌, 🔴
 
 Examples:
 
@@ -91,6 +92,9 @@ Examples:
       - Comment
     * - ✅,✅,✅
       - ✅
+      - Worst outcome
+    * - ✅,✅‡,✅
+      - ✅‡
       - Worst outcome
     * - ✅,✅†,✅
       - ✅†

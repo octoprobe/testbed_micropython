@@ -64,7 +64,7 @@ class Outcome(enum.StrEnum):
         topic=EnumTopic.TEST_OUTCOME,
         icon="✅‡",
         comment="The test failed, but this was expected (xfailed list).",
-        severity=0,
+        severity=2,
         short="xfailed",
     )
     FLAKY = OutcomeSpec(
@@ -72,7 +72,7 @@ class Outcome(enum.StrEnum):
         topic=EnumTopic.TEST_OUTCOME,
         icon="✅†",
         comment="Some tests passed, others failed.",
-        severity=2,
+        severity=3,
         short="flaky",
     )
     FAILED = OutcomeSpec(
@@ -80,7 +80,7 @@ class Outcome(enum.StrEnum):
         topic=EnumTopic.TEST_OUTCOME,
         icon="❌",
         comment="All tests failed.",
-        severity=3,
+        severity=4,
         short="FAIL",
     )
     SKIPPED = OutcomeSpec(
@@ -104,7 +104,7 @@ class Outcome(enum.StrEnum):
         topic=EnumTopic.TEST_RUN,
         icon="🔴",
         comment="Test test could not be executed. For example the flashing failed. There is NO test outcome.",
-        severity=4,
+        severity=5,
         short="ERROR",
     )
 
