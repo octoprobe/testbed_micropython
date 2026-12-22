@@ -81,27 +81,29 @@ class XFailedFile:
     @staticmethod
     def factory_template(*, xfailed_file: str | None) -> XFailedFile | None:
         """
-        xfailed_file: A filename in DIRECTORY_XFAILED, example: 'xfailed_master_478.json'.
-        Or a path: the tests use their own xfailed file.
+        xfailed_file: A filename in the directory environ['DIRECTORY_XFAILED'],
+          default DIRECTORY_XFAILED. Example: 'xfailed_master_478.json'.
+          An absolute path is also accepted: 'directory / xfailed_file' then
+          returns 'xfailed_file' unchanged. The directory must still exist.
+
+        Raises FileNotFoundError if the directory or the xfailed file does not exist.
         """
         if xfailed_file is None:
             return None
 
         _directory = os.environ.get("DIRECTORY_XFAILED")
         if _directory is not None:
-            logger.info(f"environ[{DIRECTORY_XFAILED}]: {_directory}")
+            logger.info(f"environ[DIRECTORY_XFAILED]: {_directory}")
             directory = pathlib.Path(_directory)
         else:
             directory = DIRECTORY_XFAILED
 
         if not directory.is_dir():
-            logger.warning(f"{directory}: Does not exist!")
-            return None
+            raise FileNotFoundError(f"xfailed directory '{directory}' does not exist!")
 
         filename = directory / xfailed_file
         if not filename.is_file():
-            logger.warning(f"{filename}: Is not a file!")
-            return None
+            raise FileNotFoundError(f"xfailed file '{filename}' does not exist!")
         return XFailedFile.factory(filename=filename)
 
     def match(self, *, testgroup: str, test_name: str, board_variant: str) -> bool:
