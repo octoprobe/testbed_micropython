@@ -232,7 +232,7 @@ class Args:
     """
     xfailed: str | None = None
     """
-    The xfailed file, stored in 'context.json'. Example: 'xfailed_master_478.json'.
+    The xfailed file, stored in 'context.json'. Example: 'xfailed_2026_12_22.py'.
     None: No xfailed file.
     """
 

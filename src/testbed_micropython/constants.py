@@ -55,6 +55,9 @@ DIRECTORY_TESTBED_MICROPYTHON_SRC_GIT = (
 See comments of 'DIRECTORY_OCTOPROBE_SRC_GIT'
 """
 
+# See "Tier" in https://github.com/micropython/micropython/tree/master
+TAG_TIER = "tier"
+
 URL_FILENAME_DEFAULT = "."
 
 # pylint: disable=invalid-name

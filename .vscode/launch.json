@@ -263,7 +263,7 @@
                 // "--flash-force",
                 "--flash-skip",
                 "--count=1",
-                "--xfailed=xfailed_master_478.json"
+                "--xfailed=xfailed_2026_12_22.py"
                 // "--no-git-clean",
                 // "--debug-skip-tests",
                 // "--debug-skip-usb-error",

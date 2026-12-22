@@ -106,7 +106,7 @@ class Data:
         )
 
     def get_is_xfailed(
-        self, *, testgroup: str, test_name: str, board_variant: str
+        self, *, testgroup: str, test_name: str, board_variant: str, mcu: str
     ) -> bool:
         if self.xfailed_file is None:
             return False
@@ -114,6 +114,7 @@ class Data:
             testgroup=testgroup,
             test_name=test_name,
             board_variant=board_variant,
+            mcu=mcu,
         )
 
     @staticmethod
@@ -176,6 +177,7 @@ class Data:
                             testgroup=testgroup.testgroup,
                             test_name=outcome.name,
                             board_variant=testgroup.board_variant,
+                            mcu=testgroup.tentacle_mcu,
                         ):
                             outcome.outcome = Outcome.XFAILED
 

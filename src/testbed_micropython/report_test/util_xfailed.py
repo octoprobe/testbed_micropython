@@ -1,23 +1,26 @@
 from __future__ import annotations
 
 import dataclasses
+import importlib.util
 import json
 import logging
 import os
 import pathlib
+
+from .util_xfailed_function import XFailedFunction, XFailedTest
 
 logger = logging.getLogger(__name__)
 
 DIRECTORY_OF_THIS_FILE = pathlib.Path(__file__).parent
 DIRECTORY_XFAILED = DIRECTORY_OF_THIS_FILE
 """
-The directory of the xfailed files, for example 'xfailed_master_478.json'.
-'mptest report --xfailed=xfailed_master_478.json' selects one of them.
+The directory of the xfailed files, for example 'xfailed_2026_12_22.py'.
+'mptest report --xfailed=xfailed_2026_12_22.py' selects one of them.
 """
 
-FILENAME_XFAILED_FILE = DIRECTORY_XFAILED / "xfailed_2026-12-22.json"
+FILENAME_XFAILED_FILE = DIRECTORY_XFAILED / "xfailed_2026_12_22.py"
 """
-The xfailed file applied to all detail reports.
+The xfailed file applied to all detail reports: see XFailedFile.
 """
 
 URL_DIRECTORY_XFAILED = "https://github.com/octoprobe/testbed_micropython/blob/main/src/testbed_micropython/report_test/"
@@ -86,13 +89,44 @@ class XFailedList(dict[str, XFailedGroup]):
             return XFailedList.from_dict(dict_report)
 
 
+def load_xfailed_function(filename: pathlib.Path) -> XFailedFunction:
+    """
+    Load the function 'xfailed()' from a python file.
+    """
+    spec = importlib.util.spec_from_file_location(filename.stem, filename)
+    assert spec is not None
+    assert spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    function: XFailedFunction = module.xfailed
+    return function
+
+
 @dataclasses.dataclass(slots=True)
 class XFailedFile:
+    """
+    Either a python file with a function 'xfailed()', example: xfailed_2026_12_22.py
+    or a json file, example: tests/test_reports/xfailed_master_42.json
+    """
+
     filename: pathlib.Path
     xfailed_list: XFailedList
+    """
+    Empty if 'filename' is a python file.
+    """
+    xfailed_function: XFailedFunction | None = None
+    """
+    None if 'filename' is a json file.
+    """
 
     @staticmethod
     def factory(filename: pathlib.Path) -> XFailedFile:
+        if filename.suffix == ".py":
+            return XFailedFile(
+                filename=filename,
+                xfailed_list=XFailedList(),
+                xfailed_function=load_xfailed_function(filename=filename),
+            )
         return XFailedFile(
             filename=filename,
             xfailed_list=XFailedList.factory(filename=filename),
@@ -102,7 +136,7 @@ class XFailedFile:
     def factory_template(*, xfailed_file: str | None) -> XFailedFile | None:
         """
         xfailed_file: A filename in the directory environ['DIRECTORY_XFAILED'],
-          default DIRECTORY_XFAILED. Example: 'xfailed_master_478.json'.
+          default DIRECTORY_XFAILED. Example: 'xfailed_2026_12_22.py'.
           An absolute path is also accepted: 'directory / xfailed_file' then
           returns 'xfailed_file' unchanged. The directory must still exist.
 
@@ -126,7 +160,23 @@ class XFailedFile:
             raise FileNotFoundError(f"xfailed file '{filename}' does not exist!")
         return XFailedFile.factory(filename=filename)
 
-    def match(self, *, testgroup: str, test_name: str, board_variant: str) -> bool:
+    def match(
+        self,
+        *,
+        testgroup: str,
+        test_name: str,
+        board_variant: str,
+        mcu: str,
+    ) -> bool:
+        if self.xfailed_function is not None:
+            return self.xfailed_function(
+                XFailedTest(
+                    testgroup=testgroup,
+                    name=test_name,
+                    board_variant=board_variant,
+                    mcu=mcu,
+                )
+            )
         return self.xfailed_list.match(
             testgroup=testgroup,
             test_name=test_name,

@@ -343,7 +343,7 @@ class ResultContext:
     # {"F": "https://github.com/micropython/micropython.git@master"}
     xfailed: str = ""
     """
-    'mptest test --xfailed': the xfailed file, example: 'xfailed_master_478.json'.
+    'mptest test --xfailed': the xfailed file, example: 'xfailed_2026_12_22.py'.
     Empty: no xfailed file.
     Missing in 'context.json' created before 'xfailed' was introduced.
     """

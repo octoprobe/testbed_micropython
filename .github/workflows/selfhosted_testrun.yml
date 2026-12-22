@@ -34,7 +34,7 @@ on:
         type: string
 
       arguments:
-        description: 'Auxiliary arguments to mptest test. Example: --git-clean --flash-skip --only-test=RUN-TESTS_EXTMOD_HARDWARE --only-board=RPI_PICO_W --xfailed=xfailed_master_478.json'
+        description: 'Auxiliary arguments to mptest test. Example: --git-clean --flash-skip --only-test=RUN-TESTS_EXTMOD_HARDWARE --only-board=RPI_PICO_W --xfailed=xfailed_2026_12_22.py'
         default: ''
         required: false
         type: string
