@@ -155,7 +155,7 @@ See: https://content.arduino.cc/assets/Pinout-NANOble_latest.png
         # EnumFut.FUT_BLE,
     ],
     mcu_usb_id=util_mcu_nrf.ARDUINO_NANO_33_USB_ID,
-    tags="board=ARDUINO_NANO_33_BLE_SENSE,mcu=nrf,programmer=bossac" + TAG_TIER1,
+    tags="board=ARDUINO_NANO_33_BLE_SENSE,mcu=nrf,programmer=bossac" + TAG_TIER2,
     programmer_args=["--offset=0x16000"],
     mcu_config=McuConfig(),
 )
@@ -1248,7 +1248,8 @@ MCU_PYBV11 = TentacleSpecMicropython(
     tentacle_tag="MCU_PYBV11",
     futs=[],
     mcu_usb_id=util_mcu_pyboard.PYBOARD_USB_ID,
-    tags="boards=PYBV11:PYBV11-DP:PYBV11-THREAD:PYBV11-DP_THREAD,mcu=stm32,programmer=dfu-util",
+    tags="boards=PYBV11:PYBV11-DP:PYBV11-THREAD:PYBV11-DP_THREAD,mcu=stm32,programmer=dfu-util"
+    + TAG_TIER1,
     relays_closed={},
     mcu_config=McuConfig(),
 )
@@ -1264,7 +1265,7 @@ MCU_RPI_PICO = TentacleSpecMicropython(
     tentacle_tag="MCU_RPI_PICO",
     futs=[],
     mcu_usb_id=util_mcu_pico.RPI_PICO_USB_ID,
-    tags="boards=RPI_PICO,mcu=rp2,programmer=picotool",
+    tags="boards=RPI_PICO,mcu=rp2,programmer=picotool" + TAG_TIER1,
     relays_closed={},
     mcu_config=McuConfig(),
 )
