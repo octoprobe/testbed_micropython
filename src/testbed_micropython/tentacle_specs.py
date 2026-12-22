@@ -27,13 +27,13 @@ from octoprobe import (
     util_mcu_samd,
 )
 
-from .constants import EnumFut, EnumTentacleType
+from .constants import EnumFut, EnumTentacleType, TAG_TIER
 from .tentacle_spec import McuConfig, TentacleSpecMicropython
 
 # See "Tier" in https://github.com/micropython/micropython/tree/master
-TAG_TIER1 = ",tier=1"
-TAG_TIER2 = ",tier=2"
-TAG_TIER3 = ",tier=3"
+TAG_TIER1 = f",{TAG_TIER}=1"
+TAG_TIER2 = f",{TAG_TIER}=2"
+TAG_TIER3 = f",{TAG_TIER}=3"
 
 AA_UNASSEMBLED = TentacleSpecMicropython(
     doc="""This tentacle has not been assembled yet""",
@@ -185,7 +185,7 @@ This dongle uses SWD from PICO_PROBE for programming. This has not been implemen
 """,
     solder_version_latest="v0.1",
     tentacle_type=EnumTentacleType.TENTACLE_MCU,
-    tentacle_tag="ARDUINO_NANO_33",
+    tentacle_tag="NRF52840_USB_DONGLE",
     futs=[
         EnumFut.FUT_MCU_ONLY,
         EnumFut.FUT_EXTMOD_HARDWARE,

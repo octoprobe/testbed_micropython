@@ -1,10 +1,8 @@
 """
-PROPOSAL: Not used by the reports yet. Would replace the xfailed json files.
-
 A xfailed list is a python function: It is called for a test on a board and
 returns True if this test is expected to fail.
 
-Example: tests/test_reports/xfailed_master_42.py
+Example: xfailed_2026_12_22.py
 """
 
 from __future__ import annotations

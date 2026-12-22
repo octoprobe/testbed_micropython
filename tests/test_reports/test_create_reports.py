@@ -20,7 +20,7 @@ DIRECTORY_TESTCASE = (
 ACTION_URL = "https://github.com/octoprobe/testbed_micropython/actions/runs/4711"
 
 
-def _create(directory: pathlib.Path, action_url: str | None = None) -> None:
+def _create(directory: pathlib.Path, action_url: str | None = None) -> None:  # pylint: disable=reimported,redefined-outer-name
     create_reports(
         directory_results=directory,
         label=directory.name,

@@ -387,7 +387,7 @@ def test(
     xfailed: TyperAnnotated[
         str,
         typer.Option(
-            help="xfailed list filename, for example 'xfailed_master_478.json'. Stored in 'context.json': the reports will mark FAIL as XFAILED.",
+            help="xfailed list filename, for example 'xfailed_2026_12_22.py'. Stored in 'context.json': the reports will mark FAIL as XFAILED.",
         ),
     ] = None,  # type: ignore
 ) -> None:
