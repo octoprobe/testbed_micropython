@@ -15,7 +15,7 @@ The directory of the xfailed files, for example 'xfailed_master_478.json'.
 'mptest report --xfailed=xfailed_master_478.json' selects one of them.
 """
 
-FILENAME_XFAILED_FILE = DIRECTORY_XFAILED / "xfailed_master_478.json"
+FILENAME_XFAILED_FILE = DIRECTORY_XFAILED / "xfailed_2026-12-22.json"
 """
 The xfailed file applied to all detail reports.
 """
