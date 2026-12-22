@@ -569,46 +569,5 @@ def report(
     raise typer.Exit(rc)
 
 
-@app.command(
-    help="Loop over a folder containing reports. Rebuild the report for every folder. "
-)
-def reports(
-    dir_reports: TyperAnnotated[
-        str,
-        typer.Option(
-            help="reports directory containing directories of results",
-        ),
-    ] = ".",
-    url_reports: TyperAnnotated[
-        str,
-        typer.Option(
-            help="Location of the final reports. This is where the links in the reports should point to.",
-        ),
-    ] = "https://reports.octoprobe.org",
-    count: TyperAnnotated[
-        int,
-        typer.Option(help="How many reports to render."),
-    ] = 1,  # noqa: UP007
-) -> None:
-    init_logging()
-    directory_reports = pathlib.Path(dir_reports).expanduser()
-    assert directory_reports.is_dir()
-
-    directories_reports = [d for d in directory_reports.iterdir() if d.is_dir()]
-    directories_reports.sort(reverse=True)
-    for i, directory_results in enumerate(directories_reports):
-        if i >= count:
-            break
-
-        logger.info(f"Rebuilding report: {directory_results}")
-        create_reports(
-            directory_results=directory_results,
-            label=directory_results.name,
-            url_reports=url_reports,
-        )
-
-    raise typer.Exit(ExitCode.SUCCESS)
-
-
 if __name__ == "__main__":
     app()
