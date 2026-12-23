@@ -44,6 +44,7 @@ from .. import util_multiprocessing
 from ..mptest.util_common import ArgsMpTest
 from ..report_task import util_report_renderer, util_report_tasks
 from ..report_test.util_testreport import (
+    FILENAME_RESULTS_JSON,
     ReportTestgroup,
     ReportTests,
 )
@@ -718,6 +719,18 @@ class TestRunner:
             assign(tentacle=testrun.tentacle_reference, variant="")
 
 
+def _assert_results_written(directory_test: pathlib.Path) -> None:
+    """
+    'run-xxx.py' returns 1 if a test failed but also if it crashed (see 'success_returncodes').
+    However: If it crashed, '_results.json' is missing.
+    """
+    filename = directory_test / FILENAME_RESULTS_JSON
+    if not filename.is_file():
+        raise OctoprobeTestException(
+            f"The testrunner crashed: '{filename.name}' is missing!"
+        )
+
+
 def _target_run_one_test_async_b(
     ctxtestrun: CtxTestRun,
     testrun: TestRun,
@@ -767,6 +780,9 @@ def _target_run_one_test_async_b(
             debug_skip_tests=debug_skip_tests,
             debug_fast_fake_tests=debug_fast_fake_tests,
         )
+
+        if not debug_skip_tests:
+            _assert_results_written(directory_test=testresults_directory.directory_test)
 
         logger.info("Test SUCCESS")
 
