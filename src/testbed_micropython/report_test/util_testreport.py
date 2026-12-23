@@ -29,6 +29,11 @@ from .util_constants import (
 from .util_testreport_summary import DataSummaryLine
 from .util_xfailed import XFailedList
 
+FILENAME_RESULTS_JSON = "_results.json"
+"""
+Written by the micropython testrunners 'run-xxx.py' after all tests terminated.
+"""
+
 
 @dataclasses.dataclass(slots=True)
 class Data:
@@ -347,7 +352,7 @@ class ReportTestgroup:
         filename.write_text(json_text)
 
     def _append_testresults_from_json(self) -> bool:
-        filename = self.testresults_directory.directory_test / "_results.json"
+        filename = self.testresults_directory.directory_test / FILENAME_RESULTS_JSON
         if not filename.exists():
             return False
 
