@@ -330,7 +330,10 @@ def mcp_build_and_flash(
                 ),
                 mpbuild_artifacts=log_folder / LOG_FOLDER_MPBUILD,
             )
-            repo_micropython_firmware = pathlib.Path(firmware_build).expanduser()
+            # Docker requires an absolute path
+            repo_micropython_firmware = (
+                pathlib.Path(firmware_build).expanduser().resolve()
+            )
             if not repo_micropython_firmware.is_dir():
                 msg = f"Expect '--firmware-build={firmware_build}' to point to a micropython-repo directory. But got: '{firmware_build}!"
                 logger.warning(msg)
