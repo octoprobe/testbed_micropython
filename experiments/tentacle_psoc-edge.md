@@ -1,6 +1,15 @@
 # Tentacle KIT_PSE84_AI (MicroPython port `psoc-edge`)
 
-Status 2026-12-22: Code added, build verified, flashing dry-run verified. **No hardware tested yet.**
+Status 2026-12-23: Flashing and tests verified on hardware.
+
+**Update 2026-12-23: Upstream openocd is used, the Infineon openocd is NOT required anymore.**
+The sections below which mention the Infineon openocd are outdated.
+
+* `op install` installs upstream openocd (xPack build, x86_64 and aarch64) into `~/octoprobe_downloads/openocd`. Override with env `OCTOPROBE_OPENOCD`.
+* `octoprobe/src/octoprobe/openocd/pse84.tcl` loads the CMSIS flash algorithm `PSE84_SMIF.FLM` (part of `firmware.zip`) into RAM and calls it.
+* KitProg3 is `04b4:f155` (verified).
+* Wiring: UART P16_0 <=> P16_1, I2C P17_2 <=> P17_0 and P17_3 <=> P17_1. Remove P17_0 <=> P17_1.
+* `math.lgamma()` freezes the board: `lgammaf()` of libm writes `signgam` behind the end of newlib-nano's `impure_data` into `Cy_SysTick_Callbacks`.
 
 Tentacle serial used in the inventory: `1234567-8901` (placeholder, see [Open points](#open-points)).
 
