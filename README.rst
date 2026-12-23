@@ -16,7 +16,7 @@ Install `testbed_micropython`
    uv venv --python 3.13
    source .venv/bin/activate
 
-   uv pip install -e .
+   uv pip install -e .[dev,doc,mcp]
    # Optional: Use the local folder instead of the version from github
    uv pip install -e ../octoprobe
 

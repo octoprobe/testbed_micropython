@@ -47,11 +47,6 @@ DIRECTORY_DOCKERFILE = pathlib.Path(__file__).parent
 Contains the 'Dockerfile' for ZEPHYR_BUILD_CONTAINER
 """
 
-DIRECTORY_BOARDS = pathlib.Path(__file__).parent / "boards"
-"""
-Octoprobe specific '<zephyr_board_normalized>.conf' and '<zephyr_board_normalized>.overlay'.
-"""
-
 
 class MpbuildZephyrException(MpbuildException):
     """
@@ -81,13 +76,6 @@ class ZephyrBoard:
     """
 
     @property
-    def zephyr_board_normalized(self) -> str:
-        """
-        Example: 'rpi_pico2/rp2350a/m33' -> 'rpi_pico2_rp2350a_m33'
-        """
-        return self.zephyr_board.replace("/", "_")
-
-    @property
     def build_name(self) -> str:
         """
         'sys.implementation._build'. Example: 'RPI_PICO-ZEPHYR'
@@ -100,12 +88,6 @@ class ZephyrBoard:
         Relative to the micropython repo.
         """
         return pathlib.Path("ports/zephyr") / f"build-{self.build_name}"
-
-    def extra_files(self, suffix: str) -> pathlib.Path | None:
-        filename = DIRECTORY_BOARDS / f"{self.zephyr_board_normalized}{suffix}"
-        if filename.is_file():
-            return filename
-        return None
 
 
 ZEPHYR_BOARDS: dict[str, ZephyrBoard] = {
@@ -201,12 +183,6 @@ def _docker_cmd(
         # 'sys.implementation._build'. The quotes have to survive cmake 'separate_arguments()'
         f'-DEXTRA_CFLAGS=-DMICROPY_BOARD_BUILD_NAME=\\"{zephyr_board.build_name}\\"',
     ]
-    extra_conf = zephyr_board.extra_files(".conf")
-    if extra_conf is not None:
-        cmake_args.append(f"-DEXTRA_CONF_FILE={extra_conf}")
-    extra_overlay = zephyr_board.extra_files(".overlay")
-    if extra_overlay is not None:
-        cmake_args.append(f"-DEXTRA_DTC_OVERLAY_FILE={extra_overlay}")
 
     def quote(arg: str) -> str:
         return "'" + arg.replace("'", "'\\''") + "'"
@@ -235,7 +211,6 @@ def _docker_cmd(
         "run",
         "--rm",
         f"--volume={repo_micropython}:{repo_micropython}",
-        f"--volume={DIRECTORY_BOARDS}:{DIRECTORY_BOARDS}:ro",
         f"--workdir={repo_micropython}",
         f"--user={os.getuid()}:{os.getgid()}",
         "--env=HOME=/tmp",

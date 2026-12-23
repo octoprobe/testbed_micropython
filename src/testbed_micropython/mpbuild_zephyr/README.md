@@ -12,8 +12,6 @@ the firmware is built so it looks like the stock firmware:
 * `sys.implementation._build` is `<board>-ZEPHYR`: octoprobe uses it to check the installed firmware.
 * Firmware format: `zephyr.uf2` (picotool), `firmware.dfu` converted with `tools/dfu.py` (dfu-util).
 * The docker image is not published: If missing, `build_zephyr()` builds it from the `Dockerfile` (some minutes, once per machine).
-* `boards/<zephyr_board>.conf|.overlay`: octoprobe specific additions.
-  `nucleo_wb55rg`: REPL on USB CDC ACM instead of usart1 (ST-LINK).
 
 Docker image to build the MicroPython Zephyr port (`ports/zephyr`).
 
