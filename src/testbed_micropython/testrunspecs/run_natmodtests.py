@@ -33,6 +33,8 @@ logger = logging.getLogger(__name__)
 # bree: git submodule update --init lib/berkeley-db-1.xx
 NATMOD_LIBS = ("btree", "deflate", "framebuf", "heapq", "random", "re")
 
+TIMEOUT_DOCKER_PULL_S = 60 * 60.0
+
 
 @dataclasses.dataclass(frozen=True, slots=True)
 class Arch:
@@ -127,6 +129,35 @@ class NatmodContainers:
 natmod_containers = NatmodContainers()
 
 
+def docker_pull_if_missing(*, container: str, directory_logs: pathlib.Path) -> None:
+    """
+    Pull the docker image if it is not available locally.
+
+    'docker run' would pull a missing image implicitly. However, some images are
+    several GBytes: The pull would exceed the timeout of the compilation, and
+    docker discards an interrupted pull. So every retry would fail too.
+    """
+    assert isinstance(container, str)
+    assert isinstance(directory_logs, pathlib.Path)
+
+    try:
+        subprocess_run(
+            args=["/usr/bin/docker", "image", "inspect", "--format={{.Id}}", container],
+            cwd=pathlib.Path.cwd(),
+        )
+        return
+    except SubprocessExitCodeException:
+        logger.info(f"Docker image '{container}' missing: Pulling it...")
+
+    container_filename = container.replace("/", "_").replace(":", "_")
+    subprocess_run(
+        args=["/usr/bin/docker", "pull", container],
+        cwd=pathlib.Path.cwd(),
+        logfile=directory_logs / f"docker_pull_{container_filename}.txt",
+        timeout_s=TIMEOUT_DOCKER_PULL_S,
+    )
+
+
 class NatmodExamples:
     def __init__(self) -> None:
         self.compiled = False
@@ -156,6 +187,12 @@ class NatmodExamples:
             logfile=logfile,
             timeout_s=300.0,
         )
+
+        for container in sorted({arch.container for arch in ARCHS}):
+            docker_pull_if_missing(
+                container=container,
+                directory_logs=directory_natmodtests,
+            )
 
         for example in NATMOD_LIBS:
             for arch in ARCHS:

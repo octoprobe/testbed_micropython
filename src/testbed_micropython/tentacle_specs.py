@@ -885,7 +885,8 @@ Connections
 * FUT_EXTMOD_HARDWARE
   * Board CN7-pin28(X1/A0) <=> Board CN7-pin30(X2/A1)
   * Board D0 <=> Board D1
-  * Board D12 <=> Board D13
+  * Board D13 <=> Board D15 (I2C SCL)
+  * Board D12 <=> Board D14 (I2C SDA)
 
 Board setup:
 * CN1: USB cable
@@ -902,7 +903,7 @@ Board setup:
 v1.0: initial
 v1.2: Removed Testpoints.
       FUT_EXTMOD_HARDWARE
-        Added: D12-D13
+        Added: D13-D15, D12-D14
 """,
     solder_version_latest="v1.2",
     tentacle_type=EnumTentacleType.TENTACLE_MCU,

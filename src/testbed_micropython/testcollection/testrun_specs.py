@@ -404,6 +404,7 @@ class TestRunSpec:
         self.tsvs_todo = selected_tentacles_specs.get_tsvs(
             roles=roles,
             flash_skip=flash_skip,
+            variants_required=tentacles.variants_required,
         )
         self.tsvs_total_count = len(self.tsvs_todo)
 

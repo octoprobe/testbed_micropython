@@ -10,6 +10,7 @@ import logging
 import typing
 
 from octoprobe.lib_tentacle import TentacleUsbPort
+from octoprobe.util_baseclasses import OctoprobeAppExitException
 from octoprobe.util_micropython_boards import VARIANT_UNKNOWN
 
 from ..constants import EnumFut
@@ -166,13 +167,7 @@ class ConnectedTentacles(list[TentacleMicropython]):
 
         connected_boards = {t.tentacle_spec.tentacle_tag for t in self}
 
-        list_board_query_only = [BoardVariant.parse(o).board for o in query.only_test]
-        board_query_only = set(list_board_query_only)
-        for board in board_query_only:
-            if list_board_query_only.count(board) > 1:
-                logger.warning(
-                    f"Argument --only-test: Board '{board}' was specified more that once: {', '.join(query.only_test)}"
-                )
+        board_query_only = {BoardVariant.parse(o).board for o in query.only_test}
 
         def board_not_connected_warning(boards: set[str]) -> None:
             for board in boards:
@@ -221,16 +216,12 @@ class ConnectedTentacles(list[TentacleMicropython]):
             # If a board with variant was specified. Example: --only-board=RPI_PICO2-RISCV
             # Then 'RISCV' has to be stored in the 'tentacle_state'.
             for connected_tentacle in selected_tentacles:
-                for _board_variant in query.only_test:
-                    board_variant = BoardVariant.parse(_board_variant)
-                    if board_variant.has_variant_separator:
-                        if (
-                            connected_tentacle.tentacle_spec.board
-                            == board_variant.board
-                        ):
-                            connected_tentacle.tentacle_state.set_variants_required(
-                                [board_variant.variant]
-                            )
+                variants = _get_variants_required(
+                    tentacle_spec=connected_tentacle.tentacle_spec,
+                    only_board=query.only_test,
+                )
+                if variants is not None:
+                    connected_tentacle.tentacle_state.set_variants_required(variants)
 
         if tentacle_reference is not None:
             if testrun_specs.requires_reference_tentacle(selected_tentacles):
@@ -244,30 +235,85 @@ class ConnectedTentacles(list[TentacleMicropython]):
             t.free_resources()
 
     @property
+    def variants_required(self) -> dict[TentacleSpecMicropython, list[str]]:
+        """
+        The variants selected by '--only-board'.
+        A tentacle_spec which is missing in the dict: All variants are required.
+        """
+        return {
+            t.tentacle_spec: t.tentacle_state.variants_required
+            for t in self
+            if t.tentacle_state.variants_required is not None
+        }
+
+    @property
     def usb_ports_with_label(self) -> dict[str, TentacleUsbPort]:
         return {
             u.usb_port.usb_location: u for t in self for u in t.usb_ports_with_label
         }
 
 
+def _get_variants_required(
+    *,
+    tentacle_spec: TentacleSpecMicropython,
+    only_board: set[str],
+) -> list[str] | None:
+    """
+    Evaluates '--only-board' for 'tentacle_spec'.
+
+    Example only_board:
+     * "RPI_PICO2-RISCV": returns ["RISCV"]
+     * "RPI_PICO2-": returns [""]
+     * "RPI_PICO2-", "RPI_PICO2-RISCV": returns ["", "RISCV"]
+     * "RPI_PICO2": returns None: All variants are required
+    """
+    assert isinstance(tentacle_spec, TentacleSpecMicropython)
+    assert isinstance(only_board, set)
+
+    board_variants = [
+        board_variant
+        for board_variant in map(BoardVariant.parse, only_board)
+        if board_variant.board == tentacle_spec.tentacle_tag
+    ]
+    if not all(b.has_variant_separator for b in board_variants):
+        return None
+
+    requested = {b.variant for b in board_variants}
+    if len(requested) == 0:
+        return None
+
+    unknown = requested.difference(tentacle_spec.build_variants)
+    if len(unknown) > 0:
+
+        def join(variants: typing.Iterable[str]) -> str:
+            return ", ".join(f"'{tentacle_spec.tentacle_tag}-{v}'" for v in variants)
+
+        raise OctoprobeAppExitException(
+            f"Argument --only-board: Unknown variant {join(sorted(unknown))}. Valid are {join(tentacle_spec.build_variants)}"
+        )
+    # Keep the order of 'build_variants'
+    return [v for v in tentacle_spec.build_variants if v in requested]
+
+
 def tentacle_spec_2_tsvs(
+    *,
     tentacle_spec: TentacleSpecMicropython,
     role: TestRole,
     flash_skip: bool,
+    variants_required: list[str] | None,
 ) -> list[TentacleSpecVariant]:
     """
     ["RP_PICO2W-default", "RP_PICO2W-RISCV"]
+
+    variants_required: None: All variants
     """
     assert isinstance(tentacle_spec, TentacleSpecMicropython)
 
     assert isinstance(role, TestRole)
 
     variants = tentacle_spec.build_variants
-    # if tentacle_spec.tentacle_state.variants_required is not None:
-    #     variants = tentacle_spec.tentacle_state.variants_required
-    # if (len(variants) > 1) and flash_skip:
-    #     # This board supports multiple variants: If we do not flash, we do not know the variant...
-    #     variants = [VARIANT_UNKNOWN]
+    if variants_required is not None:
+        variants = variants_required
     if (len(variants) > 1) and flash_skip:
         # This board supports multiple variants: If we do not flash, we do not know the variant...
         variants = [VARIANT_UNKNOWN]
@@ -283,8 +329,10 @@ class TentacleSpecsMicropython(set[TentacleSpecMicropython]):
 
     def get_tsvs(
         self,
+        *,
         roles: list[TestRole],
         flash_skip: bool,
+        variants_required: dict[TentacleSpecMicropython, list[str]],
     ) -> TentacleSpecVariants:
         s: set[TentacleSpecVariant] = set()
         for tentacle_spec in self:
@@ -293,6 +341,7 @@ class TentacleSpecsMicropython(set[TentacleSpecMicropython]):
                     tentacle_spec=tentacle_spec,
                     role=role,
                     flash_skip=flash_skip,
+                    variants_required=variants_required.get(tentacle_spec),
                 ):
                     s.add(tsv)
 
