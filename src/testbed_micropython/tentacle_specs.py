@@ -913,7 +913,7 @@ v1.2: Removed Testpoints.
         EnumFut.FUT_BLE,
     ],
     mcu_usb_id=util_mcu_pyboard.NUCLEO_WB55_USB_ID,
-    tags="mcu=stm32,programmer=dfu-util" + TAG_TIER1,
+    tags="build_variants=:ZEPHYR,mcu=stm32,programmer=dfu-util" + TAG_TIER1,
     mcu_config=McuConfig(),
 )
 
@@ -1037,7 +1037,7 @@ Connections: The same as RPI_PICO2_W
         EnumFut.FUT_EXTMOD_HARDWARE,
     ],
     mcu_usb_id=util_mcu_pico.RPI_PICO_USB_ID,
-    tags="mcu=rp2,programmer=picotool" + TAG_TIER1,
+    tags="build_variants=:ZEPHYR,mcu=rp2,programmer=picotool" + TAG_TIER1,
     mcu_config=McuConfig(),
 )
 
@@ -1075,7 +1075,7 @@ Connections: The same as RPI_PICO2_W
         EnumFut.FUT_EXTMOD_HARDWARE,
     ],
     mcu_usb_id=util_mcu_pico.RPI_PICO2_USB_ID,
-    tags="build_variants=:RISCV,mcu=rp2,programmer=picotool" + TAG_TIER1,
+    tags="build_variants=:RISCV:ZEPHYR,mcu=rp2,programmer=picotool" + TAG_TIER1,
     mcu_config=McuConfig(),
 )
 
@@ -1117,7 +1117,7 @@ v1.1: Add GP4 <=> GP6, GP5 <=> GP7
     ],
     mcu_usb_id=util_mcu_pico.RPI_PICO2_USB_ID,
     # TODO: No RISCV variant for the RPI_PICO2_W.
-    tags="build_variants=,mcu=rp2,programmer=picotool" + TAG_TIER1,
+    tags="mcu=rp2,programmer=picotool" + TAG_TIER1,
     mcu_config=McuConfig(),
 )
 
