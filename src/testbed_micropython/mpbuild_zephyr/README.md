@@ -5,11 +5,12 @@
 A tentacle selects the zephyr build with the variant `ZEPHYR` (`ZEPHYR_VARIANT` in `build_api.py`):
 `tags="build_variants=:ZEPHYR,..."` builds and tests `RPI_PICO` and `RPI_PICO-ZEPHYR`.
 
-`build_api.py: build_zephyr()` is called instead of mpbuild. To let octoprobe flash and find the DUT,
-the firmware is built so it looks like the stock firmware:
+`build_api.py: build_zephyr()` is called instead of mpbuild. The testbed does not overwrite any build settings:
 
-* USB VID/PID of the stock firmware (`-DCONFIG_MICROPY_USB_DEVICE_VID/PID`): octoprobe finds the tty with it.
-* `sys.implementation._build` is `<board>-ZEPHYR`: octoprobe uses it to check the installed firmware.
+* USB VID/PID have to be the same as in the stock firmware: octoprobe finds the tty with it.
+  They are defined in the micropython repo: `ports/zephyr/boards/<board>.conf`.
+* `sys.implementation._build` is the default of the zephyr port, for example `ZEPHYR_RPI_PICO2`:
+  octoprobe uses it to check the installed firmware, `run-tests.py` to select the file in `tests/target_wiring`.
 * Firmware format: `zephyr.uf2` (picotool), `firmware.dfu` converted with `tools/dfu.py` (dfu-util).
 * The docker image is not published: If missing, `build_zephyr()` builds it from the `Dockerfile` (some minutes, once per machine).
 

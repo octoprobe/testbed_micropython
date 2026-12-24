@@ -6,12 +6,12 @@ This is the zephyr counterpart of 'mpbuild/build_api.py'.
 A tentacle selects the zephyr build using the variant 'ZEPHYR':
   tags="build_variants=:ZEPHYR,..."  ->  'RPI_PICO' and 'RPI_PICO-ZEPHYR'
 
-The firmware has to be compatible with the stock MicroPython firmware
-to allow octoprobe to flash and to connect to the DUT:
- * USB VID/PID: The zephyr firmware uses the same USB VID/PID as the stock firmware.
-   octoprobe uses it to find the tty of the DUT.
- * 'sys.implementation._build': Is set to '<board>-ZEPHYR'.
+The testbed builds the firmware as is: It must not overwrite any build settings.
+ * USB VID/PID: Has to be the same as in the stock firmware, octoprobe uses it to find the tty of the DUT.
+   Defined in the micropython repo: 'ports/zephyr/boards/<board>.conf'.
+ * 'sys.implementation._build': Defined by the zephyr port. Example: 'ZEPHYR_RPI_PICO2'.
    octoprobe uses it to verify the installed firmware.
+   'run-tests.py' uses it to select the file in 'tests/target_wiring'.
  * Firmware format: The format expected by the programmer (uf2 for picotool, dfu for dfu-util).
 """
 
@@ -27,10 +27,7 @@ import time
 import typing
 
 from octoprobe.lib_tentacle_dut import VERSION_IMPLEMENTATION_SEPARATOR
-from octoprobe.util_baseclasses import UsbID
-from octoprobe.util_mcu_pico import RPI_PICO2_USB_ID, RPI_PICO_USB_ID
-from octoprobe.util_mcu_pyboard import NUCLEO_WB55_USB_ID
-from octoprobe.util_micropython_boards import BoardVariant, VARIANT_SEPARATOR
+from octoprobe.util_micropython_boards import BoardVariant
 
 from ..mpbuild.build_api import MpbuildException
 
@@ -65,10 +62,6 @@ class ZephyrBoard:
     """
     Example: 'rpi_pico2/rp2350a/m33'
     """
-    usb_id: UsbID
-    """
-    The USB VID/PID the stock micropython firmware uses in application mode.
-    """
     dfu_address: int | None = None
     """
     None: Flash 'zephyr.uf2'.
@@ -78,16 +71,19 @@ class ZephyrBoard:
     @property
     def build_name(self) -> str:
         """
-        'sys.implementation._build'. Example: 'RPI_PICO-ZEPHYR'
+        'sys.implementation._build'. Example: 'ZEPHYR_RPI_PICO2'
+
+        Has to match MICROPY_BOARD in 'ports/zephyr/CMakeLists.txt'.
         """
-        return f"{self.board}{VARIANT_SEPARATOR}{ZEPHYR_VARIANT}"
+        return f"ZEPHYR_{self.zephyr_board.partition('/')[0].upper()}"
 
     @property
     def build_folder_relative(self) -> pathlib.Path:
         """
-        Relative to the micropython repo.
+        Relative to the micropython repo. Same folder as 'build_firmware.sh'.
         """
-        return pathlib.Path("ports/zephyr") / f"build-{self.build_name}"
+        folder = f"build-{self.zephyr_board.replace('/', '_')}"
+        return pathlib.Path("ports/zephyr") / folder
 
 
 ZEPHYR_BOARDS: dict[str, ZephyrBoard] = {
@@ -96,17 +92,14 @@ ZEPHYR_BOARDS: dict[str, ZephyrBoard] = {
         ZephyrBoard(
             board="RPI_PICO",
             zephyr_board="rpi_pico",
-            usb_id=RPI_PICO_USB_ID.application,
         ),
         ZephyrBoard(
             board="RPI_PICO2",
             zephyr_board="rpi_pico2/rp2350a/m33",
-            usb_id=RPI_PICO2_USB_ID.application,
         ),
         ZephyrBoard(
             board="NUCLEO_WB55",
             zephyr_board="nucleo_wb55rg",
-            usb_id=NUCLEO_WB55_USB_ID.application,
             dfu_address=0x08000000,
         ),
     )
@@ -125,7 +118,7 @@ class ZephyrFirmware:
     """
     micropython_full_version_text: str
     """
-    Example: RPI_PICO-ZEPHYR;3.4.0; MicroPython v1.28.0 on 2026-07-09;RPI_PICO-ZEPHYR
+    Example: ZEPHYR_RPI_PICO;3.4.0; MicroPython v1.28.0 on 2026-07-09;ZEPHYR_RPI_PICO
     """
 
 
@@ -177,16 +170,6 @@ def _docker_cmd(
 ) -> list[str]:
     build_folder = zephyr_board.build_folder_relative
 
-    cmake_args = [
-        f"-DCONFIG_MICROPY_USB_DEVICE_VID=0x{zephyr_board.usb_id.vendor_id:04x}",
-        f"-DCONFIG_MICROPY_USB_DEVICE_PID=0x{zephyr_board.usb_id.product_id:04x}",
-        # 'sys.implementation._build'. The quotes have to survive cmake 'separate_arguments()'
-        f'-DEXTRA_CFLAGS=-DMICROPY_BOARD_BUILD_NAME=\\"{zephyr_board.build_name}\\"',
-    ]
-
-    def quote(arg: str) -> str:
-        return "'" + arg.replace("'", "'\\''") + "'"
-
     commands = [
         "git submodule update --init lib/micropython-lib",
         "make -C mpy-cross",
@@ -196,8 +179,6 @@ def _docker_cmd(
                 f"-b {zephyr_board.zephyr_board}",
                 f"-d {build_folder}",
                 "ports/zephyr",
-                "--",
-                *[quote(a) for a in cmake_args],
             ]
         ),
     ]
