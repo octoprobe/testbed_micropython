@@ -11,6 +11,12 @@ TENTACLES_INVENTORY = (
         tentacles=[
             # testbed showcase
             (
+                "de6528b3cb58-8738",
+                HwVersion.V09,
+                "v1.0",
+                tentacle_specs.KIT_PSE84_AI,
+            ),
+            (
                 # PICO_INFRA broken. Replaced by e46340474b4b-5a31
                 "e46340474b4c-2731",
                 HwVersion.V03,
@@ -32,6 +38,12 @@ TENTACLES_INVENTORY = (
                 tentacle_specs.RPI_PICO2,
             ),
             ("e46340474b4e-1831", HwVersion.V03, "v1.1", tentacle_specs.RPI_PICO2),
+            (
+                "de6528b3cb15-6c34",
+                HwVersion.V06,
+                "v1.1",
+                tentacle_specs.RPI_PICO_W,
+            ),
             (
                 "de646cc20b92-5425",
                 HwVersion.V03,
@@ -138,14 +150,6 @@ TENTACLES_INVENTORY = (
             #     "v1.1",
             #     tentacle_specs.NUCLEO_WB55,
             # ),
-            # (
-            #     # replaces e4641448130f-2f2c
-            #     # Where is this board?
-            #     "de6528b3cb15-4434",
-            #     HwVersion.V06,
-            #     "v1.1",
-            #     tentacle_specs.NUCLEO_WB55,
-            # ),
             (
                 "de6528b3cb4a-2b35",
                 HwVersion.V06,
@@ -175,7 +179,6 @@ TENTACLES_INVENTORY = (
                 HwVersion.V09,
                 "v1.0",
                 tentacle_specs.KIT_PSE84_AI,
-                True,
             ),
             (
                 # Is this really a C3 DEVKIT 1?
@@ -228,6 +231,13 @@ TENTACLES_INVENTORY = (
             ("e46340474b14-1c29", HwVersion.V03, "v1.0", tentacle_specs.RPI_PICO2),
             ("e46414481318-3d2c", HwVersion.V03, "v1.0", tentacle_specs.RPI_PICO2_W),
             ("e46414481310-2d2a", HwVersion.V03, "v1.1", tentacle_specs.ESP32_DEVKIT),
+            (
+                # replaces e4641448130f-2f2c
+                "de6528b3cb15-4434",
+                HwVersion.V06,
+                "v1.1",
+                tentacle_specs.NUCLEO_WB55,
+            ),
             (
                 "e46414481337-1c2a",
                 HwVersion.V03,
@@ -325,12 +335,6 @@ TENTACLES_INVENTORY = (
                 tentacle_specs.ESP32_DEVKIT,
             ),
             (
-                "de6528b3cb15-6c34",
-                HwVersion.V06,
-                "v1.1",
-                tentacle_specs.RPI_PICO,
-            ),
-            (
                 "de6528b3cb49-6038",
                 HwVersion.V06,
                 "v1.1",
@@ -347,13 +351,6 @@ TENTACLES_INVENTORY = (
                 HwVersion.V06,
                 "v1.4",
                 tentacle_specs.ESP32_C3_DEVKIT1,
-            ),
-            (
-                "de6528b3cb58-8738",
-                HwVersion.V09,
-                "v1.0",
-                tentacle_specs.KIT_PSE84_AI,
-                True,
             ),
         ],
     )
