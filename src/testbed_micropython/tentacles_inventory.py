@@ -42,7 +42,8 @@ TENTACLES_INVENTORY = (
                 "de6528b3cb15-6c34",
                 HwVersion.V06,
                 "v1.1",
-                tentacle_specs.RPI_PICO_W,
+                # tentacle_specs.RPI_PICO_W,  # Enable use for ZEPHYR tests. TODO: Revert
+                tentacle_specs.RPI_PICO,
             ),
             (
                 "de646cc20b92-5425",
