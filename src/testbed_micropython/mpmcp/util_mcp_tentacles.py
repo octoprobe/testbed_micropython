@@ -191,7 +191,6 @@ class McpBuildFlashResult(McpFlashResult):
 
 LOG_FOLDER_MPBUILD = "mpbuild"
 LOG_FOLDER_FLASH = "flash"
-FILENAME_FIRMWARE_SPEC = "firmware.spec"
 
 
 def get_usb_tentacle(
@@ -430,7 +429,7 @@ def _find_firmware_spec(
         log_folder
         / LOG_FOLDER_MPBUILD
         / BoardVariant.build_name_normalized(board=spec.board, variant=board_variant)
-        / FILENAME_FIRMWARE_SPEC
+        / util_firmware_mpbuild.FILENAME_FIRMWARE_SPEC
     )
     if not filename_spec.is_file():
         raise McpUserError(

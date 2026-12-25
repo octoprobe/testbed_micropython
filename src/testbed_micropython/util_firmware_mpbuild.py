@@ -21,6 +21,11 @@ from .tentacle_spec import (
 
 logger = logging.getLogger(__name__)
 
+FILENAME_FIRMWARE_SPEC = "firmware.spec"
+"""
+The same name for all builds, even if the firmware is named 'zephyr.hex'.
+"""
+
 _ENV_MICROPY_DIR = "MICROPY_DIR"
 
 PLACEHOLDER_PATH = "/placeholder_path"
@@ -179,7 +184,7 @@ class Builder:
             micropython_full_version_text=micropython_full_version_text,
         )
 
-        filename.with_suffix(".spec").write_text(spec.text)
+        (self.mpbuild_artifacts / FILENAME_FIRMWARE_SPEC).write_text(spec.text)
 
         return spec
 
