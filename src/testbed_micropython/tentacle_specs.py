@@ -209,18 +209,17 @@ See: https://files.seeedstudio.com/wiki/XIAO-BLE/XIAO_nRF52840_front_pinout.png
 See: https://micropython.org/download/SEEED_XIAO_NRF52/
 
 * Bootmode
-  * no wiring: The bootloader is started by opening the tty with 1200 baud.
-  * If the firmware is broken: Double tap the reset button on the board.
+  * Board RESET <=> Tentacle Relay 1b
+  * Tentacle Relay 1a <=> Tentacle GND
+  Note: RESET (P0.18) is not on the pin header: Use the pad 'RST' on the back side of the board.
+    Pressing the reset button connects this pad to GND: Verify with a Ohm meter before soldering.
+  Note: Closing relay 1 twice within 0.5s (double tap) starts the bootloader, even if the firmware is broken.
 
 * GND
   * Board GND <=> Tentacle GND
 
 * FUT_EXTMOD_HARDWARE
   * Board D6 (P1.11, UART TX) <=> Board D7 (P1.12, UART RX)
-  * Board D5 (P0.05, I2C SCL) <=> Board D3 (P0.29)
-  * Board D4 (P0.04, I2C SDA) <=> Board D2 (P0.28)
-  Note: Only D6-D7 is used by the tests as of 2026-12.
-    The I2C wires are optional (not soldered on 6e36). They are prepared for 'machine_i2c_target.py': The nrf port does not implement 'machine.I2CTarget' yet.
 """,
     solder_version_latest="v1.0",
     tentacle_type=EnumTentacleType.TENTACLE_MCU,
