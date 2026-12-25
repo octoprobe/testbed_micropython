@@ -33,6 +33,18 @@ def board_specific_download(
             timeout_s=10.0,
         )
 
+    if board.name == "SEEED_XIAO_NRF52":
+        # Same as above, but this board requires a newer Bluetooth LE stack.
+        subprocess_run(
+            args=[
+                "ports/nrf/drivers/bluetooth/download_ble_stack.sh",
+                "s140_nrf52_7_3_0",
+            ],
+            cwd=db.mpy_root_directory,
+            logfile=logfile.with_stem(f"{logfile.stem}_board_specific"),
+            timeout_s=30.0,
+        )
+
 
 def tweak_build_folder(
     board: Board,
@@ -40,6 +52,18 @@ def tweak_build_folder(
 ) -> str | None:
     if board.name == "ARDUINO_NANO_33_BLE_SENSE":
         return "build-ARDUINO_NANO_33_BLE_SENSE-s140"
+    if board.name == "SEEED_XIAO_NRF52":
+        return "build-SEEED_XIAO_NRF52-s140"
+    return None
+
+
+def tweak_firmware_filename(
+    board: Board,
+    variant: str | None = None,
+) -> str | None:
+    if board.name == "SEEED_XIAO_NRF52":
+        # The default make target of this board is 'uf2': 'firmware.bin' is not built.
+        return "firmware.hex"
     return None
 
 

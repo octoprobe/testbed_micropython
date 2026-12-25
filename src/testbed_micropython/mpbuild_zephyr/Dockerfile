@@ -3,7 +3,7 @@
 # Based on micropython/build-micropython-arm:trixie, which already provides
 # arm-none-eabi-gcc (Debian), cmake and python3.
 # Adds west, the Zephyr host tools and a reduced Zephyr workspace
-# (only the modules required for rpi_pico, rpi_pico2 and nucleo_wb55rg).
+# (only the modules required for rpi_pico, rpi_pico2, nucleo_wb55rg and xiao_ble).
 #
 # No Zephyr SDK is installed: the Debian arm-none-eabi toolchain is used
 # via ZEPHYR_TOOLCHAIN_VARIANT=gnuarmemb.
@@ -13,7 +13,7 @@ FROM micropython/build-micropython-arm:trixie
 # Keep in sync with 'ZEPHYR_VERSION' in micropython/tools/ci.sh
 ARG ZEPHYR_VERSION=v4.5.0
 # West projects (modules) to fetch. Everything else is skipped.
-ARG ZEPHYR_PROJECT_FILTER="-.*,+cmsis_6,+hal_rpi_pico,+hal_stm32,+littlefs,+mbedtls,+tf-psa-crypto,+picolibc"
+ARG ZEPHYR_PROJECT_FILTER="-.*,+cmsis_6,+hal_nordic,+hal_rpi_pico,+hal_stm32,+littlefs,+mbedtls,+tf-psa-crypto,+picolibc"
 
 ENV DEBIAN_FRONTEND=noninteractive
 

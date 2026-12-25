@@ -201,6 +201,44 @@ This dongle uses SWD from PICO_PROBE for programming. This has not been implemen
 )
 
 
+SEEED_XIAO_NRF52 = TentacleSpecMicropython(
+    doc="""
+See: https://www.seeedstudio.com/Seeed-XIAO-BLE-Sense-nRF52840-p-5253.html
+See: https://wiki.seeedstudio.com/XIAO_BLE/
+See: https://files.seeedstudio.com/wiki/XIAO-BLE/XIAO_nRF52840_front_pinout.png
+See: https://micropython.org/download/SEEED_XIAO_NRF52/
+
+* Bootmode
+  * no wiring: The bootloader is started by opening the tty with 1200 baud.
+  * If the firmware is broken: Double tap the reset button on the board.
+
+* GND
+  * Board GND <=> Tentacle GND
+
+* FUT_EXTMOD_HARDWARE
+  * Board D6 (P1.11, UART TX) <=> Board D7 (P1.12, UART RX)
+  * Board D5 (P0.05, I2C SCL) <=> Board D3 (P0.29)
+  * Board D4 (P0.04, I2C SDA) <=> Board D2 (P0.28)
+  Note: Only D6-D7 is used by the tests as of 2026-12.
+    The I2C wires are optional (not soldered on 6e36). They are prepared for 'machine_i2c_target.py': The nrf port does not implement 'machine.I2CTarget' yet.
+""",
+    solder_version_latest="v1.0",
+    tentacle_type=EnumTentacleType.TENTACLE_MCU,
+    tentacle_tag="SEEED_XIAO_NRF52",
+    futs=[
+        EnumFut.FUT_MCU_ONLY,
+        EnumFut.FUT_EXTMOD_HARDWARE,
+        # FUT_BLE: See ARDUINO_NANO_33
+    ],
+    mcu_usb_id=util_mcu_nrf.SEEED_XIAO_NRF52_USB_ID,
+    tags="board=SEEED_XIAO_NRF52,build_variants=:ZEPHYR,mcu=nrf,programmer=adafruit-nrfutil"
+    + TAG_TIER2,
+    # sd-req 0x0123: SoftDevice s140 7.3.0
+    programmer_args=["--dev-type", "0x0052", "--sd-req", "0x0123"],
+    mcu_config=McuConfig(),
+)
+
+
 ESP32_DEVKIT = TentacleSpecMicropython(
     doc="""
 See: ESP32-DevKitC V4

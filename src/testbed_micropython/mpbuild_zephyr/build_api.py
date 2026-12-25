@@ -37,7 +37,13 @@ ZEPHYR_VARIANT = "ZEPHYR"
 
 # Keep in sync with 'build_image.sh'
 ZEPHYR_VERSION = "v4.5.0"
-ZEPHYR_BUILD_CONTAINER = f"micropython/build-micropython-zephyr:{ZEPHYR_VERSION}"
+ZEPHYR_IMAGE_REVISION = "2"
+"""
+Increment if the 'Dockerfile' changes: Forces every machine to build the image again.
+"""
+ZEPHYR_BUILD_CONTAINER = (
+    f"micropython/build-micropython-zephyr:{ZEPHYR_VERSION}-{ZEPHYR_IMAGE_REVISION}"
+)
 
 DIRECTORY_DOCKERFILE = pathlib.Path(__file__).parent
 """
@@ -64,8 +70,12 @@ class ZephyrBoard:
     """
     dfu_address: int | None = None
     """
-    None: Flash 'zephyr.uf2'.
+    None: Flash 'firmware_filename'.
     Else: Convert 'zephyr.bin' into 'firmware.dfu' (dfu-util) using this flash address.
+    """
+    firmware_filename: str = "zephyr.uf2"
+    """
+    The file in 'build-<board>/zephyr' which is expected by the programmer.
     """
 
     @property
@@ -101,6 +111,12 @@ ZEPHYR_BOARDS: dict[str, ZephyrBoard] = {
             board="NUCLEO_WB55",
             zephyr_board="nucleo_wb55rg",
             dfu_address=0x08000000,
+        ),
+        ZephyrBoard(
+            board="SEEED_XIAO_NRF52",
+            zephyr_board="xiao_ble/nrf52840/sense",
+            # adafruit-nrfutil
+            firmware_filename="zephyr.hex",
         ),
     )
 }
@@ -294,7 +310,7 @@ def build_zephyr(
 
     build_folder = repo_micropython / zephyr_board.build_folder_relative
     if zephyr_board.dfu_address is None:
-        filename = build_folder / "zephyr" / "zephyr.uf2"
+        filename = build_folder / "zephyr" / zephyr_board.firmware_filename
     else:
         filename = build_folder / "firmware.dfu"
     if not filename.is_file():

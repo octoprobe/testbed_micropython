@@ -164,6 +164,13 @@ TENTACLES_INVENTORY = (
                 "v0.1",
                 tentacle_specs.NRF52840_USB_DONGLE,
             ),
+            (
+                "de65c8308f17-6e36",
+                HwVersion.V09,
+                "v1.0",
+                tentacle_specs.SEEED_XIAO_NRF52,
+                True,
+            ),
         ],
     )
     .add_testbed_instance(

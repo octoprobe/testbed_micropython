@@ -11,11 +11,11 @@
 #
 set -euo pipefail
 
-export IMAGE=${IMAGE:-micropython/build-micropython-zephyr:v4.5.0}
+export IMAGE=${IMAGE:-micropython/build-micropython-zephyr:v4.5.0-2}
 
 BOARDS=("$@")
 if [ ${#BOARDS[@]} -eq 0 ]; then
-    BOARDS=(rpi_pico rpi_pico2/rp2350a/m33 nucleo_wb55rg)
+    BOARDS=(rpi_pico rpi_pico2/rp2350a/m33 nucleo_wb55rg xiao_ble/nrf52840/sense)
 fi
 
 git submodule update --init lib/micropython-lib

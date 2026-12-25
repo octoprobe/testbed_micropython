@@ -35,6 +35,7 @@ from .board_tweaks import (
     board_specific_download,
     tweak_build_folder,
     tweak_extra_args,
+    tweak_firmware_filename,
 )
 
 logger = logging.getLogger(__name__)
@@ -341,7 +342,9 @@ class BuildFolder:
         """
         Returns the filename of the compiled binary.
         """
-        filename = _FIRMWARE_FILENAMES.get(self.board.port.name, None)
+        filename = tweak_firmware_filename(board=self.board, variant=self.variant)
+        if filename is None:
+            filename = _FIRMWARE_FILENAMES.get(self.board.port.name, None)
         if filename is None:
             raise build.MpbuildNotSupportedException(
                 f"Entry port='{self.board.port.name}' missing in 'FIRMWARE_FILENAMES'!"

@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 #
-# Builds the docker image 'micropython/build-micropython-zephyr:<ZEPHYR_VERSION>'.
+# Builds the docker image 'micropython/build-micropython-zephyr:<ZEPHYR_VERSION>-<IMAGE_REVISION>'.
 #
 set -euox pipefail
 
 # Keep in sync with 'ZEPHYR_VERSION' in micropython/tools/ci.sh
 export ZEPHYR_VERSION=v4.5.0
-export IMAGE=micropython/build-micropython-zephyr:${ZEPHYR_VERSION}
+# Keep in sync with 'build_api.py'
+export IMAGE_REVISION=2
+export IMAGE=micropython/build-micropython-zephyr:${ZEPHYR_VERSION}-${IMAGE_REVISION}
 
 cd "$(dirname "$0")"
 
