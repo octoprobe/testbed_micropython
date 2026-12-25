@@ -162,7 +162,8 @@ TESTRUNSPEC_RUNTESTS_STANDARD_NATIVE = TestRunSpec(
     required_fut=EnumFut.FUT_MCU_ONLY,
     requires_reference_tentacle=False,
     testrun_class=TestRunRunTests,
-    timeout_s=15 * 60.0 + TIMEOUT_FLASH_S,
+    # Slow boards (ESP32, ESP32_C2, ESP32_C3, ESP32_S2) require more than 15min
+    timeout_s=30 * 60.0 + TIMEOUT_FLASH_S,
 )
 
 TESTRUNSPEC_RUNTESTS_EXTMOD_HARDWARE = TestRunSpec(
