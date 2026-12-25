@@ -227,7 +227,8 @@ See: https://micropython.org/download/SEEED_XIAO_NRF52/
     futs=[
         EnumFut.FUT_MCU_ONLY,
         EnumFut.FUT_EXTMOD_HARDWARE,
-        # FUT_BLE: See ARDUINO_NANO_33
+        # The nrf port does not provide the module 'bluetooth', just 'ubluepy'.
+        EnumFut.FUT_BLE,
     ],
     mcu_usb_id=util_mcu_nrf.SEEED_XIAO_NRF52_USB_ID,
     tags="board=SEEED_XIAO_NRF52,build_variants=:ZEPHYR,mcu=nrf,programmer=adafruit-nrfutil"
